@@ -17,7 +17,7 @@ final class StateIO {
     StateIO(DataInputStream input){in=input;out=null;reading=true;}
     StateIO(DataOutputStream output){in=null;out=output;reading=false;}
     static void require(boolean ok)throws IOException{
-        if(!ok)throw new IOException("Nieprawidłowe dane zapisu stanu.");
+        if(!ok)throw new IOException("Invalid save state data.");
     }
     int i(int value)throws IOException{if(reading)return in.readInt();out.writeInt(value);return value;}
     int range(int value,int min,int max)throws IOException{

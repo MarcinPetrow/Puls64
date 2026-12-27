@@ -24,15 +24,15 @@ final class BasicText {
     static String word(int token){return WORDS[token-128];}
     static final class Issue extends IllegalArgumentException {
         final int row;
-        Issue(int row,String detail){super((row==0?"":"Wiersz "+row+" · ")+detail);this.row=row;}
+        Issue(int row,String detail){super((row==0?"":"Line "+row+" · ")+detail);this.row=row;}
     }
     static String source(byte[] data){
-        if(data.length>MAX)throw new Issue(0,"Plik BAS przekracza 128 KiB.");
+        if(data.length>MAX)throw new Issue(0,"BAS file exceeds 128 KiB.");
         try{
             String text=StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(data)).toString();
             if(text.startsWith("\ufeff"))text=text.substring(1);
             return text.replace("\r\n","\n").replace('\r','\n');
-        }catch(CharacterCodingException e){throw new Issue(0,"Wybierz tekst BAS w UTF-8 lub ASCII.");}
+        }catch(CharacterCodingException e){throw new Issue(0,"Choose BAS text in UTF-8 or ASCII.");}
     }
     private static int match(String s,int i){
         if(s.charAt(i)=='?')return 153;
@@ -48,7 +48,7 @@ final class BasicText {
             int n=Integer.parseInt(name);
             if(n>0&&n<=255)return n;
         }
-        throw new Issue(row,"Nieznany kod PETSCII {"+name+"}.");
+        throw new Issue(row,"Unknown PETSCII code {"+name+"}.");
     }
     private static String upper(String line){
         char[] chars=line.toCharArray();
@@ -78,21 +78,21 @@ final class BasicText {
             }
             if(c=='{'&&(quote||data||rem)){
                 int end=text.indexOf('}',i+1);
-                if(end<0||end-i>16)throw new Issue(row,"Niepełny kod PETSCII.");
+                if(end<0||end-i>16)throw new Issue(row,"Incomplete PETSCII code.");
                 out.write(escape(text.substring(i+1,end),row));i=end+1;continue;
             }
-            if(c<32||c>95)throw new Issue(row,"Znak „"+c+"” jest poza alfabetem C64. Użyj znaków bez ogonków.");
+            if(c<32||c>95)throw new Issue(row,"Character “"+c+"” is outside the C64 character set. Use supported characters.");
             if(c=='"'&&!rem)quote=!quote;
             if(c==':'&&!quote)data=false;
             out.write(c);i++;
         }
-        if(out.size()>250)throw new Issue(row,"Po zamianie poleceń na tokeny wiersz przekracza 250 bajtów.");
+        if(out.size()>250)throw new Issue(row,"Tokenized line exceeds 250 bytes.");
         return out.toByteArray();
     }
     private static void put(ByteArrayOutputStream out,int v){out.write(v);out.write(v>>8);}
     static byte[] compile(String text){return compile(text,false);}
     static byte[] compile(String text,boolean compact){
-        if(text.length()>MAX)throw new Issue(0,"Za długi listing.");
+        if(text.length()>MAX)throw new Issue(0,"Listing is too long.");
         String[] lines=text.replace("\r\n","\n").replace('\r','\n').split("\n",-1);
         ByteArrayOutputStream out=new ByteArrayOutputStream();put(out,BASE);
         int prev=-1,row=0;
@@ -104,23 +104,23 @@ final class BasicText {
             int first=i,n=0;
             while(i<s.length()&&s.charAt(i)>='0'&&s.charAt(i)<='9'){
                 n=n*10+s.charAt(i++)-'0';
-                if(n>63999)throw new Issue(row,"Numer linii musi być w zakresie 0–63999.");
+                if(n>63999)throw new Issue(row,"Line number must be between 0 and 63999.");
             }
-            if(first==i)throw new Issue(row,"Zacznij od numeru linii, np. 10 PRINT \"HEJ\".");
-            if(n<=prev)throw new Issue(row,"Numer "+n+" musi być większy od "+prev+".");
+            if(first==i)throw new Issue(row,"Start with a line number, e.g. 10 PRINT \"HELLO\".");
+            if(n<=prev)throw new Issue(row,"Line number "+n+" must be greater than "+prev+".");
             if(i<s.length()&&s.charAt(i)==' ')i++;
-            if(i==s.length()||s.substring(i).trim().isEmpty())throw new Issue(row,"Brak instrukcji po numerze "+n+".");
+            if(i==s.length()||s.substring(i).trim().isEmpty())throw new Issue(row,"Missing statement after line number "+n+".");
             byte[] body=encode(s,i,row,compact);
             int next=BASE+out.size()-2+5+body.length;
-            if(next+2>40960)throw new Issue(row,"Za mało pamięci BASIC.");
+            if(next+2>40960)throw new Issue(row,"Not enough BASIC memory.");
             put(out,next);put(out,n);out.write(body,0,body.length);out.write(0);
             prev=n;
         }
-        if(prev<0)throw new Issue(0,"Dodaj przynajmniej jedną linię BASIC.");
+        if(prev<0)throw new Issue(0,"Add at least one BASIC line.");
         put(out,0);return out.toByteArray();
     }
     private static int u16(byte[] b,int at){return (b[at]&255)+((b[at+1]&255)<<8);}
-    private static Issue unsafe(){return new Issue(0,"Nie można odtworzyć pełnego programu jako tekstu BASIC. Zapisz go jako PRG.");}
+    private static Issue unsafe(){return new Issue(0,"Cannot reconstruct the full program as BASIC text. Save it as PRG.");}
     private static String literal(int value){
         if(value>=32&&value<=95)return Character.toString((char)value);
         for(int i=0;i<CODES.length;i++)if(value==CODES[i])return "{"+CONTROLS[i]+"}";

@@ -78,13 +78,13 @@ final class Dos1541 {
     private void reportWriteError(){
         String reason;
         switch(code){
-            case 26:reason="Plik lub dyskietka są chronione.";break;
-            case 63:reason="Plik już istnieje. Wybierz inną nazwę.";break;
-            case 72:reason="Dyskietka jest pełna.";break;
-            case 74:reason="Brak dyskietki.";break;
+            case 26:reason="File or disk is write-protected.";break;
+            case 63:reason="File already exists. Choose another name.";break;
+            case 72:reason="Disk is full.";break;
+            case 74:reason="No disk inserted.";break;
             default:reason=message;
         }
-        drive.status("Nie zapisano pliku. "+reason);
+        drive.status("File not saved. "+reason);
     }
     private void openChannel(int sa,String file){
         if(sa==15){
@@ -177,11 +177,11 @@ final class Dos1541 {
         try{
             Disk next=d.store(ch.target,ch.pending.toByteArray(),ch.seq);
             drive.commit(new Drive.State(next,true));
-            drive.status("Zapisano "+Disk.fileName(ch.target)+" na dyskietce.");
+            drive.status("Saved "+Disk.fileName(ch.target)+" to disk.");
             ok();
         }catch(Disk.ExistingFile ex){error(63);reportWriteError();}
         catch(IllegalArgumentException ex){error(ch.seq?72:25);reportWriteError();}
-        catch(IOException ex){error(25);drive.status("Błąd zapisu lokalnej kopii D64.");}
+        catch(IOException ex){error(25);drive.status("Could not save the local D64 copy.");}
     }
     /** Low 8 bits are the byte, bit 8 marks the last byte. Peek until the receiver acknowledges. */
     int peek(int sa){

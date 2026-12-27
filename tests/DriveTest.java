@@ -72,7 +72,7 @@ public final class DriveTest {
         test(m.drive.state.changed && m.drive.state.disk.load("MOJE")!=null,"SAVE from BASIC");
         Drive.State saved=m.drive.state;
         type(m,"VERIFY\"MOJE\",8");
-        test(m.drive.message.contains("zgodny"),"VERIFY matching data");
+        test(m.drive.message.contains("matches memory"),"VERIFY matching data");
         type(m,"NEW");type(m,"VERIFY\"MOJE\",8");
         test(m.screen().contains("VERIFY ERROR") && m.get16(45)==2051,"VERIFY reports mismatch without loading data");
         type(m,"LOAD\"MOJE\",8");type(m,"RUN");

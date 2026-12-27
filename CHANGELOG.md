@@ -1,5 +1,10 @@
 # Historia wydań
 
+## 0.8.2 — English interface, 27.12.2026
+- English application UI by default, including controls, dialogs, editor, game library, disk management, save states, error messages, help, legal notices and privacy policy.
+- New screenshots captured from the updated UI on Android API 35. Original C64 example software, ROMs and saved-state formats are unchanged.
+- Version code 10; public source revision only. No new emulator functionality.
+
 ## 0.8.1 — rewizja publicznego źródła, 27.12.2026
 - Oficjalny kontakt info@boldmerge.io, zaktualizowana polityka prywatności, przygotowanie publicznego repozytorium GPL.
 - Bez zmian funkcjonalnych emulatora; wcześniejsze binaria 0.8.1 nie odpowiadają tej rewizji.

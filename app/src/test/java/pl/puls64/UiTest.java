@@ -266,7 +266,7 @@ public class UiTest {
       assertTrue(next.engine.drive.serial);
       assertArrayEquals(result,next.engine.drive.state.disk.find("REFLEKS.REK").data);
       next.diskPanel();
-      assertTrue(findRow(next.tray.findViewById(android.R.id.content),"Szybki").performClick());
+      assertTrue(findRow(next.tray.findViewById(android.R.id.content),"Fast").performClick());
       assertFalse(next.engine.drive.serial);
       System.out.println("PASS: serial load, REFLEKS, saved score, SEQ preview, settings, API "+android.os.Build.VERSION.SDK_INT);
     } finally {controller.pause().stop().destroy();}

@@ -63,15 +63,15 @@ final class GamesPanel extends Dialog {
             String caption=row.detail;
             if(row.path.contains("/")||!row.path.toLowerCase(Locale.ROOT).startsWith(name.toLowerCase(Locale.ROOT)))
                 caption=row.path+"  ·  "+row.detail;
-            if(row.isDisk())caption="Dysk "+row.number()+"/"+row.sides()+"  ·  "+row.path;
+            if(row.isDisk())caption="Disk "+row.number()+"/"+row.sides()+"  ·  "+row.path;
             if(bundled){
-                if(row.isDisk()){name="Sygnał 64";caption="Dwie dyskietki  ·  joystick 2";}
-                else if(crt&&row.cart.type==Cartridge.SUPER){name="Impuls 64";caption="Łap kryształy  ·  joystick 2";}
-                else if(crt){name="Pryzmat 64";caption="Zmiana palety  ·  FIRE";}
-                else if(name.equals("Snake 64"))caption="Wąż w BASIC-u  ·  joystick 2";
-                else if(name.equals("Orbita"))caption="Lot rakietą  ·  joystick 2";
-                else if(name.equals("Liczba"))caption="Zgadnij liczbę  ·  klawiatura";
-                else if(name.equals("Test PAL"))caption="Obraz i przerwania  ·  FIRE";
+                if(row.isDisk()){name="Sygnał 64";caption="Two disks  ·  joystick 2";}
+                else if(crt&&row.cart.type==Cartridge.SUPER){name="Impuls 64";caption="Catch crystals  ·  joystick 2";}
+                else if(crt){name="Pryzmat 64";caption="Palette change  ·  FIRE";}
+                else if(name.equals("Snake 64"))caption="Snake in BASIC  ·  joystick 2";
+                else if(name.equals("Orbita"))caption="Rocket flight  ·  joystick 2";
+                else if(name.equals("Liczba"))caption="Guess the number  ·  keyboard";
+                else if(name.equals("Test PAL"))caption="Graphics and interrupts  ·  FIRE";
             }
             title.setText(name);detail.setText(caption);
             holder.setContentDescription(name+" • "+row.format+" • "+caption);
@@ -111,13 +111,13 @@ final class GamesPanel extends Dialog {
         for(int color:new int[]{0xffea5334,0xfff58a30,0xffffd04d,0xff7cbca6,0xff7c91d4}){
             View strip=new View(h);strip.setBackgroundColor(color);top.addView(strip,dp(4),dp(23));
         }
-        TextView title=text(bundled?"Gry i programy":filename,18,bold,0xfffff3dd);
+        TextView title=text(bundled?"Games and programs":filename,18,bold,0xfffff3dd);
         title.setPadding(dp(12),0,0,0);title.setEllipsize(TextUtils.TruncateAt.MIDDLE);
         top.addView(title,new LinearLayout.LayoutParams(0,dp(51),1));
-        top.addView(action("Zamknij",INK,0xfff6e8d4,this::dismiss),dp(79),dp(48));root.addView(top,MATCH,dp(54));
+        top.addView(action("Close",INK,0xfff6e8d4,this::dismiss),dp(79),dp(48));root.addView(top,MATCH,dp(54));
         LinearLayout filter=layout(false);filter.setPadding(dp(13),dp(10),dp(14),dp(7));
         search=new EditText(h);search.setTypeface(bold);search.setTextSize(15);search.setTextColor(INK);
-        search.setHint("Szukaj nazwy lub formatu");search.setHintTextColor(FAINT);
+        search.setHint("Search by name or format");search.setHintTextColor(FAINT);
         search.setSingleLine(true);search.setImeOptions(EditorInfo.IME_ACTION_DONE);
         search.setBackground(shape(0xffdcd1bf,7));search.setPadding(dp(12),0,dp(6),0);
         filter.addView(search,new LinearLayout.LayoutParams(0,dp(42),1));
@@ -126,7 +126,7 @@ final class GamesPanel extends Dialog {
         FrameLayout middle=new FrameLayout(h);list=new ListView(h);list.setDivider(null);
         list.setSelector(new ColorDrawable(0x33d8512c));list.setDrawSelectorOnTop(true);
         list.setAdapter(adapter);middle.addView(list,MATCH,MATCH);
-        TextView empty=text("Brak wyników",16,bold,FAINT);empty.setGravity(Gravity.CENTER);middle.addView(empty,MATCH,MATCH);
+        TextView empty=text("No results",16,bold,FAINT);empty.setGravity(Gravity.CENTER);middle.addView(empty,MATCH,MATCH);
         list.setEmptyView(empty);
         root.addView(middle,new LinearLayout.LayoutParams(MATCH,dp(Math.max(1,Math.min(7,media.items.size()))*63),1));
         list.setOnItemClickListener((parent,view,index,id)->{
@@ -139,12 +139,12 @@ final class GamesPanel extends Dialog {
         });
         LinearLayout bottom=layout(false);bottom.setPadding(dp(13),dp(9),dp(13),dp(13));
         if(!media.problems.isEmpty()){
-            TextView errors=action("Pominięto "+media.problems.size(),PAPER,RED,()->
-                new AlertDialog.Builder(host).setTitle("Pominięte pliki").setItems(media.problems.toArray(new String[0]),null)
+            TextView errors=action("Skipped "+media.problems.size(),PAPER,RED,()->
+                new AlertDialog.Builder(host).setTitle("Skipped files").setItems(media.problems.toArray(new String[0]),null)
                     .setPositiveButton("OK",null).show());
             bottom.addView(errors,dp(118),dp(45));
         }
-        bottom.addView(action("Otwórz plik lub ZIP",0xffad3919,Color.WHITE,()->{dismiss();host.pickGame();}),
+        bottom.addView(action("Open file or ZIP",0xffad3919,Color.WHITE,()->{dismiss();host.pickGame();}),
             new LinearLayout.LayoutParams(0,dp(45),1));
         root.addView(bottom,MATCH,WRAP);setContentView(root);filter("");
     }

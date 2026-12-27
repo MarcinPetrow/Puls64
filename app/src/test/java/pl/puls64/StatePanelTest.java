@@ -144,17 +144,17 @@ public class StatePanelTest {
         assertTrue(m.screen().contains("WLOZ DYSK 2"));ui.draw(host.panel,"sygnal-ready",800,1600);
         UiTest.tap(host.panel,375,669);assertTrue(host.tray.isShowing());
         ui.showDrive(host,"disks");
-        View second=find(host.tray.findViewById(android.R.id.content),"Dysk 2");
+        View second=find(host.tray.findViewById(android.R.id.content),"Disk 2");
         assertNotNull(second);assertTrue(second.performClick());tick();
         assertSame(m,machine());assertEquals(1,m.drive.pack.index);assertEquals(3,m.ram[0xc102]);
-        open();press("Zapisz tutaj • 3");host.states.dismiss();stop();setup();
+        open();press("Save here • 3");host.states.dismiss();stop();setup();
         assertNull(host.engine.drive.pack);Drive.State local=host.engine.drive.state;
-        open();press("Wczytaj • 3");confirm(true);
+        open();press("Load • 3");confirm(true);
         Machine next=machine();assertSame(local,next.drive.persistent());assertEquals(1,next.drive.pack.index);
         host.action("PAUSE");host.engine.dispatch(t->t.cia1.joy2=16);frames((int)next.frames+7);
         host.engine.dispatch(t->t.cia1.joy2=0);assertTrue(next.screen().contains("SEKTOR 02"));
         ui.draw(host.panel,"sygnal-second",800,1600);
-        host.diskPanel();assertTrue(UiTest.findRow(host.tray.findViewById(android.R.id.content),"Wróć do poprzedniej dyskietki").performClick());
+        host.diskPanel();assertTrue(UiTest.findRow(host.tray.findViewById(android.R.id.content),"Return to previous disk").performClick());
         tick();assertSame(local,machine().drive.state);assertNull(next.drive.pack);
     }
     @Test public void driveRomImport()throws Exception{
@@ -166,7 +166,7 @@ public class StatePanelTest {
         assertNotNull(machine().drive.iec.unit);assertTrue(host.tray.isShowing());
         stop();setup();assertArrayEquals(fw,machine().drive.iec.unit.rom);
         assertTrue(machine().drive.iec.unit.cycles>0);host.diskPanel();
-        assertTrue(UiTest.findRow(host.tray.findViewById(android.R.id.content),"Szybki").performClick());tick();
+        assertTrue(UiTest.findRow(host.tray.findViewById(android.R.id.content),"Fast").performClick());tick();
         assertNull(machine().drive.iec.unit);assertFalse(host.engine.drive.serial);
     }
     @Test public void externalD64AutoLoad()throws Exception{
@@ -188,9 +188,9 @@ public class StatePanelTest {
         host.engine.dispatch(t->t.cia1.joy2=16);frames((int)m.frames+5);
         host.engine.dispatch(t->t.cia1.joy2=0);
         for(int n=0;n<200&&machine().ram[6]!=1;n++)tick();
-        assertEquals(1,machine().ram[6]);open();press("Zapisz tutaj • 2");
+        assertEquals(1,machine().ram[6]);open();press("Save here • 2");
         long saved=machine().frames;host.states.dismiss();stop();setup();
-        open();press("Wczytaj • 2");confirm(true);
+        open();press("Load • 2");confirm(true);
         assertTrue(host.engine.paused);m=machine();assertEquals(saved,m.frames);
         assertEquals(1,m.ram[6]);assertEquals(13,m.read(0xa000));assertEquals(Cartridge.SUPER,m.cart.type);
         host.action("PAUSE");frames((int)saved+5);assertTrue(machine().screen().contains("PKT  001"));
@@ -227,7 +227,7 @@ public class StatePanelTest {
             FileOutputStream out=host.openFileOutput("state2.p64",Context.MODE_PRIVATE)){
             byte[] b=new byte[4096];int n;while((n=f.read(b))>0)out.write(b,0,n);
         }
-        open();press("Wczytaj • 2");confirm(true);
+        open();press("Load • 2");confirm(true);
         assertTrue(host.engine.paused);assertTrue(machine().screen().contains("SPACJA / FIRE"));
         host.action("PAUSE");frames((int)machine().frames+6);
         host.engine.dispatch(m->m.cia1.joy2=16);frames((int)machine().frames+9);
@@ -236,16 +236,16 @@ public class StatePanelTest {
     }
     @Test public void resumeAfterRestartAndUndo()throws Exception{
         demo();open();long frame=machine().frames;
-        press("Zapisz tutaj • 1");
-        assertNotNull(button("Wczytaj • 1"));assertEquals(frame,machine().frames);
+        press("Save here • 1");
+        assertNotNull(button("Load • 1"));assertEquals(frame,machine().frames);
         host.states.dismiss();assertFalse(host.engine.paused);
         host.action("OPEN");choice(2);confirm(true);assertNull(frames(190).cart);
-        open();press("Zapisz tutaj • 2");capture("stany",800,1600);
-        press("Nadpisz • 1");confirm(false);host.states.dismiss();
+        open();press("Save here • 2");capture("stany",800,1600);
+        press("Overwrite • 1");confirm(false);host.states.dismiss();
         stop();setup();assertNull(machine().cart);
         host.engine.dispatch(m->{try{m.drive.mount(Disk.blank("NOWY"));}catch(IOException e){throw new AssertionError(e);}});
         open();assertEquals("NOWY",machine().drive.state.disk.title);
-        press("Wczytaj • 1");confirm(true);
+        press("Load • 1");confirm(true);
         assertFalse(host.states.isShowing());assertTrue(host.engine.paused);
         Machine restored=machine();assertNotNull(restored.cart);assertEquals(frame,restored.frames);
         assertEquals(1,restored.ram[3]);assertTrue(host.panel.joystick);assertEquals(2,host.panel.port);
@@ -253,9 +253,9 @@ public class StatePanelTest {
         assertSame(host.engine.drive,restored.drive);
         ui.draw(host.panel,"restored",800,1600);UiTest.tap(host.panel,400,320);
         assertFalse(host.engine.paused);frames((int)frame+6);open();
-        assertNotNull(button("Wczytaj • 0"));press("Wczytaj • 0");confirm(true);
+        assertNotNull(button("Load • 0"));press("Load • 0");confirm(true);
         assertNull(machine().cart);assertEquals("NOWY",machine().drive.state.disk.title);
-        open();press("Wczytaj • 2");confirm(true);
+        open();press("Load • 2");confirm(true);
         assertTrue(machine().screen().contains("SPACJA / FIRE"));assertTrue(host.engine.paused);
         host.action("PAUSE");frames(195);
         host.engine.dispatch(m->m.cia1.joy2=16);frames((int)machine().frames+9);
@@ -270,31 +270,31 @@ public class StatePanelTest {
         host.onActivityResult(1,Activity.RESULT_OK,new Intent().setData(uri));
         for(int i=0;i<100&&(ShadowAlertDialog.getLatestAlertDialog()==null||!ShadowAlertDialog.getLatestAlertDialog().isShowing());i++)tick();
         confirm(true);assertNotNull(frames(10).cart);
-        host.action("PAUSE");open();press("Zapisz tutaj • 3");host.states.dismiss();assertTrue(host.engine.paused);
+        host.action("PAUSE");open();press("Save here • 3");host.states.dismiss();assertTrue(host.engine.paused);
         host.action("CARTRIDGE");choice(2);confirm(true);assertTrue(frames(70).screen().contains("READY."));
-        open();assertNotNull(button("Wczytaj • 3"));
+        open();assertNotNull(button("Load • 3"));
         byte[] before=machine().ram.clone();byte[] prior=machine().drive.state.disk.image();
         try(FileOutputStream f=host.openFileOutput("state3.p64",Context.MODE_PRIVATE)){f.write(new byte[64]);}
-        press("Wczytaj • 3");confirm(true);
+        press("Load • 3");confirm(true);
         assertTrue(ShadowAlertDialog.getLatestAlertDialog().isShowing());ShadowAlertDialog.getLatestAlertDialog().dismiss();
         assertTrue(host.states.isShowing());assertNull(machine().cart);
         assertTrue(Arrays.equals(before,machine().ram));assertArrayEquals(prior,machine().drive.state.disk.image());
-        host.states.dismiss();open();assertNull(button("Wczytaj • 3"));
-        press("Nadpisz • 3");confirm(true);assertNotNull(button("Wczytaj • 3"));
-        press("Usuń • ZAPIS  03");confirm(true);assertNull(button("Wczytaj • 3"));
+        host.states.dismiss();open();assertNull(button("Load • 3"));
+        press("Overwrite • 3");confirm(true);assertNotNull(button("Load • 3"));
+        press("Delete • SLOT  03");confirm(true);assertNull(button("Load • 3"));
         assertTrue(!new File(host.getFilesDir(),"state3.p64").exists());
     }
     @Test public void failedDiskCommitAndLandscape()throws Exception{
-        demo();open();press("Zapisz tutaj • 1");host.states.dismiss();
+        demo();open();press("Save here • 1");host.states.dismiss();
         host.action("CARTRIDGE");choice(2);confirm(true);frames(70);
         ui.draw(host.panel,"wide-state",1600,732);host.action("MENU");choice(0);
         waitPanel();capture("wide-slots",1600,732);
         Machine old=machine();Drive.Storage original=old.drive.storage;
         old.drive.storage=state->{throw new IOException("test storage failure");};
-        press("Wczytaj • 1");confirm(true);
+        press("Load • 1");confirm(true);
         assertTrue(host.states.isShowing());assertSame(old,machine());assertNull(old.cart);
         ShadowAlertDialog.getLatestAlertDialog().dismiss();old.drive.storage=original;
-        press("Wczytaj • 1");confirm(true);
+        press("Load • 1");confirm(true);
         assertNotNull(machine().cart);assertTrue(host.engine.paused);
     }
 }

@@ -63,7 +63,7 @@ final class GameFiles {
     private void add(Item item)throws IOException{
         used+=item.bytes().length;
         if(items.size()>=MAX_ENTRIES||used>MAX_TOTAL)
-            throw new IOException("Za dużo danych. Wybierz mniejszy zestaw gier.");
+            throw new IOException("Too much data. Choose a smaller game set.");
         items.add(item);
     }
     private void decode(String path,String name,byte[] data)throws IOException{
@@ -86,14 +86,14 @@ final class GameFiles {
     }
     static GameFiles read(String name,byte[] data)throws IOException{
         GameFiles game=new GameFiles();
-        if(data.length>MAX_FILE)throw new IOException("Maksymalny rozmiar pliku to 8 MiB.");
+        if(data.length>MAX_FILE)throw new IOException("Maximum file size is 8 MiB.");
         if(zip(name,data))game.archive(data);
         else game.decode(name,name,data);
         if(game.items.isEmpty()&&!game.disks.isEmpty())
-            throw new IOException("Nie ma tu programu startowego. Dodatkową dyskietkę otwórz przez Stację 8.");
+            throw new IOException("No startup program found. Open an additional disk through Drive 8.");
         if(game.items.isEmpty())throw new IOException(game.problems.isEmpty()?
-            "Brak programów w ZIP. Wybierz archiwum z plikami PRG, CRT, BAS, P00, D64 lub T64.":
-            "Nie można otworzyć programów. "+game.problems.get(0));
+            "No programs in ZIP. Choose an archive containing PRG, CRT, BAS, P00, D64 or T64 files.":
+            "Cannot open programs. "+game.problems.get(0));
         return game;
     }
     private static int u16(byte[] b,int at){return (b[at]&255)|((b[at+1]&255)<<8);}
@@ -103,21 +103,21 @@ final class GameFiles {
             if(u16(b,p)!=0x4b50||u16(b,p+2)!=0x0605||p+22+u16(b,p+20)!=b.length)continue;
             int n=u16(b,p+10);
             if(u16(b,p+4)!=0||u16(b,p+6)!=0||u16(b,p+8)!=n)
-                throw new IOException("Wybierz jednoczęściowy ZIP.");
-            if(n>MAX_ENTRIES)throw new IOException("ZIP może zawierać do 256 wpisów.");
+                throw new IOException("Choose a single-part ZIP.");
+            if(n>MAX_ENTRIES)throw new IOException("ZIP may contain up to 256 entries.");
             long start=u16(b,p+16)+65536L*u16(b,p+18);
             long length=u16(b,p+12)+65536L*u16(b,p+14);
             if(start+length!=p||length<n*46L)break;
             int q=(int)start;
             for(int i=0;i<n;i++){
-                if(q+46>p||u16(b,q)!=0x4b50||u16(b,q+2)!=0x0201)throw new IOException("Uszkodzony katalog ZIP.");
-                if((u16(b,q+8)&1)!=0)throw new IOException("Wybierz ZIP bez hasła.");
+                if(q+46>p||u16(b,q)!=0x4b50||u16(b,q+2)!=0x0201)throw new IOException("Corrupted ZIP directory.");
+                if((u16(b,q+8)&1)!=0)throw new IOException("Choose a ZIP without a password.");
                 q+=46+u16(b,q+28)+u16(b,q+30)+u16(b,q+32);
             }
             if(q==p)return n;
             break;
         }
-        throw new IOException("Niepełne lub uszkodzone archiwum ZIP.");
+        throw new IOException("Incomplete or corrupted ZIP archive.");
     }
     private void archive(byte[] data)throws IOException{
         int expected=directory(data),count=0,total=0;
@@ -125,29 +125,29 @@ final class GameFiles {
         try(ZipInputStream zip=new ZipInputStream(new ByteArrayInputStream(data))){
             ZipEntry entry;
             while((entry=zip.getNextEntry())!=null){
-                if(++count>expected)throw new IOException("Błędna liczba wpisów ZIP.");
+                if(++count>expected)throw new IOException("Invalid ZIP entry count.");
                 String path=entry.getName().replace('\\','/');
                 if(path.length()>512||path.startsWith("/")||("/"+path+"/").contains("/../")||
                     path.matches(".*[\\p{Cntrl}\\u202A-\\u202E\\u2066-\\u2069].*"))
-                    throw new IOException("Niedozwolona nazwa wpisu ZIP.");
+                    throw new IOException("Invalid ZIP entry name.");
                 String name=path.substring(path.lastIndexOf('/')+1);
                 boolean use=!entry.isDirectory()&&!path.startsWith("__MACOSX/")&&playable(name);
                 ByteArrayOutputStream body=use?new ByteArrayOutputStream():null;
                 int size=0;
                 for(int n;(n=zip.read(buffer))!=-1;){
-                    if((total+=n)>MAX_TOTAL)throw new IOException("Po rozpakowaniu ZIP przekracza 16 MiB.");
+                    if((total+=n)>MAX_TOTAL)throw new IOException("Extracted ZIP size exceeds 16 MiB.");
                     size+=n;
                     if(use&&size<=Cartridge.MAX)body.write(buffer,0,n);
                 }
                 zip.closeEntry();
                 if(!use)continue;
-                if(size>Cartridge.MAX){problems.add(path+" • Za duży plik gry.");continue;}
+                if(size>Cartridge.MAX){problems.add(path+" • Game file is too large.");continue;}
                 try{decode(path,name,body.toByteArray());}
                 catch(IllegalArgumentException ex){problems.add(path+" • "+ex.getMessage());}
             }
         }catch(ZipException|EOFException|IllegalArgumentException ex){
-            throw new IOException("Nie można odczytać ZIP. Sprawdź jego zawartość i kompresję.",ex);
+            throw new IOException("Cannot read ZIP. Check its contents and compression.",ex);
         }
-        if(count!=expected)throw new IOException("Niepełne archiwum ZIP.");
+        if(count!=expected)throw new IOException("Incomplete ZIP archive.");
     }
 }

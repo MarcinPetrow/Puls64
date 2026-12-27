@@ -75,27 +75,27 @@ final class EditorPanel extends Dialog {
         for(int col:new int[]{0xffea5334,0xfff58a30,0xffffd04d,0xff7cbca6,0xff7c91d4}){
             View stripe=new View(activity);stripe.setBackgroundColor(col);header.addView(stripe,dp(4),dp(22));
         }
-        TextView title=label("Edytor BASIC",19,bold,CREAM);title.setPadding(dp(13),0,0,0);
+        TextView title=label("BASIC editor",19,bold,CREAM);title.setPadding(dp(13),0,0,0);
         header.addView(title,weight(52));
-        header.addView(button("Zamknij",INK,CREAM,this::dismiss),dp(76),dp(46));
+        header.addView(button("Close",INK,CREAM,this::dismiss),dp(76),dp(46));
         root.addView(header,MATCH,dp(52));
 
-        tools.addView(button("Nowy",PAPER,INK,()->offer("Program.bas","")),weight(44));
-        tools.addView(button("Otwórz",PAPER,INK,this::open),weight(44));
-        tools.addView(button("Przykłady",PAPER,INK,this::examples),new LinearLayout.LayoutParams(0,dp(44),1.25f));
-        tools.addView(button("Zapisz",0xffd9cebb,INK,this::saveAs),weight(36));
+        tools.addView(button("New",PAPER,INK,()->offer("Program.bas","")),weight(44));
+        tools.addView(button("Open",PAPER,INK,this::open),weight(44));
+        tools.addView(button("Examples",PAPER,INK,this::examples),new LinearLayout.LayoutParams(0,dp(44),1.25f));
+        tools.addView(button("Save",0xffd9cebb,INK,this::saveAs),weight(36));
         root.addView(tools,MATCH,dp(50));
 
         LinearLayout pane=new LinearLayout(owner);pane.setOrientation(LinearLayout.VERTICAL);
         pane.setBackground(shape(NIGHT,10));pane.setClipToOutline(true);
         file=label("",13,mono,CREAM);file.setSingleLine(true);file.setEllipsize(TextUtils.TruncateAt.MIDDLE);
         bar.addView(file,weight(38));
-        tag=label("SZKIC",11,mono,MINT);bar.addView(tag,WRAP,dp(38));
+        tag=label("DRAFT",11,mono,MINT);bar.addView(tag,WRAP,dp(38));
         pane.addView(bar,MATCH,dp(38));
 
         code=new EditText(owner);
-        code.setContentDescription("Kod programu BASIC");
-        code.setHint("10 PRINT \"HEJ!\"");code.setHintTextColor(0xff8891ab);
+        code.setContentDescription("BASIC program code");
+        code.setHint("10 PRINT \"HELLO!\"");code.setHintTextColor(0xff8891ab);
         code.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
                 |InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS|InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         code.setImeOptions(android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
@@ -123,10 +123,10 @@ final class EditorPanel extends Dialog {
         fill.setMargins(dp(10),0,dp(10),0);root.addView(pane,fill);
 
         LinearLayout launch=row(PAPER,10);
-        launch.addView(button("+ Wiersz",PAPER,GREY,this::appendLine),weight(46));
-        launch.addView(button("Do RAM",INK,CREAM,()->send(false)),weight(46));
+        launch.addView(button("+ Line",PAPER,GREY,this::appendLine),weight(46));
+        launch.addView(button("To RAM",INK,CREAM,()->send(false)),weight(46));
         launch.addView(new View(owner),dp(8),dp(1));
-        launch.addView(button("Uruchom",RED,Color.WHITE,()->send(true)),new LinearLayout.LayoutParams(0,dp(46),1.32f));
+        launch.addView(button("Run",RED,Color.WHITE,()->send(true)),new LinearLayout.LayoutParams(0,dp(46),1.32f));
         root.addView(launch,MATCH,dp(66));
         setContentView(root);
 
@@ -135,7 +135,7 @@ final class EditorPanel extends Dialog {
             public void onTextChanged(CharSequence s,int i,int before,int count){}
             public void afterTextChanged(Editable e){
                 if(changing)return;
-                dirty=edited=true;tag.setText("EDYCJA");
+                dirty=edited=true;tag.setText("EDITING");
                 code.removeCallbacks(update);code.postDelayed(update,270);
             }
         });
@@ -186,7 +186,7 @@ final class EditorPanel extends Dialog {
         }else if(draft.getInt("cursor",0)!=code.getSelectionStart()){
             draft.edit().putInt("cursor",code.getSelectionStart()).apply();
         }
-        tag.setText("SZKIC LOKALNY");
+        tag.setText("LOCAL DRAFT");
     }
     private void setDocument(String filename,String text,boolean modified){
         name=filename.replaceAll("(?i)\\.(bas|prg)$","").replaceAll("[\\p{Cntrl}/\\\\]","_")+".bas";
@@ -196,28 +196,28 @@ final class EditorPanel extends Dialog {
     }
     void offer(String filename,String text){
         if(!edited||code.length()==0){setDocument(filename,text,false);return;}
-        new AlertDialog.Builder(owner).setTitle("Zastąpić bieżący szkic?")
-            .setMessage("Masz zmiany w "+name+". Zapisz kopię, jeśli chcesz do nich wrócić.")
-            .setNegativeButton("Anuluj",null).setNeutralButton("Zapisz kopię",(d,i)->saveAs())
-            .setPositiveButton("Zastąp",(d,i)->setDocument(filename,text,false)).show();
+        new AlertDialog.Builder(owner).setTitle("Replace current draft?")
+            .setMessage("You have changes in "+name+". Save a copy if you want to keep them.")
+            .setNegativeButton("Cancel",null).setNeutralButton("Save a copy",(d,i)->saveAs())
+            .setPositiveButton("Replace",(d,i)->setDocument(filename,text,false)).show();
     }
     private void open(){
-        new AlertDialog.Builder(owner).setTitle("Otwórz kod BASIC")
-            .setItems(new String[]{"Plik z telefonu   ·   BAS lub PRG","Program z pamięci C64"},(d,i)->{
+        new AlertDialog.Builder(owner).setTitle("Open BASIC code")
+            .setItems(new String[]{"File from phone   ·   BAS or PRG","Program from C64 memory"},(d,i)->{
                 if(i==0)owner.pickListing();else owner.readRam(this);
             }).show();
     }
     private void examples(){
-        new AlertDialog.Builder(owner).setTitle("Przykłady do edycji")
-            .setItems(new String[]{"Fala   ·   tablice i grafika","Snake 64   ·   gra w BASIC-u"},(d,i)->{
+        new AlertDialog.Builder(owner).setTitle("Editable examples")
+            .setItems(new String[]{"Fala   ·   arrays and graphics","Snake 64   ·   BASIC game"},(d,i)->{
                 String sample=i==0?"fala.bas":"snake64.bas";
                 try{offer(i==0?"Fala.bas":"Snake64.bas",BasicText.source(owner.asset(sample)));}
                 catch(Exception e){owner.problem(e);}
             }).show();
     }
     private void saveAs(){
-        new AlertDialog.Builder(owner).setTitle("Zapisz kopię na telefonie")
-            .setItems(new String[]{"BAS   ·   tekst do edycji","PRG   ·   program do uruchomienia"},(d,i)->saveCopy(i==0)).show();
+        new AlertDialog.Builder(owner).setTitle("Save a copy to your phone")
+            .setItems(new String[]{"BAS   ·   editable text","PRG   ·   runnable program"},(d,i)->saveCopy(i==0)).show();
     }
     void saveCopy(boolean text){
         saveDraft();
@@ -241,7 +241,7 @@ final class EditorPanel extends Dialog {
             if(first&&ch>='0'&&ch<='9'){
                 first=false;n=ch-'0';
                 while(i+1<s.length()&&s.charAt(i+1)>='0'&&s.charAt(i+1)<='9'){
-                    n=n*10+s.charAt(++i)-'0';if(n>63989){message.setText("Brak miejsca na kolejny numer +10.");return;}
+                    n=n*10+s.charAt(++i)-'0';if(n>63989){message.setText("No room for the next line number (+10).");return;}
                 }
             }else if(ch!=' ')first=false;
         }
@@ -250,7 +250,7 @@ final class EditorPanel extends Dialog {
         ((InputMethodManager)owner.getSystemService(Context.INPUT_METHOD_SERVICE)).showSoftInput(code,InputMethodManager.SHOW_IMPLICIT);
     }
     private void messageTooLong(){
-        code.post(()->{message.setTextColor(0xffffaf8c);message.setText("Tekst przekracza limit 131072 znaków.");});
+        code.post(()->{message.setTextColor(0xffffaf8c);message.setText("Text exceeds the 131072 character limit.");});
     }
     private void focusProblem(){
         if(badRow==0)return;
@@ -264,11 +264,11 @@ final class EditorPanel extends Dialog {
     private void refresh(){
         saveDraft();badRow=0;
         String s=code.getText().toString();message.setTextColor(0xffbdc8df);
-        if(s.trim().isEmpty()){message.setText("Wpisz numer linii i polecenie.");return;}
+        if(s.trim().isEmpty()){message.setText("Enter a line number and statement.");return;}
         try{
             int bytes=BasicText.compile(s).length;
             int lines=0;for(String line:s.split("\n"))if(!line.trim().isEmpty())lines++;
-            String unit=lines==1?"linia":(lines%10>=2&&lines%10<=4&&(lines%100<12||lines%100>14))?"linie":"linii";
+            String unit=lines==1?"line":"lines";
             message.setText("BASIC V2   /   "+lines+" "+unit+"   /   "+bytes+" B PRG");
         }catch(BasicText.Issue ex){showError(ex);}
         colorize(code.getText(),s);

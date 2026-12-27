@@ -18,7 +18,7 @@ import java.nio.charset.StandardCharsets;
 final class Disk {
     static final class ExistingFile extends IllegalArgumentException {
         private static final long serialVersionUID=1L;
-        ExistingFile(){super("Plik już istnieje. Użyj innej nazwy lub prefiksu @0:.");}
+        ExistingFile(){super("File already exists. Use a different name or the @0: prefix.");}
     }
     private static final int BLOCKS=683, BAM=17*21*256;
     private static final int[] FIRST=new int[44];
@@ -32,7 +32,7 @@ final class Disk {
     private static void require(boolean value,String msg){if(!value)throw new IllegalArgumentException(msg);}
     private static int sector(int track,int sec,int blocks) {
         require(track>=1 && track<=42 && sec>=0 && sec<count(track) && FIRST[track]+sec<blocks,
-                "Nieprawidłowy sektor dyskietki.");
+                "Invalid disk sector.");
         return 256*(FIRST[track]+sec);
     }
     private static int bitPos(int track,int sec){return BAM+4*track+1+sec/8;}
@@ -54,10 +54,10 @@ final class Disk {
     }
     private static String validate(String name){
         name=name.trim().toUpperCase(Locale.ROOT);
-        require(name.length()>=1 && name.length()<=16,"Nazwa musi mieć od 1 do 16 znaków.");
+        require(name.length()>=1 && name.length()<=16,"The name must contain 1 to 16 characters.");
         for(int i=0;i<name.length();i++){
             int c=name.charAt(i);
-            require(c>=32 && c<=95 && "$@*?:,\"".indexOf(c)<0,"Niedozwolony znak w nazwie.");
+            require(c>=32 && c<=95 && "$@*?:,\"".indexOf(c)<0,"Invalid character in name.");
         }
         return name;
     }
@@ -110,10 +110,10 @@ final class Disk {
     private Disk(byte[] b){
         int n=0;
         for(int t=35;t<=42;t++)if(b.length==FIRST[t+1]*256 || b.length==FIRST[t+1]*257)n=t;
-        require(n!=0,"Nieznany rozmiar D64. Wybierz obraz 35–42 ścieżek.");
+        require(n!=0,"Unknown D64 size. Choose a 35–42 track image.");
         tracks=n;bytes=b;
         String diskName=decode(b,BAM+144,16);
-        title=diskName.isEmpty()?"BEZ NAZWY":diskName;
+        title=diskName.isEmpty()?"UNTITLED":diskName;
         String diskId=decode(b,BAM+162,2);id=diskId.isEmpty()?"00":diskId;
         boolean safe=n==35 && b.length==BLOCKS*256 && u(b,BAM+2)==65 && b[BAM]==18 && b[BAM+1]==1;
         int available=0;
@@ -131,7 +131,7 @@ final class Disk {
         int track=18,sec=1;
         while(track!=0) {
             int d=sector(track,sec,max);
-            require(!dirSeen[d/256] && directory.size()<18,"Błędny łańcuch katalogu D64.");
+            require(!dirSeen[d/256] && directory.size()<18,"Invalid D64 directory chain.");
             if(track!=18 || seen[d/256])safe=false;
             dirSeen[d/256]=true;seen[d/256]=true;directory.add(d);
             for(int i=0;i<8;i++){
@@ -144,18 +144,18 @@ final class Disk {
                 String name=decode(b,entry+5,16);
                 try {
                     int[] blocks=new int[seq?max:259];int length=0;
-                    require(t!=0,"Brak sektora początkowego.");
+                    require(t!=0,"Missing start sector.");
                     ByteArrayOutputStream data=new ByteArrayOutputStream();
                     boolean[] local=new boolean[max];
                     while(t!=0) {
                         int offset=sector(t,s,max);
-                        require(!local[offset/256] && length<blocks.length,"Pętla bloku PRG.");
+                        require(!local[offset/256] && length<blocks.length,"PRG block loop.");
                         if(seen[offset/256] || t==18)safe=false;
                         local[offset/256]=true;seen[offset/256]=true;
                         blocks[length++]=t*256+s;
                         t=u(b,offset);s=u(b,offset+1);
                         int size=t==0?s-1:254;
-                        require(size>=0 && (seq || data.size()+size<=65538),"Nieprawidłowa długość PRG.");
+                        require(size>=0 && (seq || data.size()+size<=65538),"Invalid PRG length.");
                         data.write(b,offset+2,size);
                     }
                     if(length!=word(b,entry+30)||name.isEmpty())safe=false;
@@ -230,23 +230,23 @@ final class Disk {
     }
     Disk save(String spec,byte[] prg) {return store(spec,prg,false);}
     Disk store(String spec,byte[] prg,boolean seq) {
-        require(writable,"Obraz tylko do odczytu. Utwórz nową dyskietkę.");
+        require(writable,"Read-only image. Create a new disk.");
         boolean replace=spec.startsWith("@");
         String name=fileName(spec);
         if(!seq)new Media.Program(name,prg);
-        require(prg.length<=664*254,"Dyskietka jest pełna.");
+        require(prg.length<=664*254,"Disk is full.");
         byte[] b=bytes.clone();
         int slot=vacant;
         for(Entry file:files) if(file.name.equals(name)){
             if(!replace)throw new ExistingFile();
-            slot=file.slot;require(!file.locked,"Plik jest zabezpieczony.");
-            require(file.seq==seq,"Plik ma inny typ.");
+            slot=file.slot;require(!file.locked,"File is protected.");
+            require(file.seq==seq,"File has a different type.");
             for(int code:file.chain)mark(b,code>>8,code&255,true);
             break;
         }
         if(slot<0) {
             int s=2;while(s<19 && !free(b,18,s))s++;
-            require(s<19,"Katalog jest pełny.");
+            require(s<19,"Directory is full.");
             int tail=directory.get(directory.size()-1);
             b[tail]=18;b[tail+1]=(byte)s;mark(b,18,s,false);
             slot=sector(18,s,BLOCKS);
@@ -268,7 +268,7 @@ final class Disk {
                 written+=chunk;b[last+1]=(byte)(chunk+1);
             }
         }
-        require(blocks>0 && written==prg.length,"Dyskietka jest pełna.");
+        require(blocks>0 && written==prg.length,"Disk is full.");
         put(b,slot+30,blocks);
         return new Disk(b);
     }

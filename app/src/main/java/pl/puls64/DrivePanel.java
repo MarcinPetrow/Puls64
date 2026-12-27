@@ -50,9 +50,9 @@ final class DrivePanel extends Dialog {
         for(int col:new int[]{0xffea5334,0xfff58a30,0xffffd04d,0xff7cbca6,0xff7c91d4}){
             View stripe=new View(activity);stripe.setBackgroundColor(col);title.addView(stripe,dp(4),dp(23));
         }
-        TextView heading=text("Stacja 8",20,bold,0xfffff3dd);heading.setPadding(dp(13),0,0,0);
+        TextView heading=text("Drive 8",20,bold,0xfffff3dd);heading.setPadding(dp(13),0,0,0);
         title.addView(heading,weight(54));
-        TextView close=action("Zamknij",INK,0xffefe3cf,this::dismiss);
+        TextView close=action("Close",INK,0xffefe3cf,this::dismiss);
         title.addView(close,dp(80),dp(48));
         title.setPadding(dp(18),0,dp(5),0);
         root.addView(title,MATCH,dp(56));
@@ -63,7 +63,7 @@ final class DrivePanel extends Dialog {
         boolean serial=drive.serial;
         Drive.Pack pack=drive.pack;
         if(pack!=null){
-            TextView subtitle=text("DYSKI GRY   /   "+(pack.index+1)+" Z "+pack.sides.length,13,bold,GREY);
+            TextView subtitle=text("GAME DISKS   /   "+(pack.index+1)+" OF "+pack.sides.length,13,bold,GREY);
             subtitle.setPadding(dp(3),0,0,dp(6));body.addView(subtitle,MATCH,WRAP);
             for(int i=0;i<pack.sides.length;i++){
                 final int id=i;
@@ -78,41 +78,41 @@ final class DrivePanel extends Dialog {
                 LinearLayout labels=column();labels.setGravity(Gravity.CENTER_VERTICAL);
                 labels.setPadding(dp(10),0,dp(4),0);
                 Drive.State part=pack.sides[i];
-                TextView name=text((part.disk==null?"Pusta":part.disk.title)+(part.changed?" *":""),16,bold,fg);
+                TextView name=text((part.disk==null?"Empty":part.disk.title)+(part.changed?" *":""),16,bold,fg);
                 name.setSingleLine(true);name.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 labels.addView(name,MATCH,WRAP);
                 TextView filename=text(pack.names[i],12,bold,selected?0xffb3dfcf:GREY);
                 filename.setSingleLine(true);filename.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
                 labels.addView(filename,MATCH,WRAP);item.addView(labels,weight(55));
-                item.addView(text(selected?"Aktywny":"Włóż ›",13,bold,selected?0xffb3eacf:RED),WRAP,dp(50));
-                item.setContentDescription("Dysk "+(i+1));
+                item.addView(text(selected?"Active":"Insert ›",13,bold,selected?0xffb3eacf:RED),WRAP,dp(50));
+                item.setContentDescription("Disk "+(i+1));
                 if(!selected)bind(item,()->owner.pickSide(pack,id));
                 body.addView(item,MATCH,dp(58));gap(body,6);
             }
-            body.addView(text("Zmiana dysku nie resetuje gry. Zapisz stan, aby zachować cały zestaw i postęp.",13,bold,GREY),MATCH,WRAP);
+            body.addView(text("Changing disks does not reset the game. Save a state to keep the entire set and your progress.",13,bold,GREY),MATCH,WRAP);
             gap(body,7);
-            body.addView(action("Wróć do poprzedniej dyskietki",0xffd7cbb7,INK,()->owner.leavePack(pack)),MATCH,dp(43));
+            body.addView(action("Return to previous disk",0xffd7cbb7,INK,()->owner.leavePack(pack)),MATCH,dp(43));
             gap(body,14);
         }
         LinearLayout modes=row();
         modes.setPadding(dp(9),dp(3),dp(3),dp(3));
         modes.setBackground(shape(0xffd9cebb,10));
-        modes.addView(text("TRYB",12,bold,GREY),weight(41));
-        modes.addView(action("Szybki",serial?Color.TRANSPARENT:INK,serial?INK:Color.WHITE,
+        modes.addView(text("MODE",12,bold,GREY),weight(41));
+        modes.addView(action("Fast",serial?Color.TRANSPARENT:INK,serial?INK:Color.WHITE,
                 ()->owner.serialMode(false)),weight(41));
         modes.addView(action("IEC",serial&&unit==null?INK:Color.TRANSPARENT,serial&&unit==null?Color.WHITE:INK,
                 ()->owner.serialMode(true)),weight(41));
         modes.addView(action("1541",unit!=null?INK:Color.TRANSPARENT,unit!=null?Color.WHITE:INK,owner::choose1541),weight(41));
         body.addView(modes,MATCH,dp(47));
         gap(body,7);
-        String traffic=String.format(Locale.ROOT,"IEC   Do C64 %d B   Do stacji %d B",drive.iec.sent,drive.iec.received);
-        if(unit!=null)traffic=unit.cpu.jam?"1541 zatrzymana. Sprawdź ROM.":String.format(Locale.ROOT,"6502   •   Ścieżka %d   •   %s",unit.halfTrack/2,unit.motor?"Odczyt":"Gotowa");
+        String traffic=String.format(Locale.ROOT,"IEC   To C64 %d B   To drive %d B",drive.iec.sent,drive.iec.received);
+        if(unit!=null)traffic=unit.cpu.jam?"1541 stopped. Check the ROM.":String.format(Locale.ROOT,"6502   •   Track %d   •   %s",unit.halfTrack/2,unit.motor?"Reading":"Ready");
         TextView stats=text(traffic,12,bold,GREY);
         stats.setGravity(Gravity.CENTER_HORIZONTAL|Gravity.CENTER_VERTICAL);
         body.addView(stats,MATCH,WRAP);
         if(serial){
             gap(body,6);
-            body.addView(action(owner.engine.turbo?"Przyspieszenie LOAD   ·   do 4×":"Przyspieszenie LOAD   ·   wył.",0xffd7cbb7,INK,owner::toggleTurbo),MATCH,dp(43));
+            body.addView(action(owner.engine.turbo?"LOAD acceleration   ·   up to 4×":"LOAD acceleration   ·   off",0xffd7cbb7,INK,owner::toggleTurbo),MATCH,dp(43));
         }
         if(drive.dos.code()!=0 && drive.dos.code()!=73){
             TextView fault=text(drive.dos.message,12,mono,RED);
@@ -120,17 +120,17 @@ final class DrivePanel extends Dialog {
             body.addView(fault,MATCH,WRAP);
         }
         if(drive.dos.pendingFiles>0)
-            body.addView(text("Zapis w toku. Zamknij plik przez CLOSE.",13,bold,RED),MATCH,WRAP);
+            body.addView(text("Write in progress. Close the file using CLOSE.",13,bold,RED),MATCH,WRAP);
         gap(body,7);
         if(disk!=null){
             LinearLayout label=row();
             label.addView(text(disk.title,19,bold,INK),weight(34));
             label.addView(text("D64",13,mono,GREY),WRAP,dp(34));
             body.addView(label,MATCH,dp(34));
-            String status=disk.writable&&unit==null?disk.freeBlocks+" bloków wolnych":"Tylko do odczytu";
-            body.addView(text(status+"  ·  "+disk.tracks+" ścieżek",12,mono,GREY),MATCH,dp(24));
+            String status=disk.writable&&unit==null?disk.freeBlocks+" blocks free":"Read-only";
+            body.addView(text(status+"  ·  "+disk.tracks+" tracks",12,mono,GREY),MATCH,dp(24));
             if(snapshot.changed){
-                body.addView(text(pack!=null?"Zmiany w kopii gry. Zapisz stan lub wyeksportuj D64.":"Zmiany zapisane w aplikacji. Wyeksportuj kopię przed wymianą dyskietki.",13,bold,RED),MATCH,WRAP);
+                body.addView(text(pack!=null?"Changes in game copy. Save a state or export D64.":"Changes stored in the app. Export a copy before changing disks.",13,bold,RED),MATCH,WRAP);
             }
             gap(body,10);
             if(!disk.files.isEmpty()){
@@ -159,25 +159,25 @@ final class DrivePanel extends Dialog {
                     list.addView(file,MATCH,dp(48));
                 }
                 body.addView(list,MATCH,WRAP);
-            } else body.addView(text("Brak programów PRG. Zapisz swój program z BASIC-a.",14,bold,INK),MATCH,WRAP);
+            } else body.addView(text("No PRG programs. Save your program from BASIC.",14,bold,INK),MATCH,WRAP);
             gap(body,10);
-            body.addView(action("Pokaż katalog w BASIC-u",INK,0xfffaf2e2,owner::typeDirectory),MATCH,dp(46));
+            body.addView(action("Show directory in BASIC",INK,0xfffaf2e2,owner::typeDirectory),MATCH,dp(46));
             gap(body,8);
             LinearLayout files=row();
-            files.addView(action("Eksportuj D64",RED,Color.WHITE,()->owner.exportDisk(snapshot)),weight(46));
-            space(files,8);files.addView(action("Wysuń",0xffd7cbb7,INK,()->owner.exchange(null)),weight(46));
+            files.addView(action("Export D64",RED,Color.WHITE,()->owner.exportDisk(snapshot)),weight(46));
+            space(files,8);files.addView(action("Eject",0xffd7cbb7,INK,()->owner.exchange(null)),weight(46));
             body.addView(files,MATCH,dp(46));
         } else {
-            body.addView(text("Stacja jest pusta",18,bold,INK),MATCH,dp(34));
-            body.addView(text("Wybierz obraz z telefonu lub utwórz nową dyskietkę dla swoich programów.",14,bold,GREY),MATCH,WRAP);
+            body.addView(text("Drive is empty",18,bold,INK),MATCH,dp(34));
+            body.addView(text("Choose an image from your phone or create a new disk for your programs.",14,bold,GREY),MATCH,WRAP);
         }
         gap(body,8);
         LinearLayout tools=row();
-        tools.addView(action("Otwórz D64",0xffd7cbb7,INK,owner::pickDisk),weight(46));
-        space(tools,8);tools.addView(action("Nowa",0xffd7cbb7,INK,owner::blankDisk),weight(46));
+        tools.addView(action("Open D64",0xffd7cbb7,INK,owner::pickDisk),weight(46));
+        space(tools,8);tools.addView(action("New",0xffd7cbb7,INK,owner::blankDisk),weight(46));
         body.addView(tools,MATCH,dp(46));
         gap(body,5);
-        body.addView(action("Dyskietka z przykładami",PAPER,RED,owner::demoDisk),MATCH,dp(43));
+        body.addView(action("Example disk",PAPER,RED,owner::demoDisk),MATCH,dp(43));
         root.addView(scroll,new LinearLayout.LayoutParams(MATCH,WRAP,1));
         setContentView(root);
     }

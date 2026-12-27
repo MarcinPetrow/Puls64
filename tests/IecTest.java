@@ -87,7 +87,7 @@ public final class IecTest {
                 "serial SAVE through stock ROM");
         Drive.State saved=m.drive.state;
         type(m,"SAVE\"WYJSCIE\",8");
-        test(m.drive.state==saved && m.drive.dos.code()==63 && m.drive.message.contains("już istnieje"),
+        test(m.drive.state==saved && m.drive.dos.code()==63 && m.drive.message.contains("already exists"),
                 "duplicate serial SAVE reports failure without overwrite");
         type(m,"VERIFY\"WYJSCIE\",8");
         test((m.ram[0x90]&16)==0 && m.screen().contains("READY."),"serial VERIFY");

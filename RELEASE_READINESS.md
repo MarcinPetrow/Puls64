@@ -1,5 +1,7 @@
 # Gotowość Puls64 do publikacji w Google Play
 
+> 0.8.2 (27.12.2026): English UI and screenshots; see [verification](verification/localization-0.8.2/RESULTS.md). No change to source publication or Google Play readiness gates.
+
 > Rewizja źródłowa 27.12.2026: wyłącznie kontakt **info@boldmerge.io**, polityka prywatności, odnośnik do źródeł i testy treści. Wyniki pełnego builda z 26.12 dotyczą poprzedniej rewizji kontaktu, bez zmian rdzenia. CI ma zweryfikować nową rewizję; nie dystrybuować starych APK/AAB jako aktualnych.
 
 > Aktualizacja 27.12.2026: **GO dla publicznego repozytorium źródłowego, NO-GO dla Google Play / publikacji APK/AAB.** Poniżej historyczny plan 0.8.0. Zob. [LEGAL_PRIVACY_AUDIT.md](LEGAL_PRIVACY_AUDIT.md), [PRIVACY.md](PRIVACY.md) i [aktualną ponowną weryfikację 0.8.1](verification/revalidation-0.8.1/REVALIDATION.md).

@@ -47,7 +47,7 @@ final class PanelView extends View {
         bold=Typeface.createFromAsset(getContext().getAssets(),"type/display.ttf");
         mono=Typeface.createFromAsset(getContext().getAssets(),"type/mono.ttf");
         setFocusable(true);setFocusableInTouchMode(true);setClickable(true);
-        setContentDescription("Puls 64. Ekran, klawiatura i joystick emulatora.");
+        setContentDescription("Puls 64. Emulator screen, keyboard and joystick.");
     }
     void refresh(){dirty=true;invalidate();}
     @Override protected void onSizeChanged(int w,int h,int oldW,int oldH){
@@ -137,10 +137,10 @@ final class PanelView extends View {
                 primary?0xffd75129:dark?0xff393530:0xffded4c2);
             float mid=x+width/2;
             if(primary){
-                icon(id,mid-33,y+20,ink);label("Wczytaj",mid+11,y+20,14.4f,ink,bold);
+                icon(id,mid-33,y+20,ink);label("Load",mid+11,y+20,14.4f,ink,bold);
             } else if(dark){
                 icon(id,mid-(id.equals("RUN")?20:22),y+20,id.equals("RUN")?0xffa3e6ba:0xffff8c68);
-                label(id.equals("RUN")&&engine.paused?"Wznów":id,mid+9,y+20,13.4f,ink,bold);
+                label(id.equals("RUN")&&engine.paused?"Resume":id,mid+9,y+20,13.4f,ink,bold);
             } else icon(id.equals("PAUSE")&&engine.paused?"RUN":id,mid,y+20,ink);
             hit(id,x,y,width,45);x+=width;
         }
@@ -155,7 +155,7 @@ final class PanelView extends View {
             String key=i==0?"KEYBOARD":"JOYSTICK";
             int ink=selected?MILK:TEXT;
             icon(key,mid-(i==0?44:36),y+20,ink);
-            label(i==0?"Klawiatura":"Joystick",mid+14,y+20,14,ink,bold);
+            label(i==0?"Keyboard":"Joystick",mid+14,y+20,14,ink,bold);
             hit(key,l,y,w*.5f,41);
         }
     }
@@ -172,7 +172,7 @@ final class PanelView extends View {
     private String caption(String id,boolean shifted){
         switch(id){
             case "UP":return "↑";case "DOWN":return "↓";case "LEFT":return "←";case "RIGHT":return "→";
-            case "SPACE":return "SPACJA";case "CBM":return "C=";
+            case "SPACE":return "SPACE";case "CBM":return "C=";
             case "DEL":return shifted?"INS":"DEL";case "HOME":return shifted?"CLR":"HOME";
             case "SHIFT":return "SHIFT";
         }
@@ -249,19 +249,19 @@ final class PanelView extends View {
         float y=53+mh;
         box(13,y+5,95,23,5,0xffbcad97);
         box(14,y+5.5f,93,21,4.5f,0xfff8efde);
-        label("EDYTOR  ›",60,y+16,11.5f,0xff85351c,bold);
+        label("EDITOR  ›",60,y+16,11.5f,0xff85351c,bold);
         hit("EDITOR",8,y,105,33);
         float center=W*.47f;
         box(center-56,y+5,112,23,5,0xffbcb09d);
         box(center-55,y+5.5f,110,21,4.5f,0xff393430);
         for(int i=0;i<3;i++)box(center-36+i*4,y+11,3,10,1,i==0?0xffef5931:i==1?0xffffba53:0xff7fceb7);
         Drive.Pack set=engine.drive.pack;
-        label(set==null?"GRY  ›":"DYSK "+(set.index+1)+"/"+set.sides.length,center+8,y+16,set==null?12:11,MILK,bold);
+        label(set==null?"GAMES  ›":"DISK "+(set.index+1)+"/"+set.sides.length,center+8,y+16,set==null?12:11,MILK,bold);
         hit(set==null?"GAMES":"DRIVE",center-58,y,116,33);
         float saveX=W-67;
         box(saveX-54,y+5,108,23,5,0xffbcad97);
         box(saveX-53,y+5.5f,106,21,4.5f,0xfff8efde);
-        label("STANY  ›",saveX,y+16,11.5f,0xff85351c,bold);
+        label("STATES  ›",saveX,y+16,11.5f,0xff85351c,bold);
         hit("STATES",saveX-58,y,116,33);
         y+=33;toolbar(10,y,W-20);
         y+=55;line(0,y,W,y,1,0xffb6ac99);line(0,y+1,W,y+1,1,0xfff9f0e2);
@@ -271,9 +271,9 @@ final class PanelView extends View {
         if(!joystick)keyboard(7,y,W-14,h);
         else {
             float r=Math.min(86,(h-70)*.45f);
-            port(W-72,y+24);label("STEROWANIE",66,y+24,12,MUTE,mono);
+            port(W-72,y+24);label("CONTROLS",66,y+24,12,MUTE,mono);
             pad(W*.273f,y+h*.54f,r);fire(W*.76f,y+h*.54f,r*.67f);
-            if(h>=275){label("KIERUNEK",W*.273f,y+h-25,11,MUTE,mono);label("AKCJA",W*.76f,y+h-25,11,MUTE,mono);}
+            if(h>=275){label("DIRECTION",W*.273f,y+h-25,11,MUTE,mono);label("ACTION",W*.76f,y+h-25,11,MUTE,mono);}
         }
     }
     private void landscape(){
@@ -294,7 +294,7 @@ final class PanelView extends View {
             icon(engine.paused?"RUN":"PAUSE",r+28,30,TEXT);hit("PAUSE",r+3,5,50,48);
             pad(l,H*.51f,Math.min(85,l-10));fire(r,H*.51f,Math.min(60,l-20));
             port(l,H-34);
-            box(r-51,H-51,102,34,6,DARK);label("SPACJA",r,H-34,12,MILK,bold);hit("KSPACE",r-52,H-55,104,42);
+            box(r-51,H-51,102,34,6,DARK);label("SPACE",r,H-34,12,MILK,bold);hit("KSPACE",r-52,H-55,104,42);
         }
     }
     private void renderPanelCache(){
@@ -318,7 +318,7 @@ final class PanelView extends View {
         if(driveSequence!=engine.drive.sequence){
             driveSequence=engine.drive.sequence;
             String message=engine.drive.message;
-            if(!message.isEmpty()&&!message.startsWith("Wczytano "))
+            if(!message.isEmpty()&&!message.startsWith("Loaded "))
                 android.widget.Toast.makeText(host,message,android.widget.Toast.LENGTH_SHORT).show();
         }
         if(lastBusy!=engine.drive.iec.busy||lastSerial!=engine.drive.serial||drawnDisk!=engine.drive.state||dirty||layer==null||lastPaused!=engine.paused||lastJam!=engine.jam||lastSound!=engine.sound)renderPanelCache();
@@ -334,8 +334,8 @@ final class PanelView extends View {
         if(engine.paused||engine.jam){
             g=canvas;
             box(display.left,display.top,display.width(),display.height(),0,0x880b0c1a);
-            label(engine.jam?"CPU JAM  ·  RESET":"PAUZA",display.centerX(),display.centerY()-10,19,MILK,bold);
-            label(engine.jam?"Dotknij, aby zresetować":"Dotknij, aby wznowić",display.centerX(),display.centerY()+14,13,MILK,bold);
+            label(engine.jam?"CPU JAM  ·  RESET":"PAUSED",display.centerX(),display.centerY()-10,19,MILK,bold);
+            label(engine.jam?"Tap to reset":"Tap to resume",display.centerX(),display.centerY()+14,13,MILK,bold);
         }
         canvas.restore();
     }

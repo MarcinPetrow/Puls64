@@ -55,7 +55,7 @@ public final class MainActivity extends Activity {
     private void toast(String msg){Toast.makeText(this,msg,Toast.LENGTH_SHORT).show();}
     void problem(Exception error){
         runOnUiThread(()->{
-            if(!isFinishing() && !isDestroyed())new AlertDialog.Builder(this).setTitle("Nie udało się wykonać operacji")
+            if(!isFinishing() && !isDestroyed())new AlertDialog.Builder(this).setTitle("Operation failed")
                 .setMessage(error.getMessage()).setPositiveButton("OK",null).show();
         });
     }
@@ -72,7 +72,7 @@ public final class MainActivity extends Activity {
         Roms rom=original;
         if(prefs.getBoolean("custom",false)){
             try{rom=Media.romZip(romFile.openRead());}
-            catch(Exception e){toast("Nie można wczytać ROM-ów. Uruchomiono Open ROMs.");}
+            catch(Exception e){toast("Cannot load ROMs. Open ROMs have been started.");}
         }
         custom=rom.custom;
         extended=prefs.getBoolean("extended",true);crt=prefs.getBoolean("crt",true);
@@ -86,7 +86,7 @@ public final class MainActivity extends Activity {
             driveRom=data;
             if(prefs.getBoolean("hardware8",false))engine.drive.hardware(data);
         }catch(java.io.FileNotFoundException missing){/* Optional firmware. */}
-        catch(Exception e){toast("Nie udało się otworzyć ROM-u stacji. Dostępny jest tryb IEC.");}
+        catch(Exception e){toast("Cannot open the drive ROM. IEC mode is available.");}
         panel=new PanelView(this);
         panel.port=prefs.getInt("port",2);
         FrameLayout root=new FrameLayout(this);
@@ -184,19 +184,19 @@ public final class MainActivity extends Activity {
             try{
                 String listing=BasicText.listing(Media.saveBasic(m));
                 runOnUiThread(()->{
-                    if(!isDestroyed()&&target.isShowing())target.offer("Pamiec.bas",listing);
+                    if(!isDestroyed()&&target.isShowing())target.offer("Memory.bas",listing);
                 });
             }catch(Exception e){problem(e);}
         });
     }
     void sendEditor(EditorPanel source,Media.Program program,boolean run){
-        String details="Komputer zresetuje się. Program w edytorze zastąpi zawartość RAM. Szkic pozostanie w edytorze.";
-        if(engine.cartridge!=null)details+="\nKartridż zostanie wysunięty.";
-        if(engine.drive.dos.pendingFiles>0)details+="\n\nReset porzuci otwarty zapis do stacji.";
-        if(!custom&&!extended)details+="\n\nWbudowany BASIC działa bez rozszerzenia. Niektóre instrukcje mogą nie działać.";
-        String label=run?"Uruchom":"Wczytaj";
-        new AlertDialog.Builder(this).setTitle(run?"Uruchomić program?":"Wczytać program do RAM?")
-            .setMessage(details).setNegativeButton("Anuluj",null)
+        String details="The computer will reset. The program in the editor will replace RAM contents. Your draft will remain in the editor.";
+        if(engine.cartridge!=null)details+="\nThe cartridge will be ejected.";
+        if(engine.drive.dos.pendingFiles>0)details+="\n\nReset will discard unfinished drive writes.";
+        if(!custom&&!extended)details+="\n\nBuilt-in BASIC is running without extensions. Some statements may not work.";
+        String label=run?"Run":"Load";
+        new AlertDialog.Builder(this).setTitle(run?"Run program?":"Load program into RAM?")
+            .setMessage(details).setNegativeButton("Cancel",null)
             .setPositiveButton(label,(d,i)->{
                 source.dismiss();
                 load(program,run,run&&program.name.equalsIgnoreCase("snake64.bas"),null);
@@ -204,10 +204,10 @@ public final class MainActivity extends Activity {
     }
     private void resumeMachine(){engine.paused=false;engine.jam=false;panel.refresh();}
     private void confirmReset(){
-        new AlertDialog.Builder(this).setTitle("Zrestartować komputer?")
-            .setMessage("Reset wyczyści RAM i porzuci niezakończone zapisy do plików.")
+        new AlertDialog.Builder(this).setTitle("Restart computer?")
+            .setMessage("Reset will clear RAM and discard unfinished file writes.")
             .setPositiveButton("Reset",(d,i)->{panel.clearTouches();engine.dispatch(Machine::power);resumeMachine();})
-            .setNegativeButton("Anuluj",null).show();
+            .setNegativeButton("Cancel",null).show();
     }
     private void initDrive() {
         diskFile=new AtomicFile(new File(getFilesDir(),"drive8.bin"));
@@ -226,7 +226,7 @@ public final class MainActivity extends Activity {
         try(InputStream input=diskFile.openRead()){
             int flag=input.read();
             if(flag==0)return;
-            if(flag!=1&&flag!=2)throw new IOException("Nieprawidłowy zapis dyskietki.");
+            if(flag!=1&&flag!=2)throw new IOException("Invalid disk data.");
             drive.state=new Drive.State(Disk.open(Media.limited(input,220000)),flag==2);
         }catch(java.io.FileNotFoundException missing){
             try{drive.state=new Drive.State(Disk.open(asset("puls64.d64")),false);}
@@ -246,7 +246,7 @@ public final class MainActivity extends Activity {
     }
     void serialMode(boolean serial){
         if(engine.drive.iec.unit!=null){useDriveMode(null,serial);return;}
-        if(engine.drive.busy()){toast("Trwa transmisja. Zaczekaj na jej zakończenie.");return;}
+        if(engine.drive.busy()){toast("Transfer in progress. Wait for it to finish.");return;}
         engine.drive.serial=serial;
         prefs.edit().putBoolean("serial",serial).putBoolean("hardware8",false).apply();
         panel.refresh();diskPanel();
@@ -257,24 +257,24 @@ public final class MainActivity extends Activity {
         diskPanel();
     }
     void choose1541(){
-        AlertDialog.Builder b=new AlertDialog.Builder(this).setTitle("Stacja Commodore 1541")
-            .setMessage("Ten tryb uruchamia procesor stacji i dwa układy VIA. Wymaga własnego ROM-u stacji 1541 (16 KiB). Obraz D64 będzie chroniony przed zapisem. Do zapisu plików użyj trybu IEC lub Szybki.\n\nZmiana trybu resetuje stację. Przed zmianą zakończ transmisję.")
-            .setNegativeButton("Anuluj",null);
+        AlertDialog.Builder b=new AlertDialog.Builder(this).setTitle("Commodore 1541 drive")
+            .setMessage("This mode runs the drive CPU and two VIA chips. It requires your own 1541 drive ROM (16 KiB). The D64 image will be write-protected. Use IEC or Fast mode to write files.\n\nChanging modes resets the drive. Finish any transfer first.")
+            .setNegativeButton("Cancel",null);
         if(driveRom!=null){
-            b.setPositiveButton("Włącz 1541",(d,i)->useDriveMode(driveRom,true));
-            b.setNeutralButton("Inny ROM",(d,i)->pick(ROM1541));
-        }else b.setPositiveButton("Wybierz ROM",(d,i)->pick(ROM1541));
+            b.setPositiveButton("Enable 1541",(d,i)->useDriveMode(driveRom,true));
+            b.setNeutralButton("Other ROM",(d,i)->pick(ROM1541));
+        }else b.setPositiveButton("Choose ROM",(d,i)->pick(ROM1541));
         b.show();
     }
     private void replaceDriveRom(byte[] data){
-        new AlertDialog.Builder(this).setTitle("Włączyć 1541 z wybranym ROM-em?")
-            .setMessage("Plik zostanie zapisany lokalnie jako ROM stacji. Użyj kompatybilnego obrazu, do którego masz prawa. Dyskietki w tym trybie są tylko do odczytu.")
-            .setNegativeButton("Anuluj",null).setPositiveButton("Włącz",(d,i)->useDriveMode(data,true)).show();
+        new AlertDialog.Builder(this).setTitle("Enable 1541 with the selected ROM?")
+            .setMessage("The file will be stored locally as the drive ROM. Use a compatible image you have the right to use. Disks in this mode are read-only.")
+            .setNegativeButton("Cancel",null).setPositiveButton("Enable",(d,i)->useDriveMode(data,true)).show();
     }
     private void useDriveMode(byte[] data,boolean serial){
         engine.dispatch(m->{
             if(m.drive.busy()||m.waitingForLoad()||m.loading()){
-                runOnUiThread(()->toast("Trwa transmisja. Zaczekaj na jej zakończenie."));return;
+                runOnUiThread(()->toast("Transfer in progress. Wait for it to finish."));return;
             }
             if(data!=null&&data!=driveRom){
                 FileOutputStream out=null;
@@ -293,20 +293,20 @@ public final class MainActivity extends Activity {
     void pickSide(Drive.Pack pack,int index){
         engine.dispatch(m->{
             if(m.drive.pack!=pack||m.drive.busy()||m.waitingForLoad()||m.loading()){
-                runOnUiThread(()->toast("Nie można teraz zmienić dyskietki. Sprawdź stan stacji."));return;
+                runOnUiThread(()->toast("Cannot change the disk now. Check the drive status."));return;
             }
             if(index<0)m.drive.leave();else m.drive.select(index);
             runOnUiThread(()->{
                 if(isDestroyed())return;panel.refresh();
-                toast(index<0?"Przywrócono poprzednią dyskietkę.":"Dysk "+(index+1)+" z "+pack.sides.length);
+                toast(index<0?"Previous disk restored.":"Disk "+(index+1)+" of "+pack.sides.length);
             });
         });
     }
     void leavePack(Drive.Pack pack){
         if(!pack.dirty()){pickSide(pack,-1);return;}
-        new AlertDialog.Builder(this).setTitle("Zamknąć zestaw dyskietek?")
-            .setMessage("Stracisz zmiany w kopiach gry. Możesz wcześniej zapisać stan komputera lub wyeksportować zmienione dyskietki.")
-            .setPositiveButton("Odrzuć zmiany",(d,i)->pickSide(pack,-1)).setNegativeButton("Anuluj",null).show();
+        new AlertDialog.Builder(this).setTitle("Close disk set?")
+            .setMessage("You will lose changes to the game copies. Save the computer state or export modified disks first.")
+            .setPositiveButton("Discard changes",(d,i)->pickSide(pack,-1)).setNegativeButton("Cancel",null).show();
     }
     void inspectSequence(Disk.Entry entry){
         StringBuilder preview=new StringBuilder();
@@ -318,8 +318,8 @@ public final class MainActivity extends Activity {
         if(entry.data.length>1024)preview.append("\n…");
         new AlertDialog.Builder(this).setTitle(entry.name+"   ·   SEQ")
             .setMessage(entry.data.length+" B    /    "+entry.blocks()+" BLK\n\n"+preview)
-            .setPositiveButton("Wróć do stacji",(d,i)->diskPanel())
-            .setNegativeButton("Zamknij",null).show();
+            .setPositiveButton("Back to drive",(d,i)->diskPanel())
+            .setNegativeButton("Close",null).show();
     }
     void pickDisk(){pick(MOUNT);}
     void demoDisk(){
@@ -328,9 +328,9 @@ public final class MainActivity extends Activity {
     void blankDisk(){
         EditText text=new EditText(this);
         text.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
-        text.setText("MOJE PROGRAMY");text.selectAll();text.setSingleLine(true);
-        AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Nazwa dyskietki")
-            .setView(text).setNegativeButton("Anuluj",null).setPositiveButton("Utwórz",null).show();
+        text.setText("MY PROGRAMS");text.selectAll();text.setSingleLine(true);
+        AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Disk name")
+            .setView(text).setNegativeButton("Cancel",null).setPositiveButton("Create",null).show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
             try{Disk fresh=Disk.blank(text.getText().toString());dialog.dismiss();exchange(fresh);}
             catch(IllegalArgumentException ex){text.setError(ex.getMessage());}
@@ -343,23 +343,23 @@ public final class MainActivity extends Activity {
                 runOnUiThread(()->{if(!isDestroyed())exchange(next);});return;
             }
             if(m.drive.busy()||m.waitingForLoad()||m.loading()){
-                runOnUiThread(()->toast("Stacja jest zajęta. Zaczekaj na koniec transmisji lub zamknij plik poleceniem CLOSE."));
+                runOnUiThread(()->toast("Drive is busy. Wait for the transfer or close the file using CLOSE."));
                 return;
             }
             try{
                 m.drive.mount(next);
                 runOnUiThread(()->{
                     if(isDestroyed()||isFinishing())return;
-                    panel.refresh();if(next!=null)diskPanel();else toast("Wysunięto dyskietkę.");
+                    panel.refresh();if(next!=null)diskPanel();else toast("Disk ejected.");
                 });
             }catch(IOException e){problem(e);}
         });
         if(!previous.changed){apply.run();return;}
-        new AlertDialog.Builder(this).setTitle("Zachować zmiany?")
-            .setMessage("Na dyskietce "+previous.disk.title+" są zmiany zapisane tylko w aplikacji. Po wymianie dyskietki ta kopia zniknie. Eksport pozostawi obecną dyskietkę w stacji.")
-            .setPositiveButton("Eksportuj",(d,i)->exportDisk(previous))
-            .setNegativeButton("Anuluj",null)
-            .setNeutralButton("Odrzuć zmiany",(d,i)->apply.run()).show();
+        new AlertDialog.Builder(this).setTitle("Keep changes?")
+            .setMessage("Disk "+previous.disk.title+" has changes stored only in the app. This copy will be lost when you change disks. Exporting keeps the current disk inserted.")
+            .setPositiveButton("Export",(d,i)->exportDisk(previous))
+            .setNegativeButton("Cancel",null)
+            .setNeutralButton("Discard changes",(d,i)->apply.run()).show();
     }
     void exportDisk(Drive.State snapshot){
         if(snapshot.disk==null)return;
@@ -370,19 +370,19 @@ public final class MainActivity extends Activity {
         try{startActivityForResult(intent,EXPORT);}catch(Exception e){problem(e);}
     }
     void typeDirectory(){
-        if(engine.cartridge!=null){toast("Najpierw wysuń kartridż w menu Kartridże CRT.");return;}
-        new AlertDialog.Builder(this).setTitle("Wczytać katalog do RAM?")
-            .setMessage("Przy napisie READY. emulator wpisze LOAD\"$\",8 i LIST. Katalog zastąpi program BASIC w pamięci. Pliki na dyskietce pozostaną bez zmian.")
-            .setPositiveButton("Wczytaj",(d,i)->{
+        if(engine.cartridge!=null){toast("Eject the cartridge from the CRT cartridges menu first.");return;}
+        new AlertDialog.Builder(this).setTitle("Load directory into RAM?")
+            .setMessage("At the READY. prompt, the emulator will enter LOAD\"$\",8 and LIST. The directory will replace the BASIC program in memory. Disk files remain unchanged.")
+            .setPositiveButton("Load",(d,i)->{
                 panel.clearTouches();panel.joystick=false;resumeMachine();
                 engine.dispatch(Machine::directory);
-            }).setNegativeButton("Anuluj",null).show();
+            }).setNegativeButton("Cancel",null).show();
     }
     private void menu(){
-        String mode=custom?"własne ROM-y":extended?"Open ROMs + BASIC":"Open ROMs";
-        String[] options={"Stany komputera   ·   zapisz lub wczytaj","Kartridże CRT   ·   "+(engine.cartridge==null?"otwórz":"podłączony"),"Edytor BASIC   ·   szkic i pliki BAS","Stacja 8   ·   dyskietki i tryb 1541","Zapisz program BASIC jako PRG","Wpisz lub wklej tekst","Reset komputera",
-            "RESTORE   ·   przerwanie NMI","Linie ekranu CRT   ·   "+(crt?"włączone":"wyłączone"),
-            "Oprogramowanie   ·   "+mode,"Sterowanie i zgodność","O aplikacji i licencje","Polityka prywatności"};
+        String mode=custom?"user ROMs":extended?"Open ROMs + BASIC":"Open ROMs";
+        String[] options={"Save states   ·   save or load","CRT cartridges   ·   "+(engine.cartridge==null?"open":"inserted"),"BASIC editor   ·   draft and BAS files","Drive 8   ·   disks and 1541 mode","Save BASIC program as PRG","Type or paste text","Reset computer",
+            "RESTORE   ·   NMI interrupt","CRT scanlines   ·   "+(crt?"on":"off"),
+            "Firmware   ·   "+mode,"Controls and compatibility","About and licenses","Privacy policy"};
         new AlertDialog.Builder(this).setTitle("Puls 64").setItems(options,(dialog,i)->{
             switch(i-4){
                 case -4:showStates();break;
@@ -403,35 +403,35 @@ public final class MainActivity extends Activity {
     }
     private void paste(){
         EditText text=new EditText(this);
-        text.setHint("10 PRINT \"HEJ\"\n20 GOTO 10");text.setMinLines(3);text.setMaxLines(8);
+        text.setHint("10 PRINT \"HELLO\"\n20 GOTO 10");text.setMinLines(3);text.setMaxLines(8);
         text.setTypeface(android.graphics.Typeface.MONOSPACE);
         text.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        AlertDialog box=new AlertDialog.Builder(this).setTitle("Wpisz tekst do C64").setView(text)
-            .setPositiveButton("Wpisz",null).setNegativeButton("Anuluj",null).show();
+        AlertDialog box=new AlertDialog.Builder(this).setTitle("Enter text into C64").setView(text)
+            .setPositiveButton("Enter",null).setNegativeButton("Cancel",null).show();
         box.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
             String s=text.getText().toString().replace("\r\n","\n").replace('\r','\n');
-            if(s.length()>4096){text.setError("Maksymalnie 4096 znaków.");return;}
-            if(Keys.textLengthCheck(s)>=0){text.setError("Użyj znaków z klawiatury C64, bez polskich liter.");return;}
-            for(String line:s.split("\n"))if(line.length()>79){text.setError("Wiersz może mieć do 79 znaków.");return;}
+            if(s.length()>4096){text.setError("Maximum 4096 characters.");return;}
+            if(Keys.textLengthCheck(s)>=0){text.setError("Use characters available on the C64 keyboard.");return;}
+            for(String line:s.split("\n"))if(line.length()>79){text.setError("A line can contain up to 79 characters.");return;}
             box.dismiss();resumeMachine();engine.dispatch(m->m.type(s+(s.endsWith("\n")?"":"\n")));
         });
     }
     private void firmware(){
-        String[] choices={"Open ROMs z rozszerzeniem BASIC","Open ROMs bez rozszerzenia","Importuj własne ROM-y z ZIP"};
-        new AlertDialog.Builder(this).setTitle("Wybierz ROM-y")
+        String[] choices={"Open ROMs with BASIC extensions","Open ROMs without extensions","Import your own ROMs from ZIP"};
+        new AlertDialog.Builder(this).setTitle("Choose ROMs")
             .setSingleChoiceItems(choices,custom?2:extended?0:1,(d,index)->{
                 d.dismiss();
                 if(index==2){
-                    new AlertDialog.Builder(this).setTitle("Własny zestaw ROM")
-                        .setMessage("Wybierz ZIP z trzema plikami.\n\nBASIC.ROM   8192 B\nKERNAL.ROM   8192 B\nCHARGEN.ROM   4096 B\n\nMożesz użyć też nazw zaczynających się od BASIC, KERNAL i CHARGEN. Użyj spójnego zestawu, do którego masz prawa.")
-                        .setPositiveButton("Wybierz ZIP",(b,i)->pick(ROM)).setNegativeButton("Anuluj",null).show();
+                    new AlertDialog.Builder(this).setTitle("Custom ROM set")
+                        .setMessage("Choose a ZIP containing three files.\n\nBASIC.ROM   8192 B\nKERNAL.ROM   8192 B\nCHARGEN.ROM   4096 B\n\nNames beginning with BASIC, KERNAL and CHARGEN also work. Use a matching set you have the right to use.")
+                        .setPositiveButton("Choose ZIP",(b,i)->pick(ROM)).setNegativeButton("Cancel",null).show();
                 } else change(original,index==0,null);
-            }).setNegativeButton("Anuluj",null).show();
+            }).setNegativeButton("Cancel",null).show();
     }
     private void change(Roms rom,boolean plus,byte[] archive) {
-        new AlertDialog.Builder(this).setTitle("Uruchomić wybrany zestaw?")
-            .setMessage("Komputer zostanie zresetowany. Niezapisane dane w RAM znikną.")
-            .setPositiveButton("Zastosuj",(d,i)->{
+        new AlertDialog.Builder(this).setTitle("Start selected ROM set?")
+            .setMessage("The computer will reset. Unsaved RAM data will be lost.")
+            .setPositiveButton("Apply",(d,i)->{
                 if(archive!=null){
                     FileOutputStream out=null;
                     try{out=romFile.startWrite();out.write(archive);romFile.finishWrite(out);}
@@ -440,28 +440,28 @@ public final class MainActivity extends Activity {
                 custom=rom.custom;extended=plus;
                 prefs.edit().putBoolean("custom",custom).putBoolean("extended",plus).apply();
                 panel.clearTouches();engine.change(rom,plus);resumeMachine();
-            }).setNegativeButton("Anuluj",null).show();
+            }).setNegativeButton("Cancel",null).show();
     }
     private void help(){
-        new AlertDialog.Builder(this).setTitle("Pierwsze kroki").setMessage(
-            "Gry otwierają zestaw siedmiu programów. W grze Sygnał 64 ustaw statek pod sygnałem i naciśnij FIRE. Po trzech trafieniach wybierz DYSK 1/2, dotknij drugiej dyskietki i naciśnij FIRE. W poziomie użyj menu ☰ → Stacja 8.\n\n Wybierz Impuls 64 i wciśnij FIRE. Łap kryształy, poruszając się w lewo i w prawo. FIRE przyspiesza statek.\n\nOtwórz plik lub ZIP pozwala wybrać grę z telefonu. Z D64 wczytasz program razem z roboczą kopią dyskietki. Otwórz ZIP z kilkoma D64, aby zmieniać dysk bez resetu. Zapisz stan przed wyjściem, żeby zachować zmiany. Z T64 można uruchomić pojedynczy program.\n\nWpisz 10 PRINT \"CZESC\" i naciśnij RETURN, potem RUN. LIST wyświetla program. SHIFT działa na następny klawisz. Dotknij ekranu, by go powiększyć lub wrócić.\n\nWczytaj → Kartridże CRT pozwala wybrać obraz z telefonu lub demo Pryzmat 64. FIRE zmienia kolory. Reset zachowuje kartridż. W tym samym menu możesz go wysunąć.\n\nStany pod ekranem otwierają trzy miejsca na zapis. W poziomie użyj menu ☰. Wczytanie przywraca również dyskietkę, kartridż i ROM-y. Po wczytaniu dotknij obrazu, aby wznowić. Ostatnie wczytanie można cofnąć.\n\nW Edytorze możesz zmienić przykład Fala albo otworzyć plik BAS z telefonu. Szkic zostaje w aplikacji. Zapisz kopię jako BAS lub PRG. Przycisk Do RAM wczytuje program bez uruchamiania.\n\nWczytaj → Snake 64 uruchamia grę. FIRE rozpoczyna rundę, włącza i wyłącza pauzę. Użyj joysticka w porcie 2. Orbita również używa portu 2. Przytrzymaj kierunek i FIRE. W poziomie ekran gry jest większy.\n\nW menu ☰ znajdziesz Stację 8. Aby wyświetlić katalog, wpisz LOAD\"$\",8 i LIST. Polecenie SAVE\"MOJE\",8 zapisze program w lokalnej kopii, a LOAD\"MOJE\",8 go wczyta. Zmiany pozostaną po restarcie. Eksportuj D64 przed wymianą dyskietki.\n\nObsługiwane są również PRG, P00 i pojedyncze programy z T64. W Stacji 8 przełączysz tryb LOAD i SAVE. Szybki kopiuje program do RAM. Tryb IEC przesyła bity przez port C64 i ładuje duże gry wolniej. Tryb 1541 używa własnego ROM-u stacji i czyta D64 bez zapisu. Opcja przyspieszania działa podczas LOAD i wycisza dźwięk. Magnetofon jest planowany w kolejnym wydaniu.\n\nWybierz REFLEKS z dyskietki z przykładami. Na zielonym ekranie naciśnij spację. Stacja zapisze Twój rekord w pliku SEQ. Z własnego BASIC-a użyj OPEN, PRINT#, INPUT#, GET# i CLOSE. Zapis pliku kończy się przy CLOSE.\n\nOpen ROMs nie implementują pełnego BASIC V2. Rozszerzenie dodaje m.in. tablice DIM, DATA, READ, RESTORE, ON GOTO, ON GOSUB i wielopolowe INPUT. W menu można użyć własnego zestawu ROM. Zapis PRG obejmuje program BASIC, bez stanu gry.")
+        new AlertDialog.Builder(this).setTitle("Getting started").setMessage(
+            "Games opens a collection of seven programs. In Sygnał 64, move the ship below each signal and press FIRE. After three hits, choose DISK 1/2, tap the second disk, and press FIRE. In landscape mode, use ☰ → Drive 8.\n\nChoose Impuls 64 and press FIRE. Catch crystals by moving left and right. FIRE speeds up the ship.\n\nOpen file or ZIP lets you choose a game from your phone. D64 loads the program with a working disk copy. Open a ZIP with multiple D64 images to swap disks without resetting. Save a state before exiting to keep changes. T64 supports loading individual programs.\n\nType 10 PRINT \"HELLO\" and press RETURN, then RUN. LIST displays the program. SHIFT applies to the next key. Tap the screen to zoom in or return.\n\nLoad → CRT cartridges lets you select an image from your phone or the Pryzmat 64 demo. FIRE changes colors. Reset keeps the cartridge inserted. Eject it from the same menu.\n\nSave states below the screen opens three save slots. In landscape, use ☰. Loading also restores the disk, cartridge and ROMs. Tap the screen to resume. The last successful load can be undone.\n\nIn the BASIC editor, change the Fala example or open a BAS file from your phone. Your draft stays in the app. Save a copy as BAS or PRG. To RAM loads without running.\n\nLoad → Snake 64 starts the game. FIRE starts a round and toggles pause. Use joystick port 2. Orbita also uses port 2. Hold a direction and FIRE. Landscape mode gives you a larger game screen.\n\nFind Drive 8 in the ☰ menu. To display the directory, type LOAD\"$\",8 and LIST. SAVE\"MYPROG\",8 saves your program to a local copy; LOAD\"MYPROG\",8 loads it. Changes survive restart. Export D64 before changing disks.\n\nPRG, P00 and individual programs from T64 are also supported. Drive 8 switches LOAD and SAVE modes. Fast copies the program into RAM. IEC transfers bits through the C64 port and loads large games more slowly. 1541 uses your own drive ROM and reads D64 without writing. Acceleration works during LOAD and mutes audio. Tape drive emulation is planned for a future release.\n\nChoose REFLEKS from the example disk. Press SPACE when the screen turns green. The drive saves your record in a SEQ file. In BASIC, use OPEN, PRINT#, INPUT#, GET# and CLOSE. File writing completes on CLOSE.\n\nOpen ROMs do not implement full BASIC V2. BASIC extensions add DIM arrays, DATA, READ, RESTORE, ON GOTO, ON GOSUB and multi-field INPUT, among others. You can use your own ROM set from the menu. PRG saving includes the BASIC program, not the game state.")
             .setPositiveButton("OK",null).show();
     }
     private void about(){
-        new AlertDialog.Builder(this).setTitle("Puls 64   /   0.8.1")
-            .setMessage("BoldMerge · Niezależny emulator C64 PAL. Autorski rdzeń Java. Copyright (C) 2026 Marcin Petrów (BoldMerge). GPL-3.0-or-later. Bez gwarancji w zakresie dopuszczonym prawem.\n\nŹródła tej wersji: https://github.com/MarcinPetrow/Puls64 (docelowa strona: https://boldmerge.io/puls64/sources/)\nKontakt: info@boldmerge.io. Wybierz Licencje, aby przeczytać warunki.\n\nOpen ROMs, kompilacja generic, ad178dbe. Paul Gardner-Stephen, Roman Standzikowski i współtwórcy. LGPL-3.0-or-later oraz MIT. Odpowiadające źródła ROM: 5192c683a098204e835b8c5529ecd24c808eba92. Repozytorium: github.com/MEGA65/open-roms. Źródła firmware i informacje licencyjne: https://boldmerge.io/puls64/sources/.\n\nSpace Grotesk i DM Mono na licencji SIL OFL 1.1.\n\nAplikacja działa lokalnie i nie wymaga dostępu do sieci.")
-            .setNeutralButton("Licencje",(d,i)->licenses()).setPositiveButton("OK",null).show();
+        new AlertDialog.Builder(this).setTitle("Puls 64   /   0.8.2")
+            .setMessage("BoldMerge · Independent PAL C64 emulator. Original Java core. Copyright (C) 2026 Marcin Petrów (BoldMerge). GPL-3.0-or-later. No warranty to the extent permitted by law.\n\nCorresponding source: https://github.com/MarcinPetrow/Puls64 (planned source page: https://boldmerge.io/puls64/sources/)\nContact: info@boldmerge.io. Select Licenses to read the terms.\n\nOpen ROMs, generic build, ad178dbe. Paul Gardner-Stephen, Roman Standzikowski and contributors. LGPL-3.0-or-later and MIT. Corresponding ROM sources: 5192c683a098204e835b8c5529ecd24c808eba92. Repository: github.com/MEGA65/open-roms. Firmware sources and licensing information: https://boldmerge.io/puls64/sources/.\n\nSpace Grotesk and DM Mono are licensed under SIL OFL 1.1.\n\nThe application runs locally and requires no network access.")
+            .setNeutralButton("Licenses",(d,i)->licenses()).setPositiveButton("OK",null).show();
     }
     private void privacyPolicy(){
         try{
-            new AlertDialog.Builder(this).setTitle("Polityka prywatności")
-                .setMessage(new String(asset("privacy-pl.txt"),StandardCharsets.UTF_8))
+            new AlertDialog.Builder(this).setTitle("Privacy policy")
+                .setMessage(new String(asset("privacy-en.txt"),StandardCharsets.UTF_8))
                 .setPositiveButton("OK",null).show();
         }catch(IOException e){problem(e);}
     }
     private void licenses(){
         String[] list={"legal/puls64.txt","legal/GPL-3.0.txt","rom/LICENSE","rom/COPYING.LESSER","rom/COPYING","rom/CONTRIBUTORS.md","rom/CREDITS.md","type/OFL-Space.txt","type/OFL-DM.txt"};
-        new AlertDialog.Builder(this).setTitle("Licencje").setItems(list,(d,i)->{
+        new AlertDialog.Builder(this).setTitle("Licenses").setItems(list,(d,i)->{
             try{new AlertDialog.Builder(this).setTitle(list[i]).setMessage(new String(asset(list[i]),StandardCharsets.UTF_8)).setPositiveButton("OK",null).show();}
             catch(IOException e){problem(e);}
         }).show();
@@ -476,31 +476,31 @@ public final class MainActivity extends Activity {
         panel.joystick=snapshot.info.joystick;panel.port=snapshot.info.port;
         prefs.edit().putInt("port",panel.port).putBoolean("serial",engine.drive.serial).apply();
         panel.clearTouches();panel.refresh();
-        toast("Przywrócono stan. Dotknij obrazu, żeby wznowić.");
+        toast("State restored. Tap the screen to resume.");
     }
     void cartridgeMenu(){
         Cartridge c=engine.cartridge;
-        String[] options=c==null?new String[]{"Otwórz plik CRT","Pryzmat 64   ·   demo Magic Desk"}
-                :new String[]{"Zmień kartridż z pliku CRT","Pryzmat 64   ·   demo Magic Desk","Wysuń kartridż"};
-        new AlertDialog.Builder(this).setTitle(c==null?"Kartridże CRT":c.name+"\n"+c.model)
+        String[] options=c==null?new String[]{"Open CRT file","Pryzmat 64   ·   Magic Desk demo"}
+                :new String[]{"Replace cartridge from CRT file","Pryzmat 64   ·   Magic Desk demo","Eject cartridge"};
+        new AlertDialog.Builder(this).setTitle(c==null?"CRT cartridges":c.name+"\n"+c.model)
             .setItems(options,(dialog,i)->{
                 if(i==0){pick(CARTRIDGE);return;}
                 try{confirmCartridge(i==1?new Cartridge(asset("pryzmat64.crt"),"Pryzmat 64"):null,i==1);}
                 catch(Exception e){problem(e);}
-            }).setNegativeButton("Zamknij",null).show();
+            }).setNegativeButton("Close",null).show();
     }
     void confirmCartridge(Cartridge next,boolean demo){
-        String details=next==null?"Po wyjęciu kartridża uruchomi się BASIC.":next.model+"   ·   "+((next.image.length-64)/1024)+" KB";
-        if(demo)details+="\n\nNaciśnij FIRE w porcie 2, żeby przełączyć bank ROM i zmienić kolory.";
+        String details=next==null?"BASIC will start when the cartridge is ejected.":next.model+"   ·   "+((next.image.length-64)/1024)+" KB";
+        if(demo)details+="\n\nPress FIRE on port 2 to switch ROM banks and change colors.";
         if(next!=null&&next.type==Cartridge.SUPER&&"IMPULS 64".equals(next.name))
-            details+="\n\nZłap kryształy statkiem. Poruszaj się w lewo i w prawo. FIRE rozpoczyna grę i przyspiesza ruch. Masz trzy życia.";
-        if(next!=null&&next.type==Cartridge.GMOD2)details+="\n\nGMod2 obsługuje odczyt banków ROM. Zapis Flash i EEPROM jest niedostępny.";
-        if(next!=null&&next.type==Cartridge.EASY)details+="\n\nEasyFlash działa w trybie odczytu. Programowanie pamięci Flash jest niedostępne.";
-        details+="\n\nKomputer zresetuje się. Zawartość RAM zostanie wyczyszczona.";
-        if(engine.drive.dos.pendingFiles>0)details+=" Otwarte zapisy do stacji zostaną porzucone.";
-        new AlertDialog.Builder(this).setTitle(next==null?"Wysunąć kartridż?":next.name)
-            .setMessage(details).setNegativeButton("Anuluj",null)
-            .setPositiveButton(next==null?"Wysuń":"Uruchom",(d,i)->{
+            details+="\n\nCatch crystals with your ship. Move left and right. FIRE starts the game and speeds up movement. You have three lives.";
+        if(next!=null&&next.type==Cartridge.GMOD2)details+="\n\nGMod2 supports reading ROM banks. Flash and EEPROM writes are not supported.";
+        if(next!=null&&next.type==Cartridge.EASY)details+="\n\nEasyFlash runs in read-only mode. Flash programming is not supported.";
+        details+="\n\nThe computer will reset. RAM contents will be cleared.";
+        if(engine.drive.dos.pendingFiles>0)details+=" Unfinished drive writes will be discarded.";
+        new AlertDialog.Builder(this).setTitle(next==null?"Eject cartridge?":next.name)
+            .setMessage(details).setNegativeButton("Cancel",null)
+            .setPositiveButton(next==null?"Eject":"Run",(d,i)->{
                 panel.clearTouches();panel.joystick=next!=null;if(next!=null)panel.port=2;
                 engine.dispatch(m->{m.insert(next);engine.jam=false;engine.paused=false;});panel.refresh();
             }).show();
@@ -539,12 +539,12 @@ public final class MainActivity extends Activity {
         prompt(item.program,joy,item.format.equals("BAS")||snake);
     }
     private void openMenu(){
-        String[] opts={"Plik z telefonu   ·   ZIP, CRT, PRG, BAS…","Gry i programy   ·   zestaw startowy",
-            "Snake 64   ·   gra w BASIC-u","Edytor BASIC   ·   otwórz szkic","Fala   ·   tablice i grafika",
-            "Orbita   ·   joystick 2 i dźwięk","Kolory   ·   program w BASIC-u",
-            "Kartridże CRT   ·   plik lub demo","Stany komputera   ·   wznów grę",
-            "Test PAL   ·   raster i joystick"};
-        new AlertDialog.Builder(this).setTitle("Wczytaj program").setItems(opts,(d,i)->{
+        String[] opts={"File from phone   ·   ZIP, CRT, PRG, BAS…","Games and programs   ·   starter collection",
+            "Snake 64   ·   BASIC game","BASIC editor   ·   open draft","Fala   ·   arrays and graphics",
+            "Orbita   ·   joystick 2 and sound","Kolory   ·   BASIC program",
+            "CRT cartridges   ·   file or demo","Save states   ·   resume a game",
+            "PAL test   ·   raster and joystick"};
+        new AlertDialog.Builder(this).setTitle("Load program").setItems(opts,(d,i)->{
             if(i==0){pick(OPEN);return;}
             if(i==1){starter();return;}
             if(i==3){showEditor();return;}
@@ -558,35 +558,35 @@ public final class MainActivity extends Activity {
             String name=i==2?"snake64.prg":i==4?"fala.prg":i==5?"orbita.prg":"kolory.prg";
             try {prompt(new Media.Program(i==2?"Snake 64":name,asset(name)),i==2||i==5,i!=5);}
             catch(Exception e){problem(e);}
-        }).setNegativeButton("Anuluj",null).show();
+        }).setNegativeButton("Cancel",null).show();
     }
     private void prompt(Media.Program p,boolean demoJoy,boolean demoBasic){
         prompt(p,demoJoy,demoBasic,null);
     }
     private void prompt(Media.Program p,boolean demoJoy,boolean demoBasic,GameFiles.Item item){
-        String info="Komputer zresetuje się. Program zastąpi zawartość RAM.\n"+p.caption()+"\n\nStart poleceniem "+p.command()+".";
+        String info="The computer will reset. The program will replace RAM contents.\n"+p.caption()+"\n\nStart with "+p.command()+".";
         if(item!=null){
-            info+="\n\nDysk "+item.number()+"/"+item.sides()+"   ·   "+item.disk().title;
-            info+="\nOtworzę kopię na czas gry. Twoja poprzednia dyskietka pozostanie w aplikacji.";
+            info+="\n\nDisk "+item.number()+"/"+item.sides()+"   ·   "+item.disk().title;
+            info+="\nA working copy will be opened for the game. Your previous disk will remain in the app.";
             if(p.name.equals("SYGNAL 64"))
-                info+="\n\nTraf trzy sygnały. Ustaw statek pod celem i naciśnij FIRE. Gdy gra poprosi o dysk 2, użyj przycisku DYSK 1/2 lub ☰ → Stacja 8.";
+                info+="\n\nHit three signals. Position the ship under the target and press FIRE. When the game asks for disk 2, use DISK 1/2 or ☰ → Drive 8.";
             Drive.Pack old=engine.drive.pack;
-            if(old!=null&&old.dirty())info+="\nUwaga! Utracisz zmiany w poprzednim zestawie. Aby je zachować, anuluj i zapisz stan.";
+            if(old!=null&&old.dirty())info+="\nWarning! Changes in the previous set will be lost. Cancel and save a state to keep them.";
         }
         if(engine.drive.serial && (item!=null||engine.drive.state.disk!=null && engine.drive.state.disk.programs.contains(p)))
-            info+=engine.drive.iec.unit==null?"\nTryb IEC. Wczytywanie może potrwać dłużej.":"\n1541  ·  tylko odczyt. Wczytywanie może potrwać dłużej.";
-        if(p.name.equals("REFLEKS"))info+="\nPo zmianie ekranu na zielony naciśnij spację. Rekord zapisze się na dyskietce w REFLEKS.REK.";
-        if(engine.cartridge!=null)info+="\nKartridż zostanie wysunięty.";
-        if(engine.drive.dos.pendingFiles>0)info+="\nUwaga! Reset porzuci otwarty zapis. Wybierz Anuluj i użyj CLOSE, aby go zakończyć.";
+            info+=engine.drive.iec.unit==null?"\nIEC mode. Loading may take longer.":"\n1541  ·  read-only. Loading may take longer.";
+        if(p.name.equals("REFLEKS"))info+="\nWhen the screen turns green, press SPACE. Your record will be saved to REFLEKS.REK on disk.";
+        if(engine.cartridge!=null)info+="\nThe cartridge will be ejected.";
+        if(engine.drive.dos.pendingFiles>0)info+="\nWarning! Reset will discard unfinished writes. Choose Cancel and use CLOSE to finish them.";
         if(p.name.equals("Snake 64")||p.name.equals("SNAKE64")||p.name.equalsIgnoreCase("Snake 64.prg"))
-            info+="\n\nZbieraj jabłka. Omijaj ściany i własny ogon. FIRE zaczyna grę i przełącza pauzę.";
+            info+="\n\nCollect apples. Avoid walls and your own tail. FIRE starts the game and toggles pause.";
         if(p.name.equals("Test PAL")||p.name.equalsIgnoreCase("pal64.prg")||p.name.equalsIgnoreCase("Test PAL.prg"))
-            info+="\n\nSprawdź wielobarwne pasy i ruchomy punkt pod napisem IRQ. Przytrzymaj FIRE, aby zatrzymać kolory. Reset kończy test.";
-        if(demoJoy)info+="\nSterowanie joystickiem w porcie 2.";
-        if(demoBasic && !custom && !extended)info+="\nTen przykład wymaga rozszerzenia BASIC lub własnego BASIC V2.";
+            info+="\n\nLook for colored bands and a moving dot below IRQ. Hold FIRE to stop the colors. Reset ends the test.";
+        if(demoJoy)info+="\nJoystick controls on port 2.";
+        if(demoBasic && !custom && !extended)info+="\nThis example requires BASIC extensions or your own BASIC V2.";
         new AlertDialog.Builder(this).setTitle(p.name).setMessage(info)
-            .setPositiveButton("Uruchom",(d,i)->load(p,true,demoJoy,item))
-            .setNeutralButton("Tylko wczytaj",(d,i)->load(p,false,false,item)).setNegativeButton("Anuluj",null).show();
+            .setPositiveButton("Run",(d,i)->load(p,true,demoJoy,item))
+            .setNeutralButton("Load only",(d,i)->load(p,false,false,item)).setNegativeButton("Cancel",null).show();
     }
     private void load(Media.Program p,boolean run,boolean joystick,GameFiles.Item item){
         panel.clearTouches();
@@ -635,25 +635,25 @@ public final class MainActivity extends Activity {
             try{
                 if(request==EXPORT){
                     Drive.State snapshot=exportSnapshot==null?engine.drive.state:exportSnapshot;
-                    if(snapshot.disk==null)throw new IOException("W stacji nie ma dyskietki.");
+                    if(snapshot.disk==null)throw new IOException("No disk in the drive.");
                     try(OutputStream out=getContentResolver().openOutputStream(uri,"wt")){
-                        if(out==null)throw new IOException("Nie można zapisać obrazu.");
+                        if(out==null)throw new IOException("Cannot save the image.");
                         out.write(snapshot.disk.image());
                     }
                     engine.dispatch(m->{
                         try{
                             m.drive.exported(snapshot);
-                            runOnUiThread(()->{exportSnapshot=null;panel.refresh();toast("Wyeksportowano plik D64.");});
+                            runOnUiThread(()->{exportSnapshot=null;panel.refresh();toast("D64 file exported.");});
                         }catch(IOException e){problem(e);}
                     });
                     return;
                 }
                 if(request==SAVE){
                     try(InputStream src=openFileInput(PENDING);OutputStream out=getContentResolver().openOutputStream(uri,"wt")){
-                        if(out==null)throw new IOException("Nie można zapisać pliku.");
+                        if(out==null)throw new IOException("Cannot save the file.");
                         out.write(Media.limited(src,4*BasicText.MAX));
                     }
-                    deleteFile(PENDING);runOnUiThread(()->toast("Zapisano program."));return;
+                    deleteFile(PENDING);runOnUiThread(()->toast("Program saved."));return;
                 }
                 final byte[] b;
                 try(InputStream s=getContentResolver().openInputStream(uri)){b=Media.limited(s,request==OPEN?GameFiles.MAX_FILE:4*1024*1024);}
@@ -670,7 +670,7 @@ public final class MainActivity extends Activity {
                 if(request==EDIT){
                     boolean prg=lower.endsWith(".prg")||b.length>=2&&b[0]==1&&b[1]==8;
                     String listing=prg?BasicText.listing(b):BasicText.source(b);
-                    if(listing.indexOf(0)>=0)throw new IOException("Wybierz tekst BAS lub program BASIC w PRG.");
+                    if(listing.indexOf(0)>=0)throw new IOException("Choose a BAS text file or a BASIC program in PRG format.");
                     runOnUiThread(()->{
                         if(isDestroyed()||isFinishing())return;
                         showEditor();editor.offer(label,listing);

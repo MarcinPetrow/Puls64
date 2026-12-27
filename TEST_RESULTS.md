@@ -1,5 +1,7 @@
 # Wyniki historyczne 0.8.0
 
+> 0.8.2 (27.12.2026): [English UI verification](verification/localization-0.8.2/RESULTS.md) — 420/420 core, 25,600/25,600 CPU and 44/44 unique Android tests, Java compile/resource link and asset inventory PASS. Full Gradle and lint for this revision remain with CI.
+
 > Rewizja źródłowa 27.12.2026: wyłącznie kontakt **info@boldmerge.io**, polityka prywatności, odnośnik do źródeł i testy treści. Wyniki pełnego builda z 26.12 dotyczą poprzedniej rewizji kontaktu, bez zmian rdzenia. Aktualna rewizja: [wyniki 27.12.2026](verification/public-contact-2026-12-27/RESULTS.md) — PASS rdzeń 420/420, CPU 25 600/25 600, PrivacyTest 4/4, javac i zasoby. Pełny Gradle ma zweryfikować CI; nie dystrybuować starych APK/AAB jako aktualnych.
 
 > Aktualizacja 27.12.2026: najnowszy [raport ponownej weryfikacji 0.8.1](verification/revalidation-0.8.1/REVALIDATION.md) ma pierwszeństwo przed historycznymi wynikami. Gradle APK/AAB PASS, 420 kontroli rdzenia, 25 600 wektorów CPU, 42 testy JUnit, 3 ROM-y odtworzone dokładnie; lint 0 błędów / 15 ostrzeżeń. Bez fizycznych testów i bez produkcyjnego podpisu.

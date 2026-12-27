@@ -52,10 +52,10 @@ public class EditorTest {
         assertTrue(main.editor.code.getHeight()>50);
         Bitmap b=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
         root.draw(new Canvas(b));
-        for(String nameOfButton:new String[]{"Nowy","Otwórz","Przykłady","Zapisz","Zamknij","Do RAM","Uruchom","+ Wiersz"}){
+        for(String nameOfButton:new String[]{"New","Open","Examples","Save","Close","To RAM","Run","+ Line"}){
             TextView control=(TextView)find(root,nameOfButton);
             assertNotNull(nameOfButton,control);
-            if(h<500&&!(nameOfButton.equals("Do RAM")||nameOfButton.equals("Uruchom")||nameOfButton.equals("+ Wiersz")))continue;
+            if(h<500&&!(nameOfButton.equals("To RAM")||nameOfButton.equals("Run")||nameOfButton.equals("+ Line")))continue;
             Rect r=new Rect(0,0,control.getWidth(),control.getHeight());
             root.offsetDescendantRectToMyCoords(control,r);
             int ink=control.getCurrentTextColor(),pixels=0;
@@ -106,7 +106,7 @@ public class EditorTest {
         assertEquals(code,main.editor.code.getText().toString());
     }
     private byte[] exportCode(boolean bas)throws Exception{
-        tap("Zapisz");option(bas?0:1);
+        tap("Save");option(bas?0:1);
         Intent create=null;
         for(int i=0;i<100&&create==null;i++){
             Thread.sleep(24);ShadowLooper.idleMainLooper();
@@ -126,20 +126,20 @@ public class EditorTest {
         assertTrue(main.editor.code.getText().toString().contains("DIM K("));
         capture("editorWide",1600,732);
         capture("editorKeyboard",1600,374);capture("editorPortrait",720,1280);
-        tap("Uruchom");confirm();assertFalse(main.editor.isShowing());assertFalse(main.engine.paused);
+        tap("Run");confirm();assertFalse(main.editor.isShowing());assertFalse(main.engine.paused);
         waitFor("F A L A");Thread.sleep(1600);
         ui.draw(main.panel,"fala",800,1600);
-        openEditor();tap("Nowy");tap("+ Wiersz");assertEquals("10 ",main.editor.code.getText().toString());
+        openEditor();tap("New");tap("+ Line");assertEquals("10 ",main.editor.code.getText().toString());
         main.editor.code.setText("10 PRINT 123\n10 END");
-        tap("Uruchom");assertTrue(main.editor.message.getText().toString().contains("Wiersz 2"));
+        tap("Run");assertTrue(main.editor.message.getText().toString().contains("Line 2"));
         assertTrue(main.editor.isShowing());assertTrue(UiTest.get(main.engine).screen().contains("F A L A"));
         assertEquals(13,main.editor.code.getSelectionStart());
         String code="10 DIM A(2):DATA 33,44\n20 READ A(1),A(2)\n30 PRINT \"SUMA\";A(1)+A(2)";
-        main.editor.code.setText(code);tap("Do RAM");confirm();
+        main.editor.code.setText(code);tap("To RAM");confirm();
         Thread.sleep(850);waitFor("READY.");
         assertArrayEquals(BasicText.compile(code),Media.saveBasic(UiTest.get(main.engine)));
         main.action("RUN");waitFor("SUMA 77");
-        openEditor();tap("Przykłady");option(1);
+        openEditor();tap("Examples");option(1);
         AlertDialog warning=ShadowAlertDialog.getLatestAlertDialog();
         assertTrue(warning.isShowing());warning.getButton(DialogInterface.BUTTON_NEGATIVE).performClick();
         ShadowLooper.idleMainLooper();
@@ -152,17 +152,17 @@ public class EditorTest {
     @Test public void documents()throws Exception{
         openEditor();
         String code="10 DATA 8,9\n20 READ X,Y\n30 PRINT \"WYNIK\";X+Y\n";
-        tap("Przykłady");option(1);
+        tap("Examples");option(1);
         assertTrue(main.editor.code.getText().toString().contains("9970 POKE"));
         capture("editorSnake",800,1600);
         importCode("licz.bas",code);
         assertArrayEquals(code.getBytes(StandardCharsets.UTF_8),exportCode(true));
         assertArrayEquals(BasicText.compile(code),exportCode(false));
-        tap("Uruchom");confirm();waitFor("WYNIK 17");openEditor();
-        tap("Nowy");tap("Otwórz");option(1);
+        tap("Run");confirm();waitFor("WYNIK 17");openEditor();
+        tap("New");tap("Open");option(1);
         for(int i=0;i<100&&main.editor.code.length()==0;i++){Thread.sleep(24);ShadowLooper.idleMainLooper();}
         assertEquals(code,main.editor.code.getText().toString());
-        tap("Zamknij");
+        tap("Close");
         Uri uri=Uri.parse("content://pl.puls64.test/documents/direct.bas");
         docs.registerInputStream(uri,new ByteArrayInputStream("10 PRINT \"BAS DIRECT\"".getBytes(StandardCharsets.UTF_8)));
         result(1,uri);

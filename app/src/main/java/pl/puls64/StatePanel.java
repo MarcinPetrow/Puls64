@@ -49,11 +49,11 @@ final class StatePanel extends Dialog {
         for(int color:new int[]{0xffea5334,0xfff58a30,0xffffd04d,0xff7cbca6,0xff7c91d4}){
             View stripe=new View(host);stripe.setBackgroundColor(color);header.addView(stripe,dp(4),dp(23));
         }
-        TextView title=text("Stany komputera",19,bold,0xfffff3dd);
+        TextView title=text("Save states",19,bold,0xfffff3dd);
         title.setPadding(dp(12),0,0,0);header.addView(title,weight(54));
-        close=action("Zamknij",INK,0xfff6e8d4,this::dismiss);
+        close=action("Close",INK,0xfff6e8d4,this::dismiss);
         header.addView(close,dp(77),dp(48));root.addView(header,MATCH,dp(56));
-        message=text("Odczytuję zapisy…",13,bold,FAINT);message.setPadding(dp(16),dp(10),dp(12),dp(10));
+        message=text("Reading save states…",13,bold,FAINT);message.setPadding(dp(16),dp(10),dp(12),dp(10));
         root.addView(message,MATCH,WRAP);
         ScrollView scroll=new ScrollView(host);
         body=layout(true);body.setPadding(dp(12),0,dp(12),dp(12));scroll.addView(body);
@@ -83,21 +83,21 @@ final class StatePanel extends Dialog {
         busy=true;close.setEnabled(false);setCancelable(false);message.setText(label);
     }
     private void ready(){
-        String hint="Emulacja wstrzymana. Zapisy zostają na tym urządzeniu.";
+        String hint="Emulation paused. Save states stay on this device.";
         message.setText(hint);close.setEnabled(true);setCancelable(true);busy=false;
     }
     private void render(){
         body.removeAllViews();
         for(int i=1;i<=3;i++)card(i);
         if(slots[0]!=null||broken[0])card(0);
-        TextView note=text("Wczytanie stanu przywraca również kartridż i dyskietkę. Po wczytaniu dotknij obrazu, żeby wznowić.",13,bold,FAINT);
+        TextView note=text("Loading a state also restores the cartridge and disk. Tap the screen after loading to resume.",13,bold,FAINT);
         note.setPadding(dp(5),dp(4),dp(5),dp(2));body.addView(note,MATCH,WRAP);
         ready();
     }
     private void card(int slot){
         Snapshot.Preview p=slots[slot];
         boolean used=p!=null;
-        String id=slot==0?"COFNIJ WCZYTANIE":"ZAPIS  0"+slot;
+        String id=slot==0?"UNDO LOAD":"SLOT  0"+slot;
         LinearLayout card=layout(true);card.setBackground(shape(slot==0?0xffd5e0d7:0xfffbf4e8,11));
         card.setPadding(dp(10),dp(10),dp(10),dp(9));
         LinearLayout top=layout(false);
@@ -105,7 +105,7 @@ final class StatePanel extends Dialog {
             ImageView image=new ImageView(host);image.setScaleType(ImageView.ScaleType.FIT_CENTER);
             image.setBackground(shape(0xff211f20,6));image.setPadding(dp(3),dp(3),dp(3),dp(3));
             image.setImageBitmap(Bitmap.createBitmap(p.pixels,Vic.WIDTH,Vic.HEIGHT,Bitmap.Config.ARGB_8888));
-            image.setContentDescription("Ekran • "+p.title);
+            image.setContentDescription("Screen • "+p.title);
             image.setOnClickListener(v->{if(!busy)confirmLoad(slot);});
             top.addView(image,dp(104),dp(72));
         }else{
@@ -115,7 +115,7 @@ final class StatePanel extends Dialog {
         }
         LinearLayout detail=layout(true);detail.setPadding(dp(12),0,0,0);
         detail.addView(text(id,11,mono,slot==0?0xff265944:RED),MATCH,WRAP);
-        TextView name=text(used?p.title:broken[slot]?"Uszkodzony zapis":"Wolne miejsce",17,bold,INK);
+        TextView name=text(used?p.title:broken[slot]?"Corrupted save":"Empty slot",17,bold,INK);
         name.setSingleLine(true);name.setEllipsize(TextUtils.TruncateAt.END);detail.addView(name,MATCH,WRAP);
         if(used){
             String date=new SimpleDateFormat("dd.MM.yyyy   HH:mm:ss",Locale.ROOT).format(new Date(p.time));
@@ -124,38 +124,38 @@ final class StatePanel extends Dialog {
         top.addView(detail,weight(WRAP));card.addView(top,MATCH,WRAP);
         LinearLayout controls=layout(false);
         if(used||broken[slot]){
-            TextView del=action("Usuń",Color.TRANSPARENT,FAINT,()->confirmDelete(slot));
-            del.setContentDescription("Usuń • "+id);controls.addView(del,dp(58),dp(43));
+            TextView del=action("Delete",Color.TRANSPARENT,FAINT,()->confirmDelete(slot));
+            del.setContentDescription("Delete • "+id);controls.addView(del,dp(58),dp(43));
         }
         if(slot!=0){
-            String label=used||broken[slot]?"Nadpisz":"Zapisz tutaj";
+            String label=used||broken[slot]?"Overwrite":"Save here";
             TextView save=action(label,used?0xffe8ddcb:INK,used?INK:Color.WHITE,()->save(slot));
             save.setContentDescription(label+" • "+slot);controls.addView(save,weight(43));
         }
         if(used){
             controls.addView(new View(host),dp(7),1);
-            TextView load=action(slot==0?"Cofnij":"Wczytaj",slot==0?0xff265944:RED,Color.WHITE,()->confirmLoad(slot));
-            load.setContentDescription("Wczytaj • "+slot);controls.addView(load,weight(43));
+            TextView load=action(slot==0?"Undo":"Load",slot==0?0xff265944:RED,Color.WHITE,()->confirmLoad(slot));
+            load.setContentDescription("Load • "+slot);controls.addView(load,weight(43));
         }
         card.addView(new View(host),1,dp(8));card.addView(controls,MATCH,WRAP);
         body.addView(card,MATCH,WRAP);body.addView(new View(host),1,dp(9));
     }
     private void confirm(String title,String details,String button,Runnable doIt){
         new AlertDialog.Builder(host).setTitle(title).setMessage(details)
-            .setPositiveButton(button,(d,i)->{if(isShowing()&&!busy)doIt.run();}).setNegativeButton("Anuluj",null).show();
+            .setPositiveButton(button,(d,i)->{if(isShowing()&&!busy)doIt.run();}).setNegativeButton("Cancel",null).show();
     }
     private void confirmLoad(int slot){
-        String details="Wrócisz do zapisanego obrazu RAM, ROM-ów, kartridża i dyskietki. Obecny stan trafi do opcji „Cofnij wczytanie” i zastąpi poprzednią kopię.";
+        String details="The saved RAM, ROMs, cartridge and disk will be restored. Your current state will replace the previous Undo load copy.";
         if(engine.drive.state.changed||engine.drive.dos.pendingFiles>0||engine.drive.pack!=null&&engine.drive.pack.dirty())
-            details+="\n\nW stacji są zmiany. Zapisz je też w osobnym miejscu, jeśli chcesz zachować je na dłużej.";
-        confirm(slot==0?"Cofnąć wczytanie?":"Wczytać zapis 0"+slot+"?",details,slot==0?"Cofnij":"Wczytaj",()->load(slot));
+            details+="\n\nThe drive contains changes. Save them separately if you want to keep them.";
+        confirm(slot==0?"Undo load?":"Load state 0"+slot+"?",details,slot==0?"Undo":"Load",()->load(slot));
     }
     private void confirmDelete(int slot){
-        confirm("Usunąć zapis?","Tego zapisu nie będzie można odzyskać. Bieżąca sesja pozostanie bez zmian.","Usuń",()->{
-            waitForWorker("Usuwam zapis…");
+        confirm("Delete save state?","This save state cannot be recovered. The current session will remain unchanged.","Delete",()->{
+            waitForWorker("Deleting save state…");
             engine.dispatch(m->{
                 AtomicFile target=file(slot);target.delete();
-                if(target.getBaseFile().exists()){failed(new IOException("Nie udało się usunąć zapisu."));return;}
+                if(target.getBaseFile().exists()){failed(new IOException("Could not delete the save state."));return;}
                 host.runOnUiThread(()->{if(isShowing()){slots[slot]=null;broken[slot]=false;render();}});
             });
         });
@@ -169,17 +169,17 @@ final class StatePanel extends Dialog {
         try{
             stream=target.startWrite();stream.write(content);stream.getFD().sync();target.finishWrite(stream);
         }catch(IOException e){target.failWrite(stream);throw e;}
-        if(!Arrays.equals(read(slot),content))throw new IOException("Nie udało się zweryfikować zapisu.");
+        if(!Arrays.equals(read(slot),content))throw new IOException("Could not verify the save state.");
     }
     private void failed(Exception e){
         host.runOnUiThread(()->{if(isShowing()){ready();host.problem(e);}});
     }
     private void save(int slot){
         if(slots[slot]==null&&!broken[slot])writeState(slot);
-        else confirm("Nadpisać zapis 0"+slot+"?","Poprzednia zawartość tego miejsca zostanie zastąpiona.","Nadpisz",()->writeState(slot));
+        else confirm("Overwrite state 0"+slot+"?","The previous contents of this slot will be replaced.","Overwrite",()->writeState(slot));
     }
     private void writeState(int slot){
-        waitForWorker("Zapisuję stan komputera…");
+        waitForWorker("Saving computer state…");
         boolean joy=host.panel.joystick;int port=host.panel.port;
         engine.dispatch(m->{
             try{
@@ -188,13 +188,13 @@ final class StatePanel extends Dialog {
                 host.runOnUiThread(()->{
                     if(!isShowing())return;
                     slots[slot]=preview;broken[slot]=false;render();
-                    Toast.makeText(host,"Zapisano stan 0"+slot+".",Toast.LENGTH_SHORT).show();
+                    Toast.makeText(host,"Saved state 0"+slot+".",Toast.LENGTH_SHORT).show();
                 });
             }catch(Exception e){failed(e);}
         });
     }
     private void load(int slot){
-        waitForWorker("Przywracam stan komputera…");
+        waitForWorker("Restoring computer state…");
         boolean joy=host.panel.joystick;int port=host.panel.port;
         engine.dispatch(m->{
             try{
@@ -221,7 +221,7 @@ final class StatePanel extends Dialog {
         int width=host.getWindow().getDecorView().getWidth();
         if(width==0)width=host.getResources().getDisplayMetrics().widthPixels;
         getWindow().setLayout(Math.min(dp(438),Math.max(dp(248),width-dp(24))),WRAP);
-        waitForWorker("Odczytuję zapisy…");
+        waitForWorker("Reading save states…");
         engine.dispatch(m->{
             for(int i=0;i<slots.length;i++){
                 try{slots[i]=Snapshot.preview(read(i));}

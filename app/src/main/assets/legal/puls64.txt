@@ -1,11 +1,11 @@
-Puls64 0.8.1 · BoldMerge
+Puls64 0.8.2 · BoldMerge
 Copyright (C) 2026 Marcin Petrów (BoldMerge)
 
-Kod własny Puls64 jest udostępniony na warunkach GNU General Public License, wersja 3 lub (według wyboru użytkownika) dowolna późniejsza wersja (GPL-3.0-or-later). Możesz go używać, modyfikować i rozpowszechniać zgodnie z licencją. Program jest dostarczany bez gwarancji w zakresie dopuszczonym prawem. Pełny tekst licencji: GPL-3.0.txt.
+Puls64's original code is provided under the GNU General Public License, version 3 or (at your option) any later version (GPL-3.0-or-later). You may use, modify and distribute it according to the license. The program is provided without warranty to the extent permitted by law. Full license text: GPL-3.0.txt.
 
-Kompletny odpowiadający kod źródłowy wydania 0.8.1, w tym źródła firmware, narzędzia i instrukcje kompilacji, jest przeznaczony do publicznego udostępnienia bez opłat w repozytorium https://github.com/MarcinPetrow/Puls64 oraz docelowo na https://boldmerge.io/puls64/sources/
-Kontakt: info@boldmerge.io.
+The complete corresponding source code for release 0.8.2, including firmware sources, tools and build instructions, is intended to be made available without charge in the public repository at https://github.com/MarcinPetrow/Puls64 and, in due course, at https://boldmerge.io/puls64/sources/
+Contact: info@boldmerge.io.
 
-Open ROMs pozostają na warunkach LGPL-3.0-or-later z innymi licencjami poszczególnych plików (patrz rom/LICENSE i pełne teksty w menu). Fonty DM Mono i Space Grotesk pozostają na SIL OFL 1.1. Importowane przez użytkownika programy, gry, ROM-y i dane nie stają się objęte GPL. Korzystaj tylko z plików, do których masz odpowiednie uprawnienia.
+Open ROMs remain under LGPL-3.0-or-later, with other licenses for individual files (see rom/LICENSE and full texts in the menu). DM Mono and Space Grotesk fonts remain under SIL OFL 1.1. Programs, games, ROMs and data imported by users do not become subject to the GPL. Only use files you have appropriate rights to use.
 
-Niezależny projekt; brak afiliacji z Commodore i MEGA65. Licencje kodu nie przyznają automatycznie praw do znaków towarowych.
+Independent project; not affiliated with Commodore or MEGA65. Code licenses do not automatically grant trademark rights.

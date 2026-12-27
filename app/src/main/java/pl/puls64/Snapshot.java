@@ -54,7 +54,7 @@ final class Snapshot {
     static byte[] encode(Machine m,boolean joystick,int port)throws IOException{
         Preview info=new Preview();
         info.time=System.currentTimeMillis();info.frames=m.frames;info.joystick=joystick;info.port=port;
-        info.title=m.cart!=null?m.cart.name:m.programName!=null?m.programName:m.rom.custom?"C64  /  ROM użytkownika":"C64  /  BASIC";
+        info.title=m.cart!=null?m.cart.name:m.programName!=null?m.programName:m.rom.custom?"C64  /  User ROM":"C64  /  BASIC";
         if(info.title.length()>256)info.title=info.title.substring(0,256);
         info.pixels=m.vic.frame;
         ByteArrayOutputStream body=new ByteArrayOutputStream();
@@ -64,7 +64,7 @@ final class Snapshot {
         // Keep the ROMs local, so a change of firmware cannot invalidate a slot.
         s.b(m.rom.custom);s.bytes(m.rom.basic);s.bytes(m.rom.kernal);s.bytes(m.rom.font);
         m.state(s);m.timing(s);m.vic.sequencer(s);m.peripheralState(s);s.i(END);
-        if(body.size()>MAX_RAW)throw new IOException("Stan przekracza limit 12 MB.");
+        if(body.size()>MAX_RAW)throw new IOException("State exceeds the 12 MB limit.");
         ByteArrayOutputStream buf=new ByteArrayOutputStream();
         DataOutputStream header=new DataOutputStream(buf);
         header.writeInt(MAGIC);header.writeInt(VERSION);header.writeInt(body.size());
@@ -79,10 +79,10 @@ final class Snapshot {
             StateIO.require(file.length>30 && file.length<=MAX_FILE);
             CRC32 crc=new CRC32();crc.update(file,0,file.length-4);
             int stored=new DataInputStream(new ByteArrayInputStream(file,file.length-4,4)).readInt();
-            if(stored!=(int)crc.getValue())throw new IOException("Uszkodzony zapis stanu. Suma kontrolna jest niezgodna.");
+            if(stored!=(int)crc.getValue())throw new IOException("Corrupted save state. Checksum mismatch.");
             DataInputStream header=new DataInputStream(new ByteArrayInputStream(file,0,file.length-4));
             int magic=header.readInt(),version=header.readInt();
-            if(magic!=MAGIC||version<1||version>VERSION)throw new IOException("Nieobsługiwana wersja zapisu.");
+            if(magic!=MAGIC||version<1||version>VERSION)throw new IOException("Unsupported save version.");
             int size=header.readInt();StateIO.require(size>0&&size<=MAX_RAW);
             try(GZIPInputStream zip=new GZIPInputStream(header)){
                 byte[] raw=full?Media.limited(zip,size):null;
@@ -108,7 +108,7 @@ final class Snapshot {
                 return new Snapshot(m,info);
             }
         }catch(EOFException|IllegalArgumentException ex){
-            throw new IOException("Zapis jest niepełny lub uszkodzony.",ex);
+            throw new IOException("Save is incomplete or corrupted.",ex);
         }
     }
 }

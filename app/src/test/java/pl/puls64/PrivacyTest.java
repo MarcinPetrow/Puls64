@@ -22,6 +22,23 @@ import static org.junit.Assert.*;
 @Config(sdk={28,35})
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class PrivacyTest {
+    @Test @Config(qualifiers="pl-rPL")
+    public void defaultMenuIsEnglishOnPolishDevice() {
+        ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class).setup();
+        MainActivity main = controller.get();
+        try {
+            main.engine.sound=false;
+            main.action("MENU");
+            AlertDialog menu=ShadowAlertDialog.getLatestAlertDialog();
+            CharSequence[] items=Shadow.<ShadowAlertDialog>extract(menu).getItems();
+            assertEquals("Save states   ·   save or load",items[0].toString());
+            assertEquals("BASIC editor   ·   draft and BAS files",items[2].toString());
+            assertEquals("Drive 8   ·   disks and 1541 mode",items[3].toString());
+            assertEquals("About and licenses",items[items.length-2].toString());
+            assertEquals("Privacy policy",items[items.length-1].toString());
+            menu.dismiss();
+        }finally{controller.pause().stop().destroy();}
+    }
     @Test public void menuShowsBundledPrivacyPolicyWithoutNetworkPermission() throws Exception {
         ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class).setup();
         MainActivity main = controller.get();
@@ -33,14 +50,14 @@ public class PrivacyTest {
             ShadowAlertDialog menuShadow=Shadow.extract(menu);
             CharSequence[] items=menuShadow.getItems();
             int last=items.length-1;
-            assertEquals("Polityka prywatności",items[last].toString());
+            assertEquals("Privacy policy",items[last].toString());
             assertTrue(menu.getListView().performItemClick(null,last,last));
             ShadowLooper.idleMainLooper();
             AlertDialog policy=ShadowAlertDialog.getLatestAlertDialog();
             assertTrue(policy.isShowing());
             ShadowAlertDialog policyShadow=Shadow.extract(policy);
-            assertEquals("Polityka prywatności",policyShadow.getTitle().toString());
-            assertEquals(new String(main.asset("privacy-pl.txt"),StandardCharsets.UTF_8),policyShadow.getMessage().toString());
+            assertEquals("Privacy policy",policyShadow.getTitle().toString());
+            assertEquals(new String(main.asset("privacy-en.txt"),StandardCharsets.UTF_8),policyShadow.getMessage().toString());
             assertTrue(policyShadow.getMessage().toString().contains("info@boldmerge.io"));
             assertTrue(policyShadow.getMessage().toString().contains("OVHcloud"));
             assertEquals(PackageManager.PERMISSION_DENIED,main.checkSelfPermission("android.permission.INTERNET"));
@@ -57,7 +74,7 @@ public class PrivacyTest {
             ShadowAlertDialog menuShadow=Shadow.extract(menu);
             CharSequence[] items=menuShadow.getItems();
             int about=items.length-2;
-            assertEquals("O aplikacji i licencje",items[about].toString());
+            assertEquals("About and licenses",items[about].toString());
             assertTrue(menu.getListView().performItemClick(null,about,about));
             ShadowLooper.idleMainLooper();
             AlertDialog box=ShadowAlertDialog.getLatestAlertDialog();

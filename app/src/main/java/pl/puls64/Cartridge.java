@@ -25,7 +25,7 @@ final class Cartridge {
             case EASY:return "EasyFlash";
             case RGCD:return "RGCD";
             case GMOD2:return "GMod2";
-            default:throw new IllegalArgumentException("CRT • Nieobsługiwany typ sprzętu "+t+".");
+            default:throw new IllegalArgumentException("CRT • Unsupported hardware type "+t+".");
         }
     }
     static final int OFF=0,LO=1,BOTH=2,ULTIMAX=3;
@@ -52,20 +52,20 @@ final class Cartridge {
         if(!valid)throw new IllegalArgumentException("CRT • "+why);
     }
     private static void map(int[] pages,int bank,int offset){
-        require(pages[bank]==0,"Powtórzony blok ROM w banku "+bank+".");
+        require(pages[bank]==0,"Duplicate ROM block in bank "+bank+".");
         pages[bank]=offset;
     }
     Cartridge(byte[] bytes,String filename){
-        require(bytes.length>=64 && bytes.length<=MAX && matches(bytes),"Wybierz obraz kartridża Commodore 64.");
+        require(bytes.length>=64 && bytes.length<=MAX && matches(bytes),"Choose a Commodore 64 cartridge image.");
         image=bytes.clone();
         int at=u32(image,16),version=u16(image,20);
-        require(at>=64&&at<=image.length-16,"Błędna długość nagłówka.");
-        require(version==0x100||version==0x101||version==0x200,"Nieobsługiwana wersja formatu.");
+        require(at>=64&&at<=image.length-16,"Invalid header length.");
+        require(version==0x100||version==0x101||version==0x200,"Unsupported format version.");
         type=u16(image,22);
         int ex=image[24],game=image[25];
-        require((ex==0||ex==1)&&(game==0||game==1),"Niepoprawne linie GAME/EXROM.");
+        require((ex==0||ex==1)&&(game==0||game==1),"Invalid GAME/EXROM lines.");
         reverse=type==RGCD && image[26]==1;
-        require(version==0x100||image[26]==0||reverse,"Nieobsługiwany podtyp kartridża.");
+        require(version==0x100||image[26]==0||reverse,"Unsupported cartridge subtype.");
         int end=32;
         while(end<64 && image[end]!=0)end++;
         String title=new String(image,32,end-32,StandardCharsets.ISO_8859_1).replaceAll("[\\p{Cntrl}]"," ").trim();
@@ -76,11 +76,11 @@ final class Cartridge {
         int config=ex==1?(game==1?OFF:ULTIMAX):(game==1?LO:BOTH);
         int last=0;
         while(at<image.length){
-            require(image.length-at>=16 && tag(image,at,"CHIP"),"Brak nagłówka CHIP.");
+            require(image.length-at>=16 && tag(image,at,"CHIP"),"Missing CHIP header.");
             int kind=u16(image,at+8),n=u16(image,at+10),address=u16(image,at+12),size=u16(image,at+14);
-            require(u32(image,at+4)==size+16 && size<=image.length-at-16,"Uszkodzony lub niepełny blok CHIP.");
-            require(kind==0||kind==2,"Wymagana jest pamięć ROM lub Flash.");
-            require(n<limit,"Bank ROM poza zakresem.");
+            require(u32(image,at+4)==size+16 && size<=image.length-at-16,"Corrupted or incomplete CHIP block.");
+            require(kind==0||kind==2,"ROM or flash memory is required.");
+            require(n<limit,"ROM bank out of range.");
             last=Math.max(last,n);
             int data=at+16;
             if(type==GENERIC){
@@ -90,25 +90,25 @@ final class Cartridge {
                 }else if(config==BOTH && address==0xa000 && size==PAGE)map(high,n,data);
                 else if(config==ULTIMAX && ((address==0xe000 && size==PAGE)||(address==0xf000 && size==4096)))
                     map(high,n,size==4096?-data:data);
-                else require(false,"Nieobsługiwany układ pamięci standardowego CRT.");
+                else require(false,"Unsupported standard CRT memory layout.");
             }else if(type==SUPER||type==WARP){
                 require((address==0x8000&&(size==PAGE||size==2*PAGE))||
-                    (address==0xa000&&size==PAGE),"Wymagany jest bank 16 KB.");
+                    (address==0xa000&&size==PAGE),"A 16 KB bank is required.");
                 map(address==0x8000?low:high,n,data);
                 if(size==2*PAGE)map(high,n,data+PAGE);
             }else if(type==ZAXXON){
                 if(n==0&&address==0x8000&&size==4096)map(low,0,-data);
                 else{
-                    require(address==0xa000&&size==PAGE,"Błędny blok Zaxxon.");
+                    require(address==0xa000&&size==PAGE,"Invalid Zaxxon block.");
                     map(high,n,data);
                 }
             }else if(type==EASY){
                 require((size==PAGE||size==2*PAGE && address==0x8000) &&
-                        (address==0x8000||address==0xa000||address==0xe000),"Błędny blok EasyFlash.");
+                        (address==0x8000||address==0xa000||address==0xe000),"Invalid EasyFlash block.");
                 map(address==0x8000?low:high,n,data);
                 if(size==2*PAGE)map(high,n,data+PAGE);
             }else{
-                require(size==PAGE && (address==0x8000||type==OCEAN && address==0xa000),"Błędna strona ROM.");
+                require(size==PAGE && (address==0x8000||type==OCEAN && address==0xa000),"Invalid ROM page.");
                 map(low,n,data);
                 if(type==OCEAN)map(high,n,data);
             }
@@ -116,24 +116,24 @@ final class Cartridge {
         }
         if(type==GENERIC){
             require(config!=OFF && (config==ULTIMAX||low[0]!=0) && (config==LO?high[0]==0:high[0]!=0),
-                    "Linie GAME/EXROM nie pasują do bloków ROM.");
+                    "GAME/EXROM lines do not match ROM blocks.");
             initial=config;model=config==ULTIMAX?"Ultimax":config==BOTH?"Standard 16 KB":"Standard 8 KB";
         }else{
-            require(type==EASY?high[0]!=0:low[0]!=0,"Brak banku startowego.");
+            require(type==EASY?high[0]!=0:low[0]!=0,"Missing startup bank.");
             if(type==SUPER||type==WARP)
-                for(int n=0;n<limit;n++)require(low[n]!=0&&high[n]!=0,"Niepełny bank 16 KB nr "+n+".");
-            if(type==ZAXXON)require(high[0]!=0&&high[1]!=0,"Brakuje górnego banku Zaxxon.");
+                for(int n=0;n<limit;n++)require(low[n]!=0&&high[n]!=0,"Incomplete 16 KB bank no. "+n+".");
+            if(type==ZAXXON)require(high[0]!=0&&high[1]!=0,"Missing upper Zaxxon bank.");
             if(type==FUN && last>=16){
                 // Old CRTs label CHIP packets with the actual $DE00 values.
                 int[] raw=low.clone();Arrays.fill(low,0);
                 for(int n=0;n<=last;n++)if(raw[n]!=0){
-                    require((n&~0x39)==0,"Nieprawidłowy bank Fun Play.");
+                    require((n&~0x39)==0,"Invalid Fun Play bank.");
                     map(low,funBank(n),raw[n]);
                 }
             }
             if(type==RGCD){
-                require(last==0||last==1||last==3||last==7,"Nieprawidłowy rozmiar RGCD.");
-                for(int n=0;n<=last;n++)require(low[n]!=0,"Niepełny obraz RGCD.");
+                require(last==0||last==1||last==3||last==7,"Invalid RGCD size.");
+                for(int n=0;n<=last;n++)require(low[n]!=0,"Incomplete RGCD image.");
             }
             initial=type==EASY?ULTIMAX:(type==OCEAN&&last<32||type==SUPER||type==WARP||type==ZAXXON)?BOTH:LO;
             model=board;

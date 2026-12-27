@@ -8,13 +8,13 @@ Write BASIC. Explore the hardware. Run your own retro software.
 
 [![Puls64 CI](https://github.com/MarcinPetrow/Puls64/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MarcinPetrow/Puls64/actions/workflows/ci.yml)
 
-**Version 0.8.1** · **Android 8.0+ (API 26)** · **Java** · **GPL-3.0-or-later**
+**Version 0.8.2** · **Android 8.0+ (API 26)** · **Java** · **GPL-3.0-or-later**
 
 [Features](#features) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Build from source](#build-from-source) · [Compatibility](#compatibility) · [Testing](#testing-and-verification)
 
-<a href="podglad/snake64.png"><img src="podglad/snake64.png" alt="Snake 64 running on Puls64 in landscape mode, with an on-screen joystick and fire button" width="780"></a>
+<a href="screenshots/landscape-joystick.png"><img src="screenshots/landscape-joystick.png" alt="Orbita running on Puls64 in landscape mode, with an on-screen joystick and fire button" width="780"></a>
 
-*Snake 64, one of the original programs included with Puls64.*
+*Orbita, one of the original programs included with Puls64, in landscape joystick mode.*
 
 </div>
 
@@ -26,9 +26,9 @@ Puls64 is an independent emulator of a PAL C64-compatible computer, built in Jav
 
 The goal is to make the classic 8-bit computing experience accessible on a modern phone while steadily improving hardware and software compatibility. You can boot into BASIC immediately, create your own programs, load compatible software from local files, play with bank-switched cartridges and resume a saved emulation session.
 
-The app works offline, has no ads, requires no account and includes independently developed example programs. Its default system firmware is the MEGA65 Open ROMs Generic set, so a proprietary Commodore ROM is not required to get started.
+The app uses English by default, works offline, has no ads, requires no account and includes independently developed example programs. Its default system firmware is the MEGA65 Open ROMs Generic set, so a proprietary Commodore ROM is not required to get started.
 
-> **Project status:** this is the public source release of 0.8.1, not a production Google Play release. The emulator is under active development; compatibility is not complete, and a production-signed package is not distributed here.
+> **Project status:** this is the public source release of 0.8.2, not a production Google Play release. The emulator is under active development; compatibility is not complete, and a production-signed package is not distributed here.
 
 ## Features
 
@@ -49,14 +49,14 @@ The app works offline, has no ads, requires no account and includes independentl
 
 ## Screenshots
 
-These are real captures of the emulator's 0.8.0 interface. Version 0.8.1 retains that interface, with updated licensing and privacy information. The current UI is in Polish; English captions are supplied below. Click any image to view it at full resolution.
+These are real captures of the emulator's 0.8.0 interface. Version 0.8.2 retains that interface, with updated licensing and privacy information. The current UI is in Polish; English captions are supplied below. Click any image to view it at full resolution.
 
 ### Your C64, ready to use
 
 <p align="center">
-  <a href="podglad/basic.png"><img src="podglad/basic.png" alt="Puls64 BASIC prompt with virtual keyboard" width="30%"></a>
-  <a href="podglad/joystick.png"><img src="podglad/joystick.png" alt="Puls64 joystick layout with directional pad and FIRE" width="30%"></a>
-  <a href="podglad/gry.png"><img src="podglad/gry.png" alt="Searchable library of original games and programs" width="30%"></a>
+  <a href="screenshots/basic.png"><img src="screenshots/basic.png" alt="Puls64 BASIC prompt with virtual keyboard" width="30%"></a>
+  <a href="screenshots/joystick.png"><img src="screenshots/joystick.png" alt="Puls64 joystick layout with directional pad and FIRE" width="30%"></a>
+  <a href="screenshots/games.png"><img src="screenshots/games.png" alt="Searchable library of original games and programs" width="30%"></a>
 </p>
 
 <p align="center"><em>BASIC and keyboard · touch joystick · game and program library</em></p>
@@ -66,48 +66,48 @@ These are real captures of the emulator's 0.8.0 interface. Version 0.8.1 retains
 The built-in editor makes line-numbered programs easier to work with on a phone. It supports syntax highlighting, BASIC text/PRG import and export, tokenized size feedback, examples, and loading straight into the emulated computer's RAM.
 
 <p align="center">
-  <a href="podglad/edytor.png"><img src="podglad/edytor.png" alt="Syntax-highlighted BASIC editor showing the Fala example" width="30%"></a>
-  <a href="podglad/edytor-snake.png"><img src="podglad/edytor-snake.png" alt="Snake 64 BASIC program source in the editor" width="30%"></a>
-  <a href="podglad/fala.png"><img src="podglad/fala.png" alt="Fala program running in the emulated C64 display" width="30%"></a>
+  <a href="screenshots/basic-editor.png"><img src="screenshots/basic-editor.png" alt="Syntax-highlighted BASIC editor showing the Fala example" width="30%"></a>
+  <a href="screenshots/basic-editor-compact.png"><img src="screenshots/basic-editor-compact.png" alt="BASIC editor on a compact portrait screen" width="30%"></a>
+  <a href="screenshots/basic-graphics.png"><img src="screenshots/basic-graphics.png" alt="Fala program running in the emulated C64 display" width="30%"></a>
 </p>
 
-<p align="center"><em>Program editor · Snake 64 source · Fala output</em></p>
+<p align="center"><em>Program editor · compact portrait layout · Fala output</em></p>
 
 ### Explore original games and hardware demos
 
 Puls64 includes example software created for the project, not redistributions of commercial games. Several examples exercise the emulated hardware directly rather than using a separate Android game engine.
 
 <p align="center">
-  <a href="podglad/impuls.png"><img src="podglad/impuls.png" alt="Impuls 64 Super Games cartridge with sprite graphics" width="30%"></a>
-  <a href="podglad/sygnal.png"><img src="podglad/sygnal.png" alt="Sygnal 64 two-disk game" width="30%"></a>
-  <a href="podglad/pal64.png"><img src="podglad/pal64.png" alt="PAL 64 raster interrupt and input test" width="30%"></a>
+  <a href="screenshots/games-landscape.png"><img src="screenshots/games-landscape.png" alt="Game and program library in landscape mode" width="30%"></a>
+  <a href="screenshots/disk-directory.png"><img src="screenshots/disk-directory.png" alt="C64 disk directory displayed in BASIC" width="30%"></a>
+  <a href="screenshots/pal-raster.png"><img src="screenshots/pal-raster.png" alt="PAL 64 raster interrupt and input test" width="30%"></a>
 </p>
 
-<p align="center"><em>Impuls 64 cartridge · Sygnał 64 multi-disk game · PAL 64 hardware test</em></p>
+<p align="center"><em>Landscape game library · BASIC disk directory · PAL 64 hardware test</em></p>
 
 ### Manage disks and saved sessions
 
 <p align="center">
-  <a href="podglad/stacja.png"><img src="podglad/stacja.png" alt="Virtual disk drive 8 with directory of bundled files" width="30%"></a>
-  <a href="podglad/dyski.png"><img src="podglad/dyski.png" alt="Disk swapping in a multi-disk game" width="30%"></a>
-  <a href="podglad/stany.png"><img src="podglad/stany.png" alt="Saved machine states with screenshots and restore options" width="30%"></a>
+  <a href="screenshots/drive.png"><img src="screenshots/drive.png" alt="Virtual disk drive 8 with directory of bundled files" width="30%"></a>
+  <a href="screenshots/disk-swapping.png"><img src="screenshots/disk-swapping.png" alt="Disk swapping in a multi-disk game" width="30%"></a>
+  <a href="screenshots/save-states.png"><img src="screenshots/save-states.png" alt="Saved machine states with screenshots and restore options" width="30%"></a>
 </p>
 
 <p align="center"><em>Drive 8 directory · disk set management · full machine snapshots</em></p>
 
 ### Play in landscape orientation
 
-<a href="podglad/poziomo.png"><img src="podglad/poziomo.png" alt="Landscape emulator with display and on-screen keyboard side by side" width="780"></a>
+<a href="screenshots/landscape-keyboard.png"><img src="screenshots/landscape-keyboard.png" alt="Landscape emulator with display and on-screen keyboard side by side" width="780"></a>
 
-The layout adapts to screen rotation, giving you the choice of a full on-screen keyboard or joystick controls. See the [complete screenshot collection](podglad/) for more captures.
+The layout adapts to screen rotation, giving you the choice of a full on-screen keyboard or joystick controls. See the [complete screenshot collection](screenshots/) for more captures.
 
 ## Quick start
 
 1. Build the debug APK using the steps in [Build from source](#build-from-source), then install it on an Android 8.0 or newer device.
 2. Launch Puls64 and wait for the **READY.** prompt. The bundled Open ROMs firmware is already available.
-3. Type a BASIC command using the virtual keyboard, or open **Editor** (`Edytor`) and create a program.
-4. To play an included example, open **Games** (`GRY`), choose *Snake 64* or *Impuls 64*, and tap **Run** (`Uruchom`). Use the joystick and FIRE.
-5. To continue later, open **States** (`STANY`) and save the current session to a free slot.
+3. Type a BASIC command using the virtual keyboard, or open **Editor** and create a program.
+4. To play an included example, open **Games**, choose *Snake 64* or *Impuls 64*, and tap **Run**. Use the joystick and FIRE.
+5. To continue later, open **States** and save the current session to a free slot.
 
 Try this original, simple BASIC program at the prompt or in the editor:
 
@@ -141,7 +141,7 @@ Import only software and firmware that you are entitled to use. The project does
 
 | Mode | When to use it | Disk writes |
 | --- | --- | --- |
-| **Fast** (`Szybki`) | Default; convenient for ordinary BASIC and programs using supported KERNAL file operations. | Supported D64 images |
+| **Fast** | Default; convenient for ordinary BASIC and programs using supported KERNAL file operations. | Supported D64 images |
 | **IEC** | Test serial-bus transfers and supported DOS commands. | Supported D64 images |
 | **1541 hardware** | Experimental second CPU, VIA chips, GCR reading and disk head/motor model. Requires your own lawfully obtained 16 KiB drive ROM. | Read-only |
 
@@ -245,7 +245,7 @@ flowchart TD
 | `firmware/` | Corresponding source for bundled Open ROMs |
 | `tools/` | Test scripts, firmware verification and example generators |
 | `verification/` | Test evidence, checksum inventories and release audit reports |
-| `podglad/` | Emulator screenshots |
+| `screenshots/` | Emulator screenshots |
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the detailed component breakdown.
 
@@ -266,15 +266,15 @@ There is no established overall compatibility percentage. Check [KNOWN_ISSUES.md
 
 The emulator has a standalone Java test suite, CPU instruction vectors, firmware reproduction checks and Android UI tests. CI runs the same core checks plus Android build, lint and unit tests.
 
-| Check | Last recorded local result |
+| Check | Latest recorded result |
 | --- | --- |
 | Emulator core | **420 / 420 passed** |
 | NMOS 6502 CPU instruction vectors | **25,600 / 25,600 passed**, including registers, RAM and bus cycles |
 | Bundled Open ROMs | **3 / 3** exactly reproduced from corresponding sources |
-| Android JUnit / Robolectric | **42 / 42 passed** in the full 26 December verification, before the contact-only revision |
-| Updated privacy UI | **4 / 4 passed** on the contact-only 27 December revision |
-| Gradle APK and unsigned AAB | Successful full build before the contact-only revision |
-| Lint | 0 errors, 15 warnings before the contact-only revision |
+| Android JUnit / Robolectric | **44 / 44 unique tests passed** on API 28 and 35, including English menu on a Polish device |
+| Local Android compilation | **Pass**, Java 17 and Android SDK 36; resources compiled and linked |
+| Gradle APK and unsigned AAB | Successful for 0.8.1; the 0.8.2 build is checked by CI |
+| Lint | 0 errors, 15 warnings for 0.8.1; the 0.8.2 lint check is handled by CI |
 
 The latest source revision and build infrastructure are checked by [GitHub Actions](https://github.com/MarcinPetrow/Puls64/actions). The status badge at the top reflects CI; historical results are not a claim that the latest build has passed. Physical device tests and production signing are still required before a store release.
 
@@ -290,7 +290,7 @@ python3 tools/check_export.py
 
 Firmware verification additionally requires GNU make, a C/C++ compiler and libpng development headers. It reproduces the three bundled Open ROMs. The optional hardware-drive test requires a lawfully held drive ROM supplied locally via `ROM1541`; do not commit it. The optional external CPU functional test binary is also excluded.
 
-For the recorded evidence, see [TEST_RESULTS.md](TEST_RESULTS.md), [verification/revalidation-0.8.1/](verification/revalidation-0.8.1/) and [verification/public-contact-2026-12-27/](verification/public-contact-2026-12-27/).
+For the latest localization results, see [0.8.2 verification](verification/localization-0.8.2/RESULTS.md). Historical evidence: [TEST_RESULTS.md](TEST_RESULTS.md), [verification/revalidation-0.8.1/](verification/revalidation-0.8.1/) and [verification/public-contact-2026-12-27/](verification/public-contact-2026-12-27/).
 
 ## Privacy and licensing
 

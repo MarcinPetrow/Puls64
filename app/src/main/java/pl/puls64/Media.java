@@ -19,9 +19,9 @@ final class Media {
         final byte[] prg;
         final int start;
         Program(String name,byte[] data){
-            if(data.length<3 || data.length>65538) bad("Nieprawidłowy rozmiar PRG.");
+            if(data.length<3 || data.length>65538) bad("Invalid PRG size.");
             start=word(data,0);
-            if(start<2 || start+data.length-2>65536) bad("Program wykracza poza pamięć C64.");
+            if(start<2 || start+data.length-2>65536) bad("Program exceeds C64 memory.");
             this.name=name;this.prg=data;
         }
         String command(){return start==0x801?"RUN":"SYS "+start;}
@@ -40,17 +40,17 @@ final class Media {
     static byte[] saveBasic(Machine m) {
         int start=m.get16(43),end=m.get16(45);
         if(start!=2049 || end<=start+2 || end>0xd000)
-            throw new IllegalStateException("W pamięci nie ma programu BASIC do zapisu.");
+            throw new IllegalStateException("No BASIC program in memory to save.");
         byte[] prg=new byte[end-start+2];
         prg[0]=1;prg[1]=8;System.arraycopy(m.ram,start,prg,2,end-start);
         return prg;
     }
     static byte[] limited(InputStream in,int max) throws IOException {
-        if(in==null) throw new IOException("Nie można otworzyć pliku.");
+        if(in==null) throw new IOException("Cannot open the file.");
         ByteArrayOutputStream out=new ByteArrayOutputStream();
         byte[] buf=new byte[4096];
         for(int n;(n=in.read(buf))!=-1;) {
-            if(out.size()+n>max) throw new IOException("Za duży plik.");
+            if(out.size()+n>max) throw new IOException("File is too large.");
             out.write(buf,0,n);
         }
         return out.toByteArray();
@@ -60,18 +60,18 @@ final class Media {
         try(ZipInputStream zip=new ZipInputStream(in)) {
             int entries=0,bytes=0;
             for(ZipEntry e;(e=zip.getNextEntry())!=null;) {
-                if(++entries>48) bad("Za dużo plików w ZIP.");
+                if(++entries>48) bad("Too many files in the ZIP archive.");
                 String name=e.getName().toLowerCase(Locale.ROOT);
                 name=name.substring(name.lastIndexOf('/')+1);
                 byte[] data=limited(zip,256*1024);
-                if((bytes+=data.length)>1024*1024) bad("Za duże archiwum ROM.");
+                if((bytes+=data.length)>1024*1024) bad("ROM archive is too large.");
                 if(e.isDirectory()||name.startsWith("."))continue;
                 if(name.startsWith("basic") && basic==null) basic=data;
                 else if(name.startsWith("kernal") && kernal==null) kernal=data;
                 else if((name.startsWith("chargen")||name.startsWith("characters")) && font==null)font=data;
             }
         }
-        if(basic==null || kernal==null || font==null) bad("W ZIP brakuje BASIC, KERNAL lub CHARGEN.");
+        if(basic==null || kernal==null || font==null) bad("ZIP is missing BASIC, KERNAL or CHARGEN.");
         return new Roms(basic,kernal,font,true);
     }
     private static void bad(String s){throw new IllegalArgumentException(s);}
@@ -98,15 +98,15 @@ final class Media {
         else if(lower.endsWith(".d64")) files.addAll(Disk.open(b).programs);
         else if(lower.endsWith(".t64")) tape(b,files);
         else if(lower.endsWith(".p00") || starts(b,"C64File\0")) {
-            if(!starts(b,"C64File\0")||b.length<29) bad("Uszkodzony nagłówek P00.");
+            if(!starts(b,"C64File\0")||b.length<29) bad("Corrupted P00 header.");
             files.add(new Program(label(b,8),Arrays.copyOfRange(b,26,b.length)));
         } else if(lower.endsWith(".prg")||!lower.contains(".")) files.add(new Program(name,b));
-        else bad("Wybierz plik BAS, PRG, P00, D64 lub T64.");
-        if(files.isEmpty())bad("Brak dostępnych programów PRG w obrazie.");
+        else bad("Choose a BAS, PRG, P00, D64 or T64 file.");
+        if(files.isEmpty())bad("No available PRG programs in the image.");
         return files;
     }
     private static void tape(byte[] b,ArrayList<Program> files){
-        if(b.length<96 || (!starts(b,"C64")&&!starts(b,"C64S")))bad("Nieprawidłowy obraz T64.");
+        if(b.length<96 || (!starts(b,"C64")&&!starts(b,"C64S")))bad("Invalid T64 image.");
         int n=Math.min(512,word(b,34));
         for(int i=0;i<n;i++) {
             int e=64+i*32; if(e+32>b.length)break;

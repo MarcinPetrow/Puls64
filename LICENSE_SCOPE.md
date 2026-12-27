@@ -11,7 +11,7 @@ The original Puls64 application, Java source, original build configuration, test
 | `gradle/wrapper/`, `gradlew`, `gradlew.bat` | Gradle Wrapper, Apache-2.0; see gradle/LICENSE and gradle/NOTICE. |
 | `tests/fixtures/6502-100.bin.gz` | SingleStepTests/65x02 data, MIT; tests/LICENSE-65x02.txt. |
 | Historical test state fixtures in tests/fixtures and app/src/test/resources | Original test data and example programs under GPL-3.0-or-later; embedded Open ROMs retain LGPL terms. |
-| Screenshots of Puls64 in podglad/ | Original demonstration material, including rendered Open ROMs/font glyphs under their respective licenses. |
+| Screenshots of Puls64 in screenshots/ | Original demonstration material, including rendered Open ROMs/font glyphs under their respective licenses. |
 | `LICENSE`, other third-party license texts | Preserve their original text and notices. |
 
 Dependencies fetched by Gradle are covered by their respective licenses, not this grant. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). User-imported ROMs, cartridges, data, and games are not relicensed and may be subject to third-party rights.

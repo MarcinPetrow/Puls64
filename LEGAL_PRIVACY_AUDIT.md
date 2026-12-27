@@ -1,4 +1,7 @@
 # Puls64 0.8.1 — audyt wydania źródłowego
+
+> **0.8.2 localization update:** English application notices and complete privacy policy translation; the Polish translation remains available in source. No changes to data collection, permissions, firmware, original examples or license terms. See [verification](verification/localization-0.8.2/RESULTS.md). Existing source-only GO and Google Play/binary publication NO-GO remain unchanged.
+
 27.12.2026 · BoldMerge
 
 ## Decyzja

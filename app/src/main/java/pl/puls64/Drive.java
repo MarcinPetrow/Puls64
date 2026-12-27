@@ -76,7 +76,7 @@ final class Drive {
         if(p!=null){
             State[] sides=p.sides.clone();sides[p.index]=next;
             String[] names=p.names.clone();
-            if(state.disk!=next.disk&&!next.changed)names[p.index]=next.disk==null?"Pusta":next.disk.title;
+            if(state.disk!=next.disk&&!next.changed)names[p.index]=next.disk==null?"Empty":next.disk.title;
             pack=new Pack(sides,names,p.index,p.parked);
         }else if(storage!=null)storage.commit(next);
         state=next;
@@ -105,33 +105,33 @@ final class Drive {
         Disk disk=state.disk;
         if(disk==null){dos.error(74);fail(m,5,128,"Stacja 8 jest pusta.");return;}
         String file=name(m);
-        if(file.isEmpty()){dos.error(34);fail(m,8,0,"Brak nazwy pliku.");return;}
+        if(file.isEmpty()){dos.error(34);fail(m,8,0,"Missing filename.");return;}
         int address=c.x+(c.y<<8);
         if(saving){
             int start=m.get16(c.a),end=address==0?65536:address;
-            if(start<2 || end<=start){fail(m,7,1,"Błędny zakres pamięci.");return;}
+            if(start<2 || end<=start){fail(m,7,1,"Invalid memory range.");return;}
             byte[] data=new byte[end-start+2];
             data[0]=(byte)start;data[1]=(byte)(start>>8);
             System.arraycopy(m.ram,start,data,2,end-start);
             try{
                 Disk next=disk.save(file,data);
-                commit(new State(next,true));status("Zapisano "+file+" na dyskietce.");
+                commit(new State(next,true));status("Saved "+file+" to disk.");
             }catch(IllegalArgumentException ex){
                 dos.error(ex instanceof Disk.ExistingFile?63:disk.writable?25:26);
                 fail(m,ex instanceof Disk.ExistingFile?2:7,1,ex.getMessage());return;
             }catch(IOException ex){
-                dos.error(25);fail(m,7,1,"Nie udało się zapisać obrazu w telefonie.");return;
+                dos.error(25);fail(m,7,1,"Could not save the image to the phone.");return;
             }
         } else {
             Media.Program f=disk.load(file);
-            if(f==null){dos.error(62);fail(m,4,0,"Nie znaleziono pliku "+file+".");return;}
+            if(f==null){dos.error(62);fail(m,4,0,"File not found: "+file+".");return;}
             int start=m.ram[0xb9]==0?address:f.start;
             int end=start+f.prg.length-2;
-            if(start<2 || end>65536){fail(m,4,2,"Program nie mieści się w pamięci.");return;}
+            if(start<2 || end>65536){fail(m,4,2,"Program does not fit in memory.");return;}
             c.x=end&255;c.y=(end>>8)&255;
             if(verify){
                 for(int i=start;i<end;i++) if(m.ram[i]!=f.prg[i-start+2]){
-                    status("VERIFY • dane w pamięci są inne niż w pliku.");
+                    status("VERIFY • memory differs from the file.");
                     m.ram[0x90]=16;
                     // Open ROMs' command handler only checks carry, not READST.
                     int caller=(m.ram[256+((c.sp+2)&255)]&255);
@@ -140,11 +140,11 @@ final class Drive {
                     } else {c.a=c.nz(0);c.flag(Cpu.C,false);}
                     c.ret();return;
                 }
-                status("VERIFY • "+file+" zgodny z pamięcią.");
+                status("VERIFY • "+file+" matches memory.");
             }else{
                 System.arraycopy(f.prg,2,m.ram,start,end-start);
                 if(start==2049)m.extensions.reset();
-                status(f.name.equals("$")?"Wpisz LIST, aby zobaczyć katalog.":"Wczytano "+f.name+".");
+                status(f.name.equals("$")?"Enter LIST to view the directory.":"Loaded "+f.name+".");
             }
             m.put16(0xae,end);
         }

@@ -29,7 +29,7 @@ final class Unit1541 implements Cpu.Bus {
     static void validate(byte[] firmware){
         if(firmware==null||firmware.length!=16384||(firmware[16381]&255)<192||
                 (firmware[16381]&firmware[16380]&255)==255)
-            throw new IllegalArgumentException("Wybierz 16 KiB ROM-u stacji 1541 z prawidłowym wektorem RESET.");
+            throw new IllegalArgumentException("Choose a 16 KiB 1541 drive ROM with a valid RESET vector.");
     }
     void reset(){
         executing=false;

@@ -6,3 +6,8 @@ Jedynie aktualizacja tekstów kontaktowych i prywatności, odnośnika w About or
 - PASS: dokładny inwentarz 32 zasobów i czterech znanych stanów P64S.
 - Nie wykonano ponownego pełnego builda Gradle, lint ani pozostałych 38 testów UI w tej rewizji. Poprzedni pełny raport (26.12) jest zachowany historycznie; nie jest dowodem tożsamości poprzedniego APK/AAB z aktualnym źródłem.
 - Historyczne opisy, które zawierały dawny adres wsparcia, zredagowano jedynie w tym zakresie. Dane i wyniki testów bez zmian.
+
+## Publikacja źródła i pierwsze uruchomienie CI
+- Publiczny commit [486f9fe](https://github.com/MarcinPetrow/Puls64/commit/486f9fe5c77eb5a8593a8f136b92ce9e34e08680): wszystkie 292 pliki; drzewo Git 7ddce5085d223a58cd2dfe22344eebaa8990c3b1 zgodne z przygotowanym pakietem.
+- [Pierwszy GitHub Actions](https://github.com/MarcinPetrow/Puls64/actions/runs/52124081106): FAIL na etapie instalacji Android SDK (brak polecenia sdkmanager, kod 127). Testy i kompilacja nie zostały uruchomione.
+- Poprawka wyłącznie CI: przypięty android-actions/setup-android v4, jawne pakiety Android 36, dodatkowa kontrola SDK. Kod i zasoby aplikacji bez zmian. Wynik kolejnego CI jest dostępny na https://github.com/MarcinPetrow/Puls64/actions.

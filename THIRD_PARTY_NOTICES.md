@@ -19,6 +19,7 @@ Nie ma zewnętrznych zależności implementation/runtimeImplementation w Gradle.
 | --- | --- | --- | --- |
 | Gradle Wrapper | 8.13 | Apache-2.0 (gradle/LICENSE, gradle/NOTICE) | JAR narzędzia w źródłach, brak w APK |
 | Android Gradle Plugin | 8.11.1 | Apache-2.0, licencje poszczególnych zależności | pobiera Gradle; nie dołączono jego cache |
+| android-actions/setup-android (CI) | v4, be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd | MIT; https://github.com/android-actions/setup-android/blob/be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd/LICENSE | narzędzie pobierane wyłącznie przez GitHub Actions, brak w APK i źródłach |
 | Android SDK Platform | 36 / Build Tools 36.0.0 | warunki Android SDK i licencje narzędzi | instalacja od Google, brak w ZIP |
 | JDK | 17 lub 21 | zależna od dystrybucji, np. OpenJDK GPL-2.0-with-classpath-exception | instalacja lokalna |
 | JUnit | 4.13.2 | EPL-1.0 | testImplementation |

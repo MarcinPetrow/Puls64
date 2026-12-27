@@ -16,9 +16,17 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - name: Install Android SDK
+      - name: Set up Android SDK
+        # android-actions/setup-android v4; pin the reviewed commit.
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
+        with:
+          cmdline-tools-version: '15859902'
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - name: Verify Android SDK
         run: |
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          sdkmanager --version
+          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
+          test -x "$ANDROID_HOME/build-tools/36.0.0/aapt2"
       - name: Firmware build prerequisites
         run: sudo apt-get update && sudo apt-get install -y build-essential libpng-dev
       - name: Verify independent core and bundled firmware

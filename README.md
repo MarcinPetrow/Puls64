@@ -28,7 +28,18 @@ The goal is to make the classic 8-bit computing experience accessible on a moder
 
 The app uses English by default, works offline, has no ads, requires no account and includes independently developed example programs. Its default system firmware is the MEGA65 Open ROMs Generic set, so a proprietary Commodore ROM is not required to get started.
 
-> **Project status:** this is the public source release of 0.8.2, not a production Google Play release. The emulator is under active development; compatibility is not complete, and a production-signed package is not distributed here.
+> **Project status:** Puls64 0.8.2 is available through a limited Google Play closed Alpha test (version code 11). It is not a public production release. Compatibility is still incomplete, and no signed APK or AAB is distributed here.
+
+## Join the closed Android beta
+
+We welcome genuine volunteers in the EU with an Android 8.0+ device. Participation is free and voluntary.
+
+1. Request membership of [Puls64 Beta Testers](https://groups.google.com/g/puls64-beta-testers).
+2. Once approved, use the same Google account to [opt into the Google Play test](https://play.google.com/apps/testing/pl.puls64) and install Puls64.
+3. Stay opted in for at least 14 continuous days and actively try the emulator: BASIC, controls and joystick, audio, save and restore, and import of files you have rights to use.
+4. Report issues or suggestions through Google Play's private testing feedback or to **info@boldmerge.io**. Include your Android version, device model and reproduction steps; do not share private files, third-party ROMs or personal information publicly.
+
+See the [privacy policy](https://marcin.petrow.pl/Puls64/privacy/) and [test instructions](PLAY_TESTING.md). Google Groups and Google Play process account/membership data separately from the offline app. You can leave the test and group whenever you choose.
 
 ## Features
 
@@ -273,10 +284,10 @@ The emulator has a standalone Java test suite, CPU instruction vectors, firmware
 | Bundled Open ROMs | **3 / 3** exactly reproduced from corresponding sources |
 | Android JUnit / Robolectric | **44 / 44 unique tests passed** on API 28 and 35, including English menu on a Polish device |
 | Local Android compilation | **Pass**, Java 17 and Android SDK 36; resources compiled and linked |
-| Gradle APK and unsigned AAB | Passed for 0.8.2 code-10 source revision; code 11 requires a fresh CI run |
+| Gradle APK and unsigned AAB | Passed for the 0.8.2 code-11 source revision |
 | Lint | Passed on the 0.8.2 code-10 source revision; historical 0.8.1 result: 0 errors, 15 warnings |
 
-The latest source revision and build infrastructure are checked by [GitHub Actions](https://github.com/MarcinPetrow/Puls64/actions). The [0.8.2 code-10 CI run](https://github.com/MarcinPetrow/Puls64/actions/runs/52160099026) succeeded, including the Android Gradle and packaged-asset checks. The code-11 candidate is a metadata-only bump and must pass its own CI run. The status badge at the top reflects CI; historical results are not a claim that the latest build has passed. Physical device tests and production signing are still required before a store release.
+The latest source revision and build infrastructure are checked by [GitHub Actions](https://github.com/MarcinPetrow/Puls64/actions). The [0.8.2 code-10 CI run](https://github.com/MarcinPetrow/Puls64/actions/runs/52160099026) succeeded, including the Android Gradle and packaged-asset checks. The metadata-only [code-11 CI run](https://github.com/MarcinPetrow/Puls64/actions/runs/52164179572) also passed. The first closed Alpha release contains code 11. The status badge at the top reflects CI; historical results are not a claim that the latest build has passed. Physical device tests and production signing are still required before a store release.
 
 Run the standalone checks on Linux or macOS (or WSL on Windows):
 

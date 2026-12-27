@@ -1,41 +1,41 @@
-# Puls 64 · Plan rozwoju obsługi gier
+# Puls64 · Game compatibility roadmap
 
-**Decyzja z 21 grudnia 2026 r.** Stacja dyskietek Commodore 1541 i magnetofon Datasette wracają do planu. Priorytet ma 1541. Punktem wyjścia jest wydanie 0.7.0. Poniższe etapy opisują planowane funkcje.
+**Decision of December 21, 2026.** The Commodore 1541 disk drive and Datasette tape drive returned to the roadmap. The 1541 has priority. The starting point was version 0.7.0. The stages below describe the historical plan.
 
-Gracz wybiera tytuł w **GRY**. Emulator obsługuje nośnik w tle. Prosi o działanie przy zmianie dyskietki, niejednoznacznym wyborze pliku lub braku potrzebnego ROM-u. Samodzielne PRG, BAS i CRT zachowują szybki start.
+The player selects a title in **GAMES**. The emulator handles media in the background. It asks for action when a disk needs swapping, file selection is ambiguous or a required ROM is missing. Standalone PRG, BAS and CRT files retain their quick launch.
 
-## 0.8.0 · Stacja 1541
+## 0.8.0 · 1541 drive
 
-| Kolejność | Praca | Jak sprawdzimy efekt |
+| Order | Work | How to verify |
 | --- | --- | --- |
-| 1. Cały obraz D64 | Zachować obraz źródłowy przy wyborze programu z D64, również wewnątrz ZIP-a. Podłączyć roboczą kopię do urządzenia 8 na czas sesji. | Start z biblioteki doczytuje drugi plik bez ręcznego montowania. Wcześniejsza dyskietka z własnymi danymi pozostaje nienaruszona. |
-| 2. Elektronika stacji | Użyć drugiej instancji własnego rdzenia 6502. Dodać pamięć stacji, obsługę zgodnego ROM-u 1541 i dwa układy VIA 6522. Zapewnić możliwość wczytania własnego ROM-u. | Po resecie kod ROM-u inicjalizuje stację. Testy obejmują porty, liczniki, przerwania i wykonanie krótkiego programu w RAM stacji. |
-| 3. Transmisja i odczyt | Zsynchronizować zegary stacji i C64 oraz linie IEC. Modelować silnik, ruch głowicy, obrót dysku i odczyt danych GCR ze ścieżek tworzonych z D64. | Odczytać katalog i plik przez kod stacji z wyłączonymi skrótami KERNAL. Sprawdzić zawartość pliku i zachowanie po błędzie odczytu. |
-| 4. Gry i zapis sesji | Sprawdzić własne procedury szybkiego ładowania, zmianę dyskietki bez resetu oraz zapis stanu obu procesorów, VIA, magistrali i pozycji nośnika. | Gra przechodzi do następnego poziomu. Po wznowieniu w połowie transferu otrzymuje te same dane co przy nieprzerwanym odczycie. Starsze zapisy P64S v1–v3 nadal działają. |
-| 5. Wydajność na Androidzie | Uruchamiać model sprzętowy przy potrzebnym nośniku. Opcjonalnie przyspieszać cały emulowany układ w czasie ładowania, zachowując wzajemne proporcje zegarów. | Porównać przebieg zwykły i przyspieszony. Na telefonie zmierzyć czas ładowania, płynność gry i przerwy w dźwięku. |
+| 1. Complete D64 image | Preserve the source image when selecting a program from D64, including inside ZIP. Mount a working copy on device 8 for the session. | Launching from the library loads a second file without manual mounting. The previous disk containing user data remains intact. |
+| 2. Drive electronics | Use a second instance of our 6502 core. Add drive memory, support for compatible 1541 ROM and two 6522 VIA chips. Allow importing a user ROM. | After reset, the ROM code initializes the drive. Tests cover ports, counters, interrupts and a short program running from drive RAM. |
+| 3. Transmission and reading | Synchronize drive and C64 clocks and IEC signals. Model the motor, head movement, disk rotation and GCR data reading from tracks generated from D64. | Read a directory and file via drive code with KERNAL shortcuts disabled. Check file contents and behavior after a read error. |
+| 4. Games and saved sessions | Verify custom fast-loading routines, swapping disks without reset and saving the state of both processors, VIA, bus and media position. | A game progresses to its next level. Resuming mid-transfer produces the same data as an uninterrupted read. Older P64S v1–v3 saves still work. |
+| 5. Android performance | Run the hardware model when the relevant media is needed. Optionally accelerate the entire emulated system during loading while preserving clock ratios. | Compare normal and accelerated execution. Measure loading times, gameplay smoothness and audio interruptions on a phone. |
 
-Po pierwszym etapie można już testować gry korzystające ze standardowego doczytywania. Każdy niestandardowy mechanizm ładowania wymaga oddzielnej próby. Obrazy ścieżkowe G64 przewidujemy w dalszych pracach dla wydań, których nie da się wiernie opisać samymi sektorami D64.
+After the first stage, games using standard file loading can be tested. Every non-standard loader requires separate testing. G64 track images are planned for later work, for releases that cannot be faithfully represented by D64 sectors alone.
 
-## Kolejny etap · Magnetofon Datasette
+## Next stage · Datasette tape drive
 
-- [ ] Zachować szybkie otwieranie programów z T64. Dodać odczyt impulsów kaset C64 w formacie TAP v0 i v1.
-- [ ] Połączyć silnik i wykrywanie PLAY z portem 6510, a sygnał odczytu z wejściem FLAG układu CIA1.
-- [ ] Automatycznie uruchamiać odtwarzanie przy ładowaniu. Udostępnić zatrzymanie i przewijanie, gdy gra wymaga interwencji.
-- [ ] Zapisać pozycję taśmy i czas do następnego impulsu. Zweryfikować standardowy odczyt, przykład turbo, drugi blok oraz wznowienie w trakcie transmisji.
+- [ ] Retain quick opening of programs from T64. Add C64 tape pulse reading in TAP v0 and v1 formats.
+- [ ] Connect the motor and PLAY detection to the 6510 port, and the read signal to CIA1 FLAG.
+- [ ] Automatically start playback during loading. Provide stop and rewind when a game requires intervention.
+- [ ] Save tape position and time until the next pulse. Verify standard reading, a turbo example, a second block and mid-transfer resume.
 
-## Pierwszy test regresji
+## First regression test
 
-Na rdzeniu **0.7.0** uruchomiono `START` z `samples/puls64.d64` dwa razy, z początkowo pustą stacją. Użyto `tools/compatibility.sh` i scenariusza `tests/scenarios/puls64.d64.keys` z limitem 340 klatek.
+On the **0.7.0** core, `START` from `samples/puls64.d64` was run twice, initially with an empty drive. The test used `tools/compatibility.sh` and the scenario `tests/scenarios/puls64.d64.keys`, limited to 340 frames.
 
-| Przebieg | Wynik |
+| Run | Result |
 | --- | --- |
-| Z poleceniem `1 MOUNT puls64.d64` | 4/4 warunki spełnione. ORBITA wystartowała i zareagowała na joystick. |
-| Po usunięciu wyłącznie polecenia `MOUNT` | W klatce 190 zabrakło oczekiwanego napisu ORBITA. |
+| With `1 MOUNT puls64.d64` | 4/4 conditions met. ORBITA started and responded to the joystick. |
+| After removing only the `MOUNT` command | The expected text ORBITA was absent at frame 190. |
 
-**Kryterium dla pierwszej zmiany** — ten sam scenariusz ma przejść bez ręcznego `MOUNT` przy otwieraniu D64 bezpośrednio i z ZIP-a. W próbie kontrolnej stacja początkowa powinna zawierać inną wersję pliku ORBITA, aby wykryć przypadkowe odczytanie danych z niewłaściwego obrazu. Trzeba też sprawdzić anulowanie wyboru i powrót do poprzedniej sesji.
+**Criterion for the first change** — the same scenario must pass without manual `MOUNT` when opening D64 directly or from ZIP. In the control test, the initial drive should contain a different version of ORBITA to detect unintended reading from the wrong image. Cancellation and returning to the previous session must also be tested.
 
-W raporcie zgodności rozdzielamy uruchomienie, reakcję na sterowanie, doczytanie dalszej części i wznowienie zapisu. Wynik dla konkretnego wydania gry przypisujemy do sumy SHA-256 obrazu.
+Compatibility reports distinguish startup, input response, loading subsequent content and resuming a saved state. Results for a specific game release are linked to the image's SHA-256 hash.
 
-## Dokumentacja techniczna
+## Technical references
 
-[Tryby emulacji stacji w VICE](https://vice-emu.sourceforge.io/vice_1.html) · [Commodore 1541](https://www.c64-wiki.com/wiki/Commodore_1541) · [Format TAP](https://www.c64-wiki.com/wiki/TAP) · [Układ CIA](https://www.c64-wiki.com/wiki/CIA)
+[VICE drive emulation modes](https://vice-emu.sourceforge.io/vice_1.html) · [Commodore 1541](https://www.c64-wiki.com/wiki/Commodore_1541) · [TAP format](https://www.c64-wiki.com/wiki/TAP) · [CIA chip](https://www.c64-wiki.com/wiki/CIA)

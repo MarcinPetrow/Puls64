@@ -1,43 +1,47 @@
-# Puls64 0.8.1 — audyt wydania źródłowego
+# Puls64 0.8.1 — Source release audit
 
 > **0.8.2 localization update:** English application notices and complete privacy policy translation; the Polish translation remains available in source. No changes to data collection, permissions, firmware, original examples or license terms. See [verification](verification/localization-0.8.2/RESULTS.md). Existing source-only GO and Google Play/binary publication NO-GO remain unchanged.
 
-27.12.2026 · BoldMerge
+December 27, 2026 · BoldMerge
 
-## Decyzja
-**GO dla publicznego repozytorium źródłowego** (z zachowaniem dołączonych licencji i poniższych zastrzeżeń; nie jest to gwarancja prawna ani indywidualna opinia prawnika). **NO-GO dla produkcyjnego Google Play i publicznej dystrybucji APK/AAB** do zamknięcia odrębnych bramek. Bez zmian funkcjonalnych: audyt dotyczy dokładnej wersji 0.8.1 (versionCode 9). Po rewalidacji zmieniono wyłącznie kontakt na info@boldmerge.io, treść polityki, odnośnik do źródeł i asercje testów prywatności. Nie zmieniono emulatora. Wcześniejsze APK/AAB nie odpowiadają bajtowo tej rewizji; przed dystrybucją binarną trzeba powtórzyć build, lint, testy UI i kontrolę artefaktów.
+## Decision
 
-| Kontrola | Wynik |
+**GO for the public source repository** (subject to retaining the included licenses and the qualifications below; this is neither a legal guarantee nor an individualized legal opinion). **NO-GO for production Google Play and public APK/AAB distribution** until the separate gates are closed. No functional changes: the audit covers the exact 0.8.1 version (versionCode 9). Following revalidation, only the contact was changed to info@boldmerge.io, together with the policy, source link and privacy test assertions. The emulator was unchanged. Earlier APK/AAB files do not correspond byte-for-byte to this revision; before binary distribution, repeat the build, lint, UI tests and artifact checks.
+
+| Check | Result |
 |---|---|
-| Prawa do kodu i zasobów własnych | Potwierdzenie wydawcy: Marcin Petrów, osoba fizyczna pod marką BoldMerge, projekt niezależny od pracy u pracodawcy, prawa do publikacji GPL-3.0-or-later. Nie badano umów ani niezależnie autorstwa poszczególnych fragmentów. |
-| GPL i licencje odrębne | Pełne teksty i zakres w LICENSE, LICENSE_SCOPE.md, THIRD_PARTY_NOTICES.md. Publikować źródła bez dodatkowych ograniczeń licencyjnych. |
-| ROM-y | Trzy Open ROMs LGPL, dokładnie odtworzone z odpowiadających źródeł; zachowano informacje o MIT i GPL assemblera. Bez ROM-u 1541 i komercyjnego firmware. Zob. ROM_LICENSE_AUDIT.md. |
-| Przykłady, grafika, fonty, testy | Własne materiały zgodnie z deklaracją wydawcy, OFL fonty z licencjami, MIT SingleStepTests i Apache-2.0 Gradle Wrapper z notices. Brak komercyjnych gier, oryginalnego firmware, plików o nieustalonych prawach z wcześniejszych eksportów. Nie wykonano globalnego badania podobieństw materiałów. |
-| Znaki towarowe | Historyczne wyszukiwanie UPRP i EUIPO, sprawdzenie nazw Puls64 / Puls 64 / BoldMerge / Bold Merge bez jednoznacznego konfliktu. Obecne wyszukiwanie web nie ujawniło zbieżnego emulatora; występuje niepowiązane przemysłowe oznaczenie PULS64. To nie pełne badanie kolizji, podobnych oznaczeń, logo ani międzynarodowych klas; przed sklepem zalecane badanie przez specjalistę. Nazwy Commodore, C64 i MEGA65 mają wyłącznie funkcję identyfikacji kompatybilności/pochodzenia, nie sugerujemy powiązania. |
-| Sekrety i dane użytkownika | Przegląd nazw plików i wzorców sekretów w materiale tekstowym; bez kluczy produkcyjnych, tokenów, haseł, plików konfiguracji kont oraz prywatnych zapisów użytkowników. Opublikowane dane kontaktowe są celowo publiczne. Automatyczne skany nie dowodzą braku każdego potencjalnego sekretu. |
-| Dane aplikacji | Brak INTERNET i pozostałych deklarowanych uprawnień, brak zewnętrznych SDK uruchomieniowych, brak analityki/telemetrii. Prywatne lokalne zapisy i SAF. allowBackup=false; migracja urządzenie–urządzenie niezweryfikowana fizycznie. |
-| Publiczna polityka | PRIVACY.md obejmuje aplikację, wsparcie, GitHub i podstawowe informacje RODO. Wydawca potwierdził OVH dla hostingu/poczty i brak analityki/cookies reklamowych/trackingu. Nie zweryfikowano niezależnie konfiguracji strony, umowy powierzenia OVH, regionu, transferów, retencji ani działania nowego e-maila info@boldmerge.io; założono ten sam hosting poczty zgodnie z deklaracją dla domeny. |
-| Testy i kompilacja | Rewalidacja 26.12.2026 przed zmianą kontaktu: 420/420 kontroli rdzenia, 25 600/25 600 CPU, 42/42 JUnit/Robolectric, dokładność 3 ROM-ów, Gradle build APK i niepodpisanego AAB PASS, lint 0 błędów / 15 ostrzeżeń. Zob. verification/revalidation-0.8.1/. Ponownie 27.12: 420/420 kontroli rdzenia, 25 600/25 600 CPU, 4/4 testy prywatności na API 28/35, kompilacja Java i inwentarz zasobów PASS ([raport](verification/public-contact-2026-12-27/RESULTS.md)). Pełny Gradle i pozostałe testy UI wymagają CI. Nie przeprowadzono testów fizycznych ani niezależnego builda na komputerze wydawcy. |
+| Rights to original code and assets | Publisher confirmation: Marcin Petrów, an individual operating under BoldMerge, independent from his employment, with rights to publish under GPL-3.0-or-later. Contracts and authorship of individual portions were not independently examined. |
+| GPL and separate licenses | Full texts and scope in LICENSE, LICENSE_SCOPE.md and THIRD_PARTY_NOTICES.md. Publish source without additional licensing restrictions. |
+| ROMs | Three LGPL Open ROMs reproduced exactly from corresponding source; MIT notices and assembler GPL information retained. No 1541 ROM or commercial firmware. See ROM_LICENSE_AUDIT.md. |
+| Examples, graphics, fonts, tests | Original materials according to the publisher's declaration; OFL fonts with licenses; MIT SingleStepTests and Apache-2.0 Gradle Wrapper with notices. No commercial games, original proprietary firmware or files with unestablished rights from earlier exports. No global material similarity search was conducted. |
+| Trademarks | Historical searches of the Polish Patent Office (UPRP) and EUIPO and checks of Puls64 / Puls 64 / BoldMerge / Bold Merge found no unambiguous conflict. The web search at the time revealed no matching emulator; an unrelated industrial PULS64 designation exists. This was not a comprehensive search for conflicting or similar marks, logos or international classes; specialist review is recommended before store release. Commodore, C64 and MEGA65 names identify compatibility or origin only; affiliation is not implied. |
+| Secrets and user data | File names and secret patterns in text material were reviewed; no production keys, tokens, passwords, account configuration files or private user saves were included. Published contact details are intentionally public. Automated scans cannot establish the absence of every potential secret. |
+| Application data | No INTERNET or other declared permissions, external runtime SDKs, analytics or telemetry. Private local storage and SAF. allowBackup=false; device-to-device migration has not been physically verified. |
+| Public policy | PRIVACY.md covers the application, support, GitHub and essential GDPR information. The publisher confirmed OVH for hosting/email and no analytics, advertising cookies or tracking. Website configuration, OVH processing agreement, region, transfers, retention and operation of the new info@boldmerge.io email were not independently verified; the same email hosting was assumed based on the domain declaration. |
+| Tests and compilation | Revalidation on December 26, 2026 before the contact change: 420/420 core checks, 25,600/25,600 CPU vectors, 42/42 JUnit/Robolectric tests, exact reproduction of 3 ROMs, Gradle APK and unsigned AAB build PASS, lint 0 errors / 15 warnings. See verification/revalidation-0.8.1/. Repeated on December 27: 420/420 core checks, 25,600/25,600 CPU vectors, 4/4 privacy tests on API 28/35, Java compilation and asset inventory PASS ([report](verification/public-contact-2026-12-27/RESULTS.md)). Full Gradle and remaining UI tests require CI. No physical tests or independent build on the publisher's computer were performed. |
 
-## Zasady publicznego GitHub
-- Utrzymywać pełny kod odpowiadający każdej wersji binarnej, jej kompilację i licencje. GitHub umożliwia publiczne kopie i forki. Usunięcie repozytorium nie cofnie otrzymanych praw GPL.
-- Nie udostępniać podpisanych lub testowych binariów jako oficjalnej wersji sklepowej w tej operacji. Repozytorium może zawierać ROM-y Open ROMs, ich źródła i inne licencjonowane zasoby. Nie udostępniać prywatnych kluczy, ROM-ów własnościowych i cudzych gier.
-- Nie zbierać danych poprzez publiczne zgłoszenia; w razie potrzeby kierować do poczty wsparcia. Publiczne repozytorium i polityka nie oznaczają wdrożenia strony boldmerge.io.
+## Public GitHub rules
 
-## Warunki przed Google Play
-1. Sprawdzić umowę powierzenia OVH (art. 28 RODO), konkretne usługi, retencję/logi, położenie danych i ewentualne transfery oraz zaktualizować politykę odpowiednio do faktów. Sprawdzić działanie poczty wsparcia.
-2. Udostępnić politykę na stabilnym publicznym HTTPS spełniającym wymagania Play oraz dostęp do dokładnego odpowiadającego kodu każdego wydania; sprawdzić zgodność tekstu w aplikacji i publicznej wersji, ponownie zbudować i sprawdzić artefakty. Jeżeli polityka witryny wymaga dodatkowych danych, uzupełnić je przed wdrożeniem.
-3. Zweryfikować Data safety wobec podpisanego AAB (obecny kod sugeruje brak zbierania/udostępniania danych przez aplikację, z uwzględnieniem definicji Google i funkcji systemowych), obowiązki GPL/LGPL wobec konkretnej dystrybucji sklepowej oraz znaki towarowe w docelowych krajach, w tym klasie 9. Nie dodawać EULA ograniczającego GPL.
-4. Testy fizyczne Android, pre-launch, wymagane ścieżki testów Play, konfiguracja konta, podpisanie wydawcy, materiały i odpowiednie deklaracje. Dopiero po tym osobna decyzja o publikacji.
+- Maintain the complete source corresponding to each binary version, build instructions and licenses. GitHub allows public copies and forks. Deleting the repository will not revoke GPL rights already received.
+- Do not distribute signed or test binaries as an official store release in this operation. The repository may contain Open ROMs, their sources and other licensed assets. Do not distribute private keys, proprietary ROMs or third-party games.
+- Do not collect personal data through public issues; direct confidential matters to support email as needed. A public repository and policy do not imply that the boldmerge.io website has been deployed.
 
-## Źródła normatywne i upstream
-- [RODO, w szczególności art. 6, 13, 28 i rozdział V](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+## Conditions before Google Play
+
+1. Check the OVH processing agreement (GDPR Article 28), actual services, retention/logs, data locations and possible transfers, and update the policy to reflect the facts. Verify support email functionality.
+2. Publish the policy at a stable public HTTPS address meeting Play requirements, along with access to the exact corresponding source of each release; check consistency of in-app and public text, rebuild and verify artifacts. If the website policy needs additional information, supply it before deployment.
+3. Verify Data safety against the signed AAB (the current code suggests that the app does not collect/share data, taking Google's definitions and system functions into account), GPL/LGPL obligations for the particular store distribution and trademarks in target countries, including class 9. Do not add a GPL-restricting EULA.
+4. Physical Android tests, pre-launch, required Play testing tracks, account configuration, publisher signing, store materials and appropriate declarations. Only then make a separate publication decision.
+
+## Regulatory and upstream sources
+
+- [GDPR, especially Articles 6, 13, 28 and Chapter V](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 - [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html), [LGPLv3](https://www.gnu.org/licenses/lgpl-3.0.html)
-- [Open ROMs – kod](https://github.com/MEGA65/open-roms/tree/5192c683a098204e835b8c5529ecd24c808eba92)
+- [Open ROMs source](https://github.com/MEGA65/open-roms/tree/5192c683a098204e835b8c5529ecd24c808eba92)
 - [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
-- [OVHcloud ochrona danych](https://www.ovhcloud.com/en/personal-data-protection/)
-- [EUIPO – wyszukiwanie dostępności](https://www.euipo.europa.eu/en/trade-marks/before-applying/availability)
+- [OVHcloud personal data protection](https://www.ovhcloud.com/en/personal-data-protection/)
+- [EUIPO availability search](https://www.euipo.europa.eu/en/trade-marks/before-applying/availability)
 - [Google Play User Data](https://support.google.com/googleplay/android-developer/answer/10144311), [IP](https://support.google.com/googleplay/android-developer/answer/9888072)
 - [SIL OFL](https://openfontlicense.org/open-font-license-official-text/), [SingleStepTests](https://github.com/SingleStepTests/65x02)
 
-Wyniki są podstawą rozsądnej decyzji o wydaniu źródłowym, nie zapewnieniem o braku wszystkich ryzyk. Źródła regulacyjne i platformowe należy ponownie sprawdzić przy wydaniu binarnym. Raport nie stwierdza, że repozytorium lub witryna już istnieją.
+The results support a reasonable source-release decision, not an assurance of zero risk. Recheck regulatory and platform sources when releasing binaries. The original audit did not establish that the repository or website was already live.

@@ -49,7 +49,7 @@ The app uses English by default, works offline, has no ads, requires no account 
 
 ## Screenshots
 
-These are real captures of the emulator's 0.8.0 interface. Version 0.8.2 retains that interface, with updated licensing and privacy information. The current UI is in Polish; English captions are supplied below. Click any image to view it at full resolution.
+These are fresh captures of the actual Puls64 0.8.2 Android interface, rendered by the automated UI tests on Android API 35. English is the default application language, including on devices configured for Polish. Original C64 program titles, source files and emulated software may retain their original language; Android's system file picker follows the device language. Click any image to view it at full resolution.
 
 ### Your C64, ready to use
 
@@ -273,10 +273,10 @@ The emulator has a standalone Java test suite, CPU instruction vectors, firmware
 | Bundled Open ROMs | **3 / 3** exactly reproduced from corresponding sources |
 | Android JUnit / Robolectric | **44 / 44 unique tests passed** on API 28 and 35, including English menu on a Polish device |
 | Local Android compilation | **Pass**, Java 17 and Android SDK 36; resources compiled and linked |
-| Gradle APK and unsigned AAB | Successful for 0.8.1; the 0.8.2 build is checked by CI |
-| Lint | 0 errors, 15 warnings for 0.8.1; the 0.8.2 lint check is handled by CI |
+| Gradle APK and unsigned AAB | Successful for 0.8.1; 0.8.2 CI blocked by dependency download rate limiting |
+| Lint | 0 errors, 15 warnings for 0.8.1; full 0.8.2 Gradle/lint not confirmed |
 
-The latest source revision and build infrastructure are checked by [GitHub Actions](https://github.com/MarcinPetrow/Puls64/actions). The status badge at the top reflects CI; historical results are not a claim that the latest build has passed. Physical device tests and production signing are still required before a store release.
+The latest source revision and build infrastructure are checked by [GitHub Actions](https://github.com/MarcinPetrow/Puls64/actions). The [0.8.2 CI run](https://github.com/MarcinPetrow/Puls64/actions/runs/52127012574) passed independent core and firmware verification; the Android Gradle step failed while downloading a Robolectric dependency from Maven Central (HTTP 429), not on a test assertion. The status badge at the top reflects CI; historical results are not a claim that the latest build has passed. Physical device tests and production signing are still required before a store release.
 
 Run the standalone checks on Linux or macOS (or WSL on Windows):
 
@@ -312,7 +312,7 @@ No proprietary Commodore ROM binaries, 1541 firmware, commercial games or privat
 
 ## Documentation and contributing
 
-Detailed project documentation is primarily in Polish at present.
+Project documentation is in English. A Polish translation of the privacy policy is retained for Polish-speaking users.
 
 | Document | What it covers |
 | --- | --- |

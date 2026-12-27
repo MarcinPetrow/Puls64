@@ -12,7 +12,7 @@
 | Privacy and locale regression tests on API 28 and 35 (including four existing privacy assertions and two new Polish-device menu tests) | 6/6 PASS; 44 unique Android tests across both runs |
 | Assets and ROM inventory | 33/33 inventory entries; known bundled ROMs in 4 historical state fixtures PASS |
 | Screenshots | 19 fresh PNGs from API 35 UI test captures; manually checked |
-| Complete Gradle build, lint and APK/AAB package checks | GitHub Actions to re-run for this revision |
+| Complete Gradle build, lint and APK/AAB package checks | [GitHub Actions run 52127012574](https://github.com/MarcinPetrow/Puls64/actions/runs/52127012574): independent core and firmware PASS; Android Gradle step blocked by Maven Central HTTP 429 while downloading Robolectric nativeruntime-dist-compat 1.0.16. Full Gradle, lint and package checks not confirmed. |
 | Physical phone / Google Play | Not tested; no release signing or publication to Google Play |
 
-Logs: [core](core.txt), [UI](ui.txt), [locale](locale.txt), [assets](assets.txt). Local tests used the SDK and cached Robolectric binaries; the full Gradle check is handled by CI. The two optional external-ROM and external CPU functional scenarios were not rerun. Earlier ROM source reproducibility evidence remains applicable because the three ROMs and their matching source files are byte-identical.
+Logs: [core](core.txt), [UI](ui.txt), [locale](locale.txt), [assets](assets.txt). Local tests used the SDK and cached Robolectric binaries; the full Gradle check must be retried after the dependency-download failure. The two optional external-ROM and external CPU functional scenarios were not rerun. Earlier ROM source reproducibility evidence remains applicable because the three ROMs and their matching source files are byte-identical.

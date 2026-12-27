@@ -1,10 +1,10 @@
 # Puls64 0.8.1 · Open source release candidate
 
-> Rewizja źródłowa 27.12.2026: wyłącznie kontakt **info@boldmerge.io**, polityka prywatności, odnośnik do źródeł i testy treści. Wyniki pełnego builda z 26.12 dotyczą poprzedniej rewizji kontaktu, bez zmian rdzenia. CI ma zweryfikować nową rewizję; nie dystrybuować starych APK/AAB jako aktualnych.
+> Source revision on December 27, 2026: only the contact **info@boldmerge.io**, privacy policy, source link and content tests changed. The full December 26 build results concern the previous contact revision, with no core changes. CI is to verify the new revision; do not distribute older APK/AAB files as current.
 
-> Aktualizacja 27.12.2026: [audyt](LEGAL_PRIVACY_AUDIT.md) kwalifikuje wersję do publicznego wydania źródłowego, z zachowaniem licencji i zastrzeżeń. Google Play i dystrybucja APK/AAB nadal NO-GO. Poniższe punkty opisują plan i wcześniejszy stan; publiczna polityka: [PRIVACY.md](PRIVACY.md).
+> December 27, 2026 update: the [audit](LEGAL_PRIVACY_AUDIT.md) qualifies this version for public source release, subject to licenses and qualifications. Google Play and APK/AAB distribution remain NO-GO. The following sections describe the original plan and prior status; public policy: [PRIVACY.md](PRIVACY.md).
 
-**Status: source package prepared, public release and Google Play release pending gate completion.** The publisher chose GPL-3.0-or-later for the original code and identified himself as Marcin Petrów acting under BoldMerge. No functional development in this release. Version 0.8.1, versionCode 9; applicationId pl.puls64 remains unchanged.
+**Original candidate status (before the source-only GO above): source package prepared, public release and Google Play release pending gate completion.** The publisher chose GPL-3.0-or-later for the original code and identified himself as Marcin Petrów acting under BoldMerge. No functional development in this release. Version 0.8.1, versionCode 9; applicationId pl.puls64 remains unchanged.
 
 ## Distribution model
 - Free, no ads, no in-app purchases; official Play build under BoldMerge.

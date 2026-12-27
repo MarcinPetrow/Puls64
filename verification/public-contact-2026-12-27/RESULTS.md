@@ -1,13 +1,16 @@
-# Kontrola rewizji kontaktowej — 27.12.2026
-Jedynie aktualizacja tekstów kontaktowych i prywatności, odnośnika w About oraz asercji testów. Wersja runtime i kod wersji nie uległy zmianie; rdzeń emulatora pozostaje identyczny.
-- PASS: komplet źródeł Java aplikacji skompilowany javac (moduł jdk.compiler, Java 21, source/target 17) z android.jar API 36; standardowe ostrzeżenia deprecjacji.
-- PASS: 420/420 kontroli rdzenia i 25 600/25 600 wektorów CPU. Użyto lokalnego skryptu uruchamiającego moduł kompilatora Java, ponieważ tego dnia nie było pliku wykonywalnego javac. Nie zmieniano tools/test.sh.
-- PASS: cztery testy PrivacyTest (API 28/35, Robolectric 4.14.1) z aktualnymi zasobami spakowanymi aapt2. JUnit 4.13.2, bez niepowodzeń; ostrzeżenia Invalid ID 0x00000000 podczas testu zasobów. To bezpośrednia kontrola SDK/JUnit, a nie pełny build Gradle.
-- PASS: dokładny inwentarz 32 zasobów i czterech znanych stanów P64S.
-- Nie wykonano ponownego pełnego builda Gradle, lint ani pozostałych 38 testów UI w tej rewizji. Poprzedni pełny raport (26.12) jest zachowany historycznie; nie jest dowodem tożsamości poprzedniego APK/AAB z aktualnym źródłem.
-- Historyczne opisy, które zawierały dawny adres wsparcia, zredagowano jedynie w tym zakresie. Dane i wyniki testów bez zmian.
+# Contact revision verification — December 27, 2026
 
-## Publikacja źródła i pierwsze uruchomienie CI
-- Publiczny commit [486f9fe](https://github.com/MarcinPetrow/Puls64/commit/486f9fe5c77eb5a8593a8f136b92ce9e34e08680): wszystkie 292 pliki; drzewo Git 7ddce5085d223a58cd2dfe22344eebaa8990c3b1 zgodne z przygotowanym pakietem.
-- [Pierwszy GitHub Actions](https://github.com/MarcinPetrow/Puls64/actions/runs/52124081106): FAIL na etapie instalacji Android SDK (brak polecenia sdkmanager, kod 127). Testy i kompilacja nie zostały uruchomione.
-- Poprawka wyłącznie CI: przypięty android-actions/setup-android v4, jawne pakiety Android 36, dodatkowa kontrola SDK. Kod i zasoby aplikacji bez zmian. Wynik kolejnego CI jest dostępny na https://github.com/MarcinPetrow/Puls64/actions.
+Only contact and privacy texts, the link in About and test assertions were updated. The runtime version and version code were unchanged; the emulator core remained identical.
+
+- PASS: complete application Java source compiled by javac (jdk.compiler module, Java 21, source/target 17) with API 36 android.jar; standard deprecation warnings.
+- PASS: 420/420 core checks and 25,600/25,600 CPU vectors. A local script invoking the Java compiler module was used because the javac executable was unavailable that day. tools/test.sh was not modified.
+- PASS: four PrivacyTest tests (API 28/35, Robolectric 4.14.1) with current resources packaged by aapt2. JUnit 4.13.2, no failures; Invalid ID 0x00000000 warnings during resource tests. This was direct SDK/JUnit verification, not a full Gradle build.
+- PASS: exact inventory of 32 assets and four known P64S states.
+- The full Gradle build, lint and remaining 38 UI tests were not repeated on this revision. The earlier full report (December 26) is preserved historically; it does not demonstrate identity of the earlier APK/AAB and current source.
+- Historical descriptions containing the old support address were edited solely in that respect. Data and test results were unchanged.
+
+## Source publication and first CI run
+
+- Public commit [486f9fe](https://github.com/MarcinPetrow/Puls64/commit/486f9fe5c77eb5a8593a8f136b92ce9e34e08680): all 292 files; Git tree 7ddce5085d223a58cd2dfe22344eebaa8990c3b1 matched the prepared package.
+- [First GitHub Actions run](https://github.com/MarcinPetrow/Puls64/actions/runs/52124081106): FAIL at Android SDK installation (sdkmanager command not found, code 127). Tests and compilation did not run.
+- CI-only fix: pinned android-actions/setup-android v4, explicit Android 36 packages, additional SDK check. App code and assets were unchanged. Subsequent CI results are available at https://github.com/MarcinPetrow/Puls64/actions.

@@ -1,48 +1,49 @@
-# Wyniki historyczne 0.8.0
+# Historical 0.8.0 test results
 
-> 0.8.2 (27.12.2026): [English UI verification](verification/localization-0.8.2/RESULTS.md) — 420/420 core, 25,600/25,600 CPU and 44/44 unique Android tests, Java compile/resource link and asset inventory PASS. Full Gradle and lint for this revision remain with CI.
+> 0.8.2 (December 27, 2026): [English UI verification](verification/localization-0.8.2/RESULTS.md) — 420/420 core, 25,600/25,600 CPU and 44/44 unique Android tests, Java compile/resource link and asset inventory PASS. Full Gradle and lint for this revision remain with CI.
 
-> Rewizja źródłowa 27.12.2026: wyłącznie kontakt **info@boldmerge.io**, polityka prywatności, odnośnik do źródeł i testy treści. Wyniki pełnego builda z 26.12 dotyczą poprzedniej rewizji kontaktu, bez zmian rdzenia. Aktualna rewizja: [wyniki 27.12.2026](verification/public-contact-2026-12-27/RESULTS.md) — PASS rdzeń 420/420, CPU 25 600/25 600, PrivacyTest 4/4, javac i zasoby. Pełny Gradle ma zweryfikować CI; nie dystrybuować starych APK/AAB jako aktualnych.
+> Source revision on December 27, 2026: only the contact **info@boldmerge.io**, privacy policy, source link and content tests changed. The full December 26 build results concern the previous contact revision, with no core changes. That revision's [results of December 27, 2026](verification/public-contact-2026-12-27/RESULTS.md) — PASS core 420/420, CPU 25,600/25,600, PrivacyTest 4/4, javac and assets. Full Gradle is to be verified by CI; do not distribute older APK/AAB files as current.
 
-> Aktualizacja 27.12.2026: najnowszy [raport ponownej weryfikacji 0.8.1](verification/revalidation-0.8.1/REVALIDATION.md) ma pierwszeństwo przed historycznymi wynikami. Gradle APK/AAB PASS, 420 kontroli rdzenia, 25 600 wektorów CPU, 42 testy JUnit, 3 ROM-y odtworzone dokładnie; lint 0 błędów / 15 ostrzeżeń. Bez fizycznych testów i bez produkcyjnego podpisu.
+> December 27, 2026 update: the [0.8.1 revalidation report](verification/revalidation-0.8.1/REVALIDATION.md) takes precedence over historical results. Gradle APK/AAB PASS, 420 core checks, 25,600 CPU vectors, 42 JUnit tests, 3 ROMs reproduced exactly; lint 0 errors / 15 warnings. No physical tests or production signature.
 
-Aktualizacja 0.8.1: patrz [verification/oss-0.8.1/RESULTS.md](verification/oss-0.8.1/RESULTS.md). Poniższe wyniki dotyczą wydania bazowego.
+0.8.1 update: see [verification/oss-0.8.1/RESULTS.md](verification/oss-0.8.1/RESULTS.md). The following results concern the baseline release.
 
-# Raport aktualnej weryfikacji
-Próby wykonane 26.12.2026 na Linux x86_64 z pełnym OpenJDK 21.0.13.1. Bazą jest zapisany Puls64-0.8.0-Projekt.zip (SHA-256 444ce92fcb4e9093c7fe31ecff648a76dddc6e02eabaa5cf945c8916e3816ec6). Wszystkie źródła rdzenia zachowano. Weryfikacja obejmuje aktualny eksport i jest odrębna od wyników historycznych w tests/history/0.8.0.
+## Baseline verification report
 
-## Wyniki
+Tests conducted on December 26, 2026 on Linux x86_64 with full OpenJDK 21.0.13.1. The baseline was the saved Puls64-0.8.0-Projekt.zip (SHA-256 444ce92fcb4e9093c7fe31ecff648a76dddc6e02eabaa5cf945c8916e3816ec6). All core source files were retained. This verification covers that export and is separate from historical results in tests/history/0.8.0.
 
-| Próba | Wynik |
+## Results
+
+| Test | Result |
 | --- | --- |
-| Gradle Wrapper 8.13, AGP 8.11.1, SDK Platform 36, Build-Tools 36.0.0 | PASS, pobranie dystrybucji i zależności do pustej pamięci podręcznej; zweryfikowano SHA-256 dystrybucji i JAR wrapper |
-| Gradle clean :app:bundleRelease :app:assembleDebug :app:lintRelease :app:testDebugUnitTest --continue | PASS, BUILD SUCCESSFUL, 91 zadań (88 wykonanych) |
-| Wyodrębnienie wersji źródłowej do innego katalogu, odrębny HOME, GRADLE_USER_HOME, brak plików local.properties i init projektu, wyczyszczone środowisko, --offline | PASS, clean :app:bundleRelease :app:assembleDebug :app:lintRelease (83 zadania), standardowy Gradle Wrapper. Skopiowano wyłącznie wcześniej pobrane zależności i wrapper do nowego cache; brak wcześniejszych wyników budowania. |
-| AAB — bundletool 1.18.1 validate | PASS, kod wyjścia 0. Manifest pl.puls64, versionCode 8 / 0.8.0, min 26 / target 36. |
-| APK debug — apksigner verify | PASS, podpis v2. Klucz był lokalny i nie jest dostarczany. |
-| Lint release | 0 błędów, 15 ostrzeżeń. Pełny raport verification/lint-release.txt. |
-| Testy UI/JUnit | PASS, 38/38 (6 EditorTest, 22 StatePanelTest, 10 UiTest), emulowane API 28 i 35, bez błędów, pominięć lub niepowodzeń. |
-| Rdzeń Java przez tools/test.sh | PASS 420/420 kontroli (10 zestawów, niezależnych od Android SDK). |
-| SingleStepTests CPU | PASS 25 600/25 600 rejestry/RAM i pełne cykle magistrali, 256 kodów op. |
-| Optional 6502 functional test Klausa Dormanna | PASS, PC $3469 po 30 646 177 instrukcjach; binarium testu spoza archiwum, SHA-256 fa12bfc761e6f9057e4cc01a665a7b800ff01ae91f598af1e39a1201d01953fd. |
-| Snake pełna rozgrywka | PASS, 6499 ruchów, 158 jabłek, 162 pola, 1580 punktów, dziewięć poziomów, wygrana i restart. |
-| Scenariusze dołączonych nośników | PASS 16/16 po 640 klatek, 6/6 z biblioteki gry.zip po 340 klatek. |
-| Generatory programów tools/examples.sh | PASS, porównanie samples, assets i link1541.prg bajt w bajt. |
-| ROM-y | PASS 3/3 odtworzone z odpowiadających źródeł, identyczne bajtowo. |
-| Zasoby APK i AAB | PASS 27/27 zasobów dokładnie odpowiadających źródłom. Brak plików natywnych i dodatkowych ROM-ów. 29 pozycji w inwentarzu assets + res. |
-| Opcjonalne próby z oryginalnym ROM 1541 | Nie ponowiono 12 testów wymagających zewnętrznego firmware. Wyniki poprzedniego wydania pozostają w archiwalnym raporcie. |
-| Zewnętrzne gry asm-snake, doto, starbraze | Nie ponowiono; binaria nie są częścią eksportu. |
-| Rzeczywiste telefony i Play Console | Nie wykonano. Testy wirtualne oraz lokalna kompilacja nie zastępują testów fizycznych i weryfikacji Play. |
+| Gradle Wrapper 8.13, AGP 8.11.1, SDK Platform 36, Build-Tools 36.0.0 | PASS, distribution and dependencies downloaded to an empty cache; SHA-256 of distribution and wrapper JAR verified |
+| Gradle clean :app:bundleRelease :app:assembleDebug :app:lintRelease :app:testDebugUnitTest --continue | PASS, BUILD SUCCESSFUL, 91 tasks (88 executed) |
+| Extract source release to another directory; separate HOME and GRADLE_USER_HOME, no local.properties or project init files, clean environment, --offline | PASS, clean :app:bundleRelease :app:assembleDebug :app:lintRelease (83 tasks), standard Gradle Wrapper. Only previously downloaded dependencies and wrapper were copied into the new cache; no previous build outputs. |
+| AAB — bundletool 1.18.1 validate | PASS, exit code 0. Manifest pl.puls64, versionCode 8 / 0.8.0, min 26 / target 36. |
+| Debug APK — apksigner verify | PASS, v2 signature. Key was local and is not supplied. |
+| Release lint | 0 errors, 15 warnings. Full report verification/lint-release.txt. |
+| UI/JUnit tests | PASS, 38/38 (6 EditorTest, 22 StatePanelTest, 10 UiTest), emulated APIs 28 and 35, no errors, skips or failures. |
+| Java core via tools/test.sh | PASS 420/420 checks (10 suites, independent of Android SDK). |
+| SingleStepTests CPU | PASS 25,600/25,600 register/RAM and complete bus cycles, 256 opcodes. |
+| Optional Klaus Dormann 6502 functional test | PASS, PC $3469 after 30,646,177 instructions; test binary external to archive, SHA-256 fa12bfc761e6f9057e4cc01a665a7b800ff01ae91f598af1e39a1201d01953fd. |
+| Full Snake playthrough | PASS, 6499 moves, 158 apples, 162 cells, 1580 points, nine levels, victory and restart. |
+| Bundled media scenarios | PASS 16/16 after 640 frames, 6/6 from gry.zip library after 340 frames. |
+| Program generators tools/examples.sh | PASS, byte-for-byte comparison of samples, assets and link1541.prg. |
+| ROMs | PASS 3/3 reconstructed from corresponding source, byte-identical. |
+| APK and AAB assets | PASS 27/27 assets matching source exactly. No native files or additional ROMs; 29 items in assets + res inventory. |
+| Optional original 1541 ROM tests | 12 tests requiring external firmware were not repeated. Previous release results remain in the archived report. |
+| External games asm-snake, doto, starbraze | Not repeated; binaries are not part of the export. |
+| Real phones and Play Console | Not performed. Virtual tests and local compilation do not replace physical testing and Play verification. |
 
-## Zmiany techniczne w eksporcie
+## Technical export changes
 
-W oryginalnym projekcie Gradle z Java 8 wymagał dopracowania związanej z javac i lambdami konfiguracji. Wybrano Java 17 dla aplikacji, pozostawiając sam rdzeń testowalny przez javac --release 8. Ustalono Build-Tools 36.0.0 i zakres Google Maven w settings.gradle. Nie podnoszono AGP ani wersji wrapper.
+The original Gradle project using Java 8 required improvements to its javac and lambda configuration. Java 17 was selected for the app, while the core remains testable through javac --release 8. Build-Tools 36.0.0 and the Google Maven scope in settings.gradle were specified. AGP and wrapper versions were not upgraded.
 
-Pierwszy standardowy build utworzył APK i AAB, ale lintRelease zgłosił dwa błędy. W MainActivity zachowano dotychczasową akcję Wstecz (wyjście z powiększenia lub przeniesienie zadania w tło). Dodano rejestrację natywnego OnBackInvokedCallback od API 33 i wyrejestrowanie przy niszczeniu Activity. Manifest włącza ten mechanizm. Funkcja onBackPressed pozostaje dla API 26–32; jej adnotacja SuppressLint dotyczy jedynie konkretnej fałszywej diagnozy Lint przy natywnej rejestracji callbacku. Nie wyłączono Lint globalnie. Drugi błąd dotyczył nazwy stałej setBreakStrategy w EditorPanel. Użyto zalecanej LineBreaker.BREAK_STRATEGY_SIMPLE o tej samej wartości 0, stała jest wbudowana w bytecode. Lint ostrzega o InlinedApi od 29, ale jest to stała typu int, nie odwołanie do klasy w czasie działania. Sprawdzić również na API 26. Bez zmian w implementacji mechaniki emulatora.
+The first conventional build produced APK and AAB, but lintRelease reported two errors. MainActivity retained the existing Back action (exit zoom or move task to background). Native OnBackInvokedCallback registration was added from API 33 and unregistration on Activity destruction. The manifest enables this mechanism. onBackPressed remains for API 26–32; its SuppressLint annotation covers only the specific false lint diagnosis when registering the native callback. Lint was not disabled globally. The second error concerned the setBreakStrategy constant name in EditorPanel. The recommended LineBreaker.BREAK_STRATEGY_SIMPLE with the same value 0 was used, inlined into bytecode. Lint warns about InlinedApi from 29, but this is an int constant, not a runtime class reference. Verify on API 26 as well. No changes were made to emulator mechanics.
 
-Pozostałe 15 ostrzeżeń dotyczą m.in. prefiksów API, tekstów polskojęzycznych osadzonych w kodzie zamiast zasobów lokalizacyjnych, redundantnej etykiety, allowBackup (nowsze reguły ekstrakcji danych) oraz konstruktora programowo tworzonego widoku. Gradle zgłasza funkcje deprecjonowane przed 9.0. Ostrzeżenia nie są ukrywane. Do zbadania przed publikacją. Różnice względem starej konfiguracji ograniczono do przygotowania wydania.
+The remaining 15 warnings concern, among others, API prefixes, Polish-language hardcoded strings rather than localization resources, redundant label, allowBackup (newer data extraction rules) and the programmatically created View constructor. Gradle reports features deprecated before 9.0. Warnings are not hidden and require review before publication. Differences from the old configuration were limited to release preparation.
 
-## Jak odtworzyć
+## Reproduction
 
 ```sh
 ./gradlew clean :app:bundleRelease :app:assembleDebug :app:lintRelease :app:testDebugUnitTest
@@ -51,6 +52,6 @@ python3 tools/check_export.py app/build/outputs/bundle/release/app-release.aab a
 python3 tools/verify_firmware.py
 ```
 
-W bieżącym środowisku testowym Robolectric wykorzystał lokalne instrumentowane JAR dla API 28/35 pobrane wcześniej, z opcją robolectric.offline. Projekt nie zawiera tego mechanizmu inicjalizacyjnego ani JAR-ów. Na normalnym komputerze Robolectric pobiera je automatycznie. Pełne wyniki JUnit bez nazwy maszyny/wyjścia debug są w verification/junit, lista testów w tests/android-ui.txt. Raporty Gradle z zastąpionymi ścieżkami w verification/gradle-final.txt i verification/gradle-isolated.txt. Szczegóły prób plików w tests/samples.tsv i tests/starter.tsv, pełny log rdzenia w tests/results.txt. Wersje i licencje narzędzi w verification/dependencies.tsv.
+In that test environment, Robolectric used previously downloaded local instrumented JARs for API 28/35, with robolectric.offline. The project does not include that initialization mechanism or the JARs. On a normal computer, Robolectric downloads them automatically. Full JUnit results without machine names/debug output are in verification/junit; test list in tests/android-ui.txt. Gradle reports with substituted paths are in verification/gradle-final.txt and verification/gradle-isolated.txt. File scenario details are in tests/samples.tsv and tests/starter.tsv, and the complete core log in tests/results.txt. Tool versions and licenses are in verification/dependencies.tsv.
 
-Build zrealizowano na drugim czystym drzewie źródeł z użyciem tego samego hosta Linux i standardowo dostępnych narzędzi. Nie przetestowano na osobnym fizycznym komputerze użytkownika, Windows/macOS ani w zewnętrznym CI. Nie wymaga środowiska ChatGPT, natomiast kompilacja na konkretnym urządzeniu wydawcy pozostaje do potwierdzenia. Artefakt produkcyjny nie został podpisany ani przesłany do sklepu.
+The build ran on a second clean source tree using the same Linux host and conventionally available tools. It was not tested on a separate physical user computer, Windows/macOS or external CI. The ChatGPT environment is not required, but compilation on the publisher's specific device remains to be confirmed. No production artifact was signed or submitted to the store.

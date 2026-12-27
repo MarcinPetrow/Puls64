@@ -1,20 +1,21 @@
-# Puls64 0.8.1 — weryfikacja kandydata
-Data: 26.12.2026. Baza: Puls64-0.8.0-PlayKit.zip, SHA-256 55b6dcb1663730c6f4ff63c71e12fccde07e19899ae37fe9d8e9bccae361680d.
+# Puls64 0.8.1 — Candidate verification
 
-| Próba | Wynik |
+Date: December 26, 2026. Baseline: Puls64-0.8.0-PlayKit.zip, SHA-256 55b6dcb1663730c6f4ff63c71e12fccde07e19899ae37fe9d8e9bccae361680d.
+
+| Test | Result |
 | --- | --- |
-| Testy rdzenia Java | PASS 420/420, 10 zestawów; tools/test.sh |
-| SingleStepTests CPU | PASS 25 600/25 600, wszystkie 256 opcodes i cykle magistrali |
-| JUnit/Robolectric | PASS 42/42, API 28/35, w tym 4 testy polityki i nowego menu licencji; bez Gradle, użyto SDK i lokalnych JAR |
-| Kompilacja Android | PASS: javac -source 17 -target 17, aapt2, D8, złożenie niepodpisanego APK; SDK 36; manifest 0.8.1/9, min26/target36, brak uprawnień, 30 assets w APK zgodnych z projektem |
-| Inwentarz | PASS 32 zasoby assets + res, cztery fixture ze znanymi ROM-ami. |
-| Porównanie z bazą | PASS 55 plików firmware, fontów, danych gier, przykładów i test fixtures bajt w bajt. Zmiany Java wyłącznie MainActivity (okno informacji/licencji) poza nagłówkami SPDX. |
-| Gradle Wrapper — próba pełna | BLOCKED: brak pobrania Gradle 8.13 (Network is unreachable). Nie potwierdzono ponownie AGP/Gradle, lintRelease ani release AAB tej wersji. Czysty build 0.8.0 potwierdzono wcześniej. |
-| Ponowna budowa ROM-ów | BLOCKED: brak nagłówka png.h (libpng-dev). ROM-y oraz archiwum odpowiedniego kodu źródłowego identyczne z wcześniej pozytywnie zweryfikowanymi. |
-| CI GitHub | Przygotowano workflow, składnia sprawdzona lokalnie. Bieg CI nieuruchomiony; repozytorium nie zostało opublikowane. |
-| Wirtualny/fizyczny Android i Play | Nie powtórzono instalacji 0.8.1 na rzeczywistym systemie; Robolectric nie jest testem telefonu. Finalne testy Play nadal potrzebne. |
-| Witryna | PASS: tekst HTML polityki zgodny z assets i policy-pl.txt; test lokalny, nie wdrożono pod publicznym adresem. |
+| Java core tests | PASS 420/420, 10 suites; tools/test.sh |
+| SingleStepTests CPU | PASS 25,600/25,600, all 256 opcodes and bus cycles |
+| JUnit/Robolectric | PASS 42/42, API 28/35, including 4 policy and new licensing menu tests; SDK and local JARs used without Gradle |
+| Android compilation | PASS: javac -source 17 -target 17, aapt2, D8, unsigned APK assembly; SDK 36; manifest 0.8.1/9, min26/target36, no permissions, 30 APK assets matching project |
+| Inventory | PASS 32 assets + res entries, four fixtures with known ROMs. |
+| Baseline comparison | PASS 55 firmware, font, game data, example and test fixture files byte-for-byte. Java changes limited to MainActivity (information/licenses dialog) apart from SPDX headers. |
+| Gradle Wrapper — full attempt | BLOCKED: Gradle 8.13 download unavailable (Network is unreachable). AGP/Gradle, lintRelease and release AAB were not re-confirmed for this version. Clean build of 0.8.0 previously confirmed. |
+| ROM rebuild | BLOCKED: missing png.h header (libpng-dev). ROMs and their corresponding source archive match the earlier successfully verified files. |
+| GitHub CI | Workflow prepared and syntax checked locally. CI not run; repository not published at that point. |
+| Virtual/physical Android and Play | 0.8.1 installation on a real system not repeated; Robolectric is not a phone test. Final Play tests remain necessary. |
+| Website | PASS: HTML policy text matches assets and policy-pl.txt; local test, not deployed to a public address. |
 
-Rdzeń testowany w tym środowisku przez kompiler modułowy JDK 21, zastępczo -source 8 -target 8 (brak ct.sym dla --release 8). Do normalnej kompilacji zalecany pełny JDK 17/21. Nowa próba UI przeprowadzona lokalnie z pełnym zestawem 42 testów przez JUnit i Robolectric 4.14.1 z android-all API 28/35 i plikiem konfiguracyjnym wskazującym manifest i APK zasobów skompilowane przez SDK. W logach „Invalid ID 0x00000000” wystąpiło w środowisku Robolectric, ale brak niepowodzeń testów. Nie zastępuje to pełnego Gradle/lint.
+The core was tested in this environment using the JDK 21 compiler module, with -source 8 -target 8 as a substitute (ct.sym unavailable for --release 8). A full JDK 17/21 is recommended for normal compilation. The new UI test ran locally with all 42 tests via JUnit and Robolectric 4.14.1, with android-all API 28/35 and a configuration pointing to the SDK-compiled manifest and resource APK. The message "Invalid ID 0x00000000" appeared in Robolectric logs, but no tests failed. This does not replace full Gradle/lint.
 
-Pełne logi bieżących prób w tym katalogu. Historia 0.8.0 w verification/play-candidate oraz starszych raportach. Nie dołączono kluczy, debug APK ani AAB, Gradle cache i narzędzi SDK.
+Full logs of these tests are in this directory. The 0.8.0 history is in verification/play-candidate and earlier reports. Keys, debug APK/AAB, Gradle cache and SDK tools were excluded.

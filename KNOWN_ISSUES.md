@@ -1,18 +1,18 @@
-# Znane ograniczenia i otwarte obszary testów
+# Known limitations and outstanding test areas
 
-| Obszar | Ograniczenie | Skutek |
+| Area | Limitation | Impact |
 | --- | --- | --- |
-| CPU | Niestabilne opcodes, dokładny moment NMI i arbitraż podczas zatrzymań są przybliżone. | Testy pojedynczych instrukcji nie gwarantują każdej gry i dema. |
-| CIA/VIC-II | Uproszczone CNT/SP, zmiany wewnątrz cyklu, nietypowe tryby grafiki, raster. | Możliwe błędne efekty i synchronizacja. |
-| NTSC | Rdzeń pracuje w PAL. | Brak pełnego modelu NTSC. |
-| SID | Trzy głosy, uproszczone filtry/obwiednie. | Brzmienie inne od rzeczywistych wariantów SID, brak potwierdzenia jakości dźwięku fizycznego. |
-| BASIC | Częściowa zgodność V2; struktury danych rozszerzenia w Javie, obliczenia double. | Gry zależne od dokładnego układu pamięci mogą zawodzić. |
-| CRT | Obsługa wybranych 12 identyfikatorów; lista w USER_GUIDE.md. | Inne kartridże, specjalne rozszerzenia, zabezpieczenia mogą nie działać. |
-| Dysk | Zapis standardowych 35 ścieżek D64 w szybkich trybach, bez surowego zapisu sektorów. | Nietypowe obrazy i formaty mogą być read-only lub odrzucone. |
-| 1541 | Uproszczenia czasowe GCR/VIA, brak zapisu GCR, G64, niektórych fastloaderów; potrzebny własny ROM. | Nie wszystkie gry wielodyskowe i zabezpieczenia zadziałają. |
-| Taśma | T64 odczyt danych; brak emulacji Datasette i TAP. | Gry zależne od sygnału taśmy niedostępne. |
-| Dane | Snapshot może zawierać ROM użytkownika, program i obraz dysku. | Prywatne stany nie mogą być publikowane bez sprawdzenia zawartości. |
-| Android | Testy wirtualne nie obejmują prawdziwej wydajności, dźwięku, wszystkich rozmiarów i cyklu życia urządzeń. | Przed wydaniem sprawdzić przynajmniej API 26, 35, 36 na realnych urządzeniach. |
-| Aktualizacje | Stare APK używały testowego certyfikatu. | Nowy podpis zwykle wymaga odinstalowania, co kasuje dane lokalne. |
+| CPU | Unstable opcodes, exact NMI timing and arbitration during stalls are approximate. | Single-instruction tests do not guarantee every game and demo. |
+| CIA/VIC-II | Simplified CNT/SP, intra-cycle changes, unusual graphics modes and raster behavior. | Incorrect effects or synchronization may occur. |
+| NTSC | The core runs in PAL mode. | No full NTSC model. |
+| SID | Three voices, simplified filters/envelopes. | Sound differs from real SID variants; physical-device audio quality has not been confirmed. |
+| BASIC | Partial V2 compatibility; Java-based extension data structures and double-precision calculations. | Games dependent on exact memory layout may fail. |
+| CRT | Selected 12 identifiers are supported; see USER_GUIDE.md. | Other cartridges, special extensions and protection mechanisms may not work. |
+| Disk | Standard 35-track D64 writing in fast modes, without raw sector writes. | Unusual images and formats may be read-only or rejected. |
+| 1541 | Simplified GCR/VIA timing, no GCR writing, G64 or certain fastloaders; a user ROM is required. | Not all multi-disk games and protection mechanisms will work. |
+| Tape | T64 data reading; no Datasette or TAP emulation. | Games dependent on tape signals are unavailable. |
+| Data | Snapshots may contain the user's ROM, program and disk image. | Private states must not be published without inspecting their contents. |
+| Android | Virtual tests do not cover actual performance, audio, every screen size or the lifecycle of real devices. | Test at least API 26, 35 and 36 on physical devices before release. |
+| Updates | Old APKs used a test certificate. | A different signing certificate generally requires uninstalling, which deletes local data. |
 
-Nie ustalono procentowej kompatybilności katalogu gier C64. Przeszłe wyniki z trzema zewnętrznymi programami dotyczą krótkich scenariuszy, nie pełnych rozgrywek. Aktualne wyniki i ostrzeżenia kompilacji są w TEST_RESULTS.md. Nie deklarujemy pełnej zgodności z C64.
+No compatibility percentage for the C64 game catalog has been established. Previous results with three external programs cover short scenarios, not complete playthroughs. Current results and build warnings are in [TEST_RESULTS.md](TEST_RESULTS.md). Full C64 compatibility is not claimed.

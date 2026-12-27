@@ -1,45 +1,46 @@
-# Gotowość Puls64 do publikacji w Google Play
+# Puls64 Google Play release readiness
 
-> 0.8.2 (27.12.2026): English UI and screenshots; see [verification](verification/localization-0.8.2/RESULTS.md). No change to source publication or Google Play readiness gates.
+> 0.8.2 (December 27, 2026): English UI and screenshots; see [verification](verification/localization-0.8.2/RESULTS.md). No change to source publication or Google Play readiness gates.
 
-> Rewizja źródłowa 27.12.2026: wyłącznie kontakt **info@boldmerge.io**, polityka prywatności, odnośnik do źródeł i testy treści. Wyniki pełnego builda z 26.12 dotyczą poprzedniej rewizji kontaktu, bez zmian rdzenia. CI ma zweryfikować nową rewizję; nie dystrybuować starych APK/AAB jako aktualnych.
+> Source revision on December 27, 2026: only the contact **info@boldmerge.io**, privacy policy, source link and content tests changed. The full December 26 build results concern the previous contact revision, with no core changes. CI is to verify the new revision; do not distribute older APK/AAB files as current.
 
-> Aktualizacja 27.12.2026: **GO dla publicznego repozytorium źródłowego, NO-GO dla Google Play / publikacji APK/AAB.** Poniżej historyczny plan 0.8.0. Zob. [LEGAL_PRIVACY_AUDIT.md](LEGAL_PRIVACY_AUDIT.md), [PRIVACY.md](PRIVACY.md) i [aktualną ponowną weryfikację 0.8.1](verification/revalidation-0.8.1/REVALIDATION.md).
-Stan bazowy 0.8.0 na 26 grudnia 2026. Aktualizacja licencyjna 0.8.1: zob. OPEN_SOURCE_RELEASE.md. **Decyzja NO-GO dla publicznej dystrybucji.** Eksport przeznaczony do prac przygotowawczych BoldMerge i testów wewnętrznych.
+> December 27, 2026 update: **GO for the public source repository, NO-GO for Google Play / APK or AAB publication.** The historical 0.8.0 plan follows. See [LEGAL_PRIVACY_AUDIT.md](LEGAL_PRIVACY_AUDIT.md), [PRIVACY.md](PRIVACY.md) and [0.8.1 revalidation](verification/revalidation-0.8.1/REVALIDATION.md).
 
-| Obszar | Stan | Działanie przed publikacją |
+Baseline: 0.8.0 on December 26, 2026. For the 0.8.1 license update, see OPEN_SOURCE_RELEASE.md. The original decision was **NO-GO for public distribution**; the export was intended for BoldMerge preparation and internal testing.
+
+| Area | Status | Action before publication |
 | --- | --- | --- |
-| Stabilny projekt 0.8.0 | gotowy do eksportu | zachować źródła i historię w repozytorium pod kontrolą wydawcy |
-| SDK i Gradle | target/compile API 36, min API 26, AGP 8.11.1, Gradle 8.13 | standardowy build APK/AAB oraz czysty ponowny build PASS; powtórzyć na komputerze wydawcy |
-| Firmware | źródła trzech wbudowanych ROM-ów odtworzone dokładnie | zatwierdzić warunki LGPL i zapewnić publiczny dostęp do odpowiadających źródeł; bez ROM-u 1541 |
-| Pozostałe aktywa | OFL fonty, zasoby własne, brak komercyjnych gier | potwierdzić prawa wydawcy oraz znaki towarowe Puls64 i BoldMerge |
-| Framework Android | poprawki zgodności Android 16 opisane w TEST_RESULTS.md | sprawdzić gest Back, klawiaturę, edge-to-edge i zmianę orientacji na telefonie |
-| Testy emulatora | 420 kontroli, 25 600 wektorów CPU, 38 testów UI i 22 scenariusze PASS; Lint 0 błędów, 15 ostrzeżeń | realne urządzenia API 26–36, płynność, SID, sterowanie, import i złośliwe/uszkodzone pliki |
-| App signing | brak klucza produkcyjnego | utworzyć upload key na komputerze wydawcy; Play App Signing; przechować poza repozytorium |
-| Konto Google Play | niezweryfikowane w tym audycie | potwierdzić tożsamość, typ konta, nazwę wydawcy, dostępność pl.puls64, ewentualne wymagania urządzenia |
-| Materiały sklepowe | brak zweryfikowanego kompletu | finalne logo Play (512×512), grafika wyróżniająca (1024×500), opisy, zgodne z aktualnym UI zrzuty, kontakt wsparcia |
-| Privacy i Data safety | w kodzie brak INTERNET i zewnętrznych SDK | zatwierdzić publiczną politykę prywatności, formularz Data safety, sposób importu/eksportu i aktualne dane wydawcy |
-| Deklaracje w Console | niezweryfikowane | App content, klasyfikacja IARC, odbiorcy docelowi, reklamy, dostęp do aplikacji, dystrybucja i kraje |
-| Ścieżki testów Play | nieuruchomione | internal test, pre-launch report, closed test, ewentualny dostęp do produkcji |
+| Stable 0.8.0 project | Ready to export | Keep source and history in a publisher-controlled repository |
+| SDK and Gradle | target/compile API 36, min API 26, AGP 8.11.1, Gradle 8.13 | Standard APK/AAB build and clean rebuild PASS; repeat on publisher's computer |
+| Firmware | Source of all three bundled ROMs reproduced exactly | Confirm LGPL terms and public access to corresponding source; no 1541 ROM |
+| Remaining assets | OFL fonts, original assets, no commercial games | Confirm publisher's rights and Puls64 and BoldMerge trademarks |
+| Android framework | Android 16 compatibility fixes in TEST_RESULTS.md | Check Back gesture, keyboard, edge-to-edge and rotation on a phone |
+| Emulator tests | 420 checks, 25,600 CPU vectors, 38 UI tests and 22 scenarios PASS; lint 0 errors, 15 warnings | Real API 26–36 devices, responsiveness, SID, controls, import and malicious/corrupted files |
+| App signing | No production key | Create upload key on publisher's computer; Play App Signing; keep outside repository |
+| Google Play account | Not verified in this audit | Confirm identity, account type, publisher name, availability of pl.puls64 and possible device requirements |
+| Store assets | No verified complete set | Final Play icon (512×512), feature graphic (1024×500), descriptions, screenshots matching current UI and support contact |
+| Privacy and Data safety | No INTERNET or external SDKs in code | Approve public privacy policy, Data safety form, import/export behavior and current publisher details |
+| Console declarations | Not verified | App content, IARC rating, target audience, ads, app access, distribution and countries |
+| Play testing tracks | Not started | Internal test, pre-launch report, closed test, possible production access |
 
-## Dane aplikacji
+## Application data
 
-Nie ma kont użytkowników, reklam, analityki, telemetrii, komunikacji przez internet ani deklaracji uprawnienia INTERNET w obecnym kodzie. Dane emulatora są przechowywane lokalnie, w tym szkice BASIC, programy, ROM-y, stany i obrazy dysków. Dostęp do plików odbywa się przez wskazany przez użytkownika systemowy Storage Access Framework. Zewnętrzni dostawcy dokumentów mogą obsługiwać własne kopie chmurowe. allowBackup=false; sprawdzić osobno kopiowanie urządzenie–urządzenie na wersjach Android 12+. Odinstalowanie może usunąć dane. Deklaracje Play muszą opisywać faktyczne zachowanie finalnego, podpisanego AAB. Żaden formularz nie został wypełniony ani wysłany w ramach eksportu.
+The current code has no user accounts, ads, analytics, telemetry, Internet communication or INTERNET permission declaration. Emulator data is stored locally, including BASIC drafts, programs, ROMs, save states and disk images. File access uses the user-selected system Storage Access Framework. External document providers may handle their own cloud copies. allowBackup=false; verify device-to-device copying separately on Android 12+. Uninstalling may remove data. Play declarations must describe actual behavior of the final, signed AAB. No form was completed or submitted as part of the export.
 
-## Plan wydania
+## Historical release plan
 
-1. Zainicjować prywatne repozytorium BoldMerge, wgrać źródła, uruchomić CI z pełnym JDK i wymaganym SDK, zachować klucze wyłącznie w zabezpieczonym magazynie.
-2. Zweryfikować prawa do dystrybucji ROM-ów w ramach konkretnej umowy Play, udostępnić odpowiadające źródła firmware, licencje i przygotować sklep.
-3. Potwierdzić identyfikator aplikacji i kod wersji przed pierwszą publikacją; stworzyć upload key, podpisać AAB i zweryfikować artefakt po podpisaniu.
-4. Wykonać testy fizyczne, w tym urządzenie z Android 16, gesty Back, obrót, klawiatury, uśpienie, obciążenie i dźwięk. Pobrać raport Pre-launch.
-5. Udostępnić wewnętrznie. Jeżeli konto osobiste utworzono po 13.11.2023, Google wymaga zamkniętego testu z co najmniej 12 testerami, którzy pozostają zapisani przez minimum 14 kolejnych dni, przed wnioskiem o produkcję. Zweryfikować rzeczywiste wymagania w Console.
-6. Stopniowo wydać zaakceptowaną wersję po zamknięciu bramek. Bez deklaracji pełnej zgodności C64, bez publikacji cudzych gier i ROM-ów.
+1. Initialize a private BoldMerge repository, upload source, run CI with a full JDK and required SDK; keep keys solely in secure storage. (The later source-only GO permits the public source repository.)
+2. Verify ROM distribution rights under the specific Play agreement; publish corresponding firmware source and licenses and prepare store materials.
+3. Confirm application ID and version code before first publication; create upload key, sign the AAB and verify the signed artifact.
+4. Conduct physical tests, including Android 16, Back gestures, rotation, keyboards, sleep, load and audio. Obtain the pre-launch report.
+5. Distribute internally. The original audit recorded that personal accounts created after November 13, 2023 require a closed test with at least 12 testers opted in for at least 14 consecutive days before requesting production access. Verify actual requirements in Console.
+6. Gradually release the accepted version after closing the gates. Do not claim full C64 compatibility or publish third-party games or ROMs.
 
-Źródła wymagań (zweryfikować ponownie w dniu publikacji):
+Requirement sources (recheck on publication day):
 
-- [Google Play target API](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en) — dla nowych aplikacji i aktualizacji telefonów od 31.08.2026 API 36. Projekt już deklaruje API 36.
-- [Testy nowych kont osobistych](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)
+- [Google Play target API](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en) — the original audit recorded API 36 for new phone apps and updates from August 31, 2026. The project already declares API 36.
+- [Testing for new personal accounts](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)
 - [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en)
-- [Podpisywanie aplikacji](https://developer.android.com/studio/publish/app-signing)
-- [Zmiany Back na Androidzie 16](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture)
-- [Polityki Google Play](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en)
+- [App signing](https://developer.android.com/studio/publish/app-signing)
+- [Android 16 Back navigation changes](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture)
+- [Google Play policies](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en)

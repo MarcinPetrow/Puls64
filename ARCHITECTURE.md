@@ -1,46 +1,46 @@
-# Architektura Puls64 0.8.0
+# Puls64 architecture (0.8.0 baseline)
 
-Aplikacja Android (Java, natywne Android API) zawiera niezależny rdzeń emulacji. Rdzeń nie wywołuje API Androida i można go budować oraz testować przez javac. Jednostki źródłowe są w app/src/main/java/pl/puls64.
+The Android application (Java, native Android APIs) contains an independent emulation core. The core does not call Android APIs and can be built and tested with javac. Its source files are in `app/src/main/java/pl/puls64`.
 
-## Przepływ danych
+## Data flow
 
 ```mermaid
 flowchart TD
-    UI["MainActivity i panele"] -->|"kolejka poleceń"| E["Engine / wątek PAL"]
-    E --> M["Machine / magistrala"]
+    UI["MainActivity and panels"] -->|"command queue"| E["Engine / PAL thread"]
+    E --> M["Machine / bus"]
     M --> CPU["Cpu 6510"]
     M --> CHIP["Vic, Cia, Sid"]
     M --> DISK["Drive / Iec / Unit1541"]
-    CHIP -->|"kadr i PCM"| E
-    E -->|"obraz i AudioTrack"| UI
+    CHIP -->|"frame and PCM"| E
+    E -->|"display and AudioTrack"| UI
     M <--> SNAP["Snapshot / StateIO"]
 ```
 
-| Obszar | Klasy i odpowiedzialność |
+| Area | Classes and responsibilities |
 | --- | --- |
-| Magistrala i CPU | Machine, Cpu. 64 KiB RAM, port 6510, bankowanie RAM/ROM/I/O, IRQ i NMI. CPU realizuje cykle odczytów i zapisów, również odczyty pomocnicze. |
-| Czas i obraz | Vic, Cia. PAL 312 linii × 63 cykle, VIC-II renderuje grupy ośmiu pikseli, kadr 368 × 248, DMA i przerwania rastrowe, matryca klawiatury, joysticki, timery CIA. |
-| Dźwięk | Sid. Trzy głosy, synteza PCM 48 kHz mono. Engine przekazuje próbki do AudioTrack. Brak nagranych utworów lub sampli. |
-| BASIC | Roms, Basic, BasicText, BasicIo, Keys. Open ROMs uruchamiany przez CPU oraz opcjonalne rozszerzenie BASIC w Javie dla dołączonego zestawu; tokenizacja, dane, kanały i klawiatura. |
-| Nośniki | Media, GameFiles, Cartridge, Disk. Rozpoznawanie formatów i ograniczanie rozmiarów danych. D64, T64, ZIP, BAS, PRG, P00 i wybrane CRT. |
-| Stacja 8 | Drive, Iec, Dos1541. Modele operacji plikowych oraz linie ATN, CLK, DATA. Tryb Szybki przechwytuje wybrane wejścia do KERNAL. |
-| 1541 | Unit1541, Via, Gcr. Drugi Cpu, 2 KiB RAM, 16 KiB ROM użytkownika, dwa 6522, głowica i syntetyczne ścieżki GCR. Wymaga prawidłowego firmware stacji. |
-| Stan | Snapshot, StateIO. Format P64S v4, zgodność wsteczna v1–3, GZIP z CRC32 i limitem 12 MiB przed kompresją. Zawiera stan urządzeń, RAM, ROM-y, kartridż, dyski, stan BASIC i transfery. |
-| UI i cykl życia | MainActivity, Engine, PanelView, EditorPanel, DrivePanel, GamesPanel, StatePanel. Natywne View, Canvas i mechanizmy importu/eksportu Android SAF. |
+| Bus and CPU | Machine, Cpu. 64 KiB RAM, 6510 port, RAM/ROM/I/O banking, IRQ and NMI. The CPU performs read and write cycles, including dummy reads. |
+| Timing and graphics | Vic, Cia. PAL 312 lines × 63 cycles; VIC-II renders groups of eight pixels, with a 368 × 248 frame, DMA and raster interrupts; keyboard matrix, joysticks and CIA timers. |
+| Audio | Sid. Three voices, 48 kHz mono PCM synthesis. Engine passes samples to AudioTrack. No recorded music or samples. |
+| BASIC | Roms, Basic, BasicText, BasicIo, Keys. Open ROMs run on the CPU, alongside an optional Java BASIC extension for the bundled ROM set; tokenization, data, channels and keyboard. |
+| Media | Media, GameFiles, Cartridge, Disk. Format detection and data size limits. D64, T64, ZIP, BAS, PRG, P00 and selected CRT types. |
+| Drive 8 | Drive, Iec, Dos1541. File-operation models and ATN, CLK and DATA lines. Fast mode intercepts selected KERNAL entry points. |
+| 1541 | Unit1541, Via, Gcr. Second Cpu, 2 KiB RAM, 16 KiB user-supplied ROM, two 6522 chips, head and synthetic GCR tracks. Requires valid drive firmware. |
+| State | Snapshot, StateIO. P64S v4 format, backward compatibility with v1–3, GZIP with CRC32 and a 12 MiB uncompressed limit. Contains device state, RAM, ROMs, cartridge, disks, BASIC state and transfers. |
+| UI and lifecycle | MainActivity, Engine, PanelView, EditorPanel, DrivePanel, GamesPanel, StatePanel. Native View, Canvas and Android SAF import/export. |
 
-## Współbieżność i dane
+## Concurrency and data
 
-Engine posiada wątek Puls64-PAL, do którego UI przekazuje akcje przez ConcurrentLinkedQueue. Wątek wykonuje ramki komputera i publikuje obraz oraz PCM. Interfejs Androida odpowiada za nawigację, pliki i cykl życia. Import zestawu ROM tworzy nową maszynę. Import stanu odtwarza poprzedni kontekst, włącznie z obrazem nośnika; zapis może zawierać prywatny ROM użytkownika.
+Engine has a Puls64-PAL thread to which the UI sends actions through a ConcurrentLinkedQueue. The thread runs computer frames and publishes graphics and PCM. The Android interface handles navigation, files and the lifecycle. Importing a ROM set creates a new machine. Importing a state restores the previous context, including media images; a saved state may contain a private user ROM.
 
-Dane lokalne obejmują private SharedPreferences settings i basic-editor, custom.zip, unit1541.rom, drive8.bin, pending.prg oraz state0.p64–state3.p64 (slot cofania i trzy sloty). Aplikacja używa AtomicFile do wybranych zapisów i Storage Access Framework do plików wskazanych przez użytkownika. Nie deklaruje INTERNET ani uprawnień do całej pamięci telefonu. allowBackup=false. Aplikacje systemowe będące dostawcami dokumentów mogą obsługiwać własne dyski chmurowe.
+Local data includes the private SharedPreferences settings and basic-editor, custom.zip, unit1541.rom, drive8.bin, pending.prg and state0.p64–state3.p64 (undo slot and three save slots). The app uses AtomicFile for selected writes and the Storage Access Framework for user-selected files. It declares neither INTERNET nor access to the entire phone storage. allowBackup=false. System apps acting as document providers may handle their own cloud drives.
 
-## Rozdzielenie źródeł
+## Source layout
 
-- app/src/main — kod i zasoby aplikacji.
-- app/src/test — JUnit/Robolectric, testy Androida API 28/35, historyczne kontrolowane fixture.
-- tests — standalone Java, wektory CPU, scenariusze kompatybilności, fixture.
-- tools — generatory oryginalnych programów i uruchamianie testów.
-- firmware — odpowiadające źródła dołączonych trzech ROM-ów.
-- samples — programy własne; podglad — historyczne ilustracje z aplikacji.
+- app/src/main — application code and assets.
+- app/src/test — JUnit/Robolectric, Android API 28/35 tests and controlled historical fixtures.
+- tests — standalone Java, CPU vectors, compatibility scenarios and fixtures.
+- tools — generators for original programs and test runners.
+- firmware — corresponding source for the three bundled ROMs.
+- samples — original programs; screenshots — current application captures.
 
-Szczegóły map i odchyleń od sprzętu w USER_GUIDE.md i KNOWN_ISSUES.md.
+For memory maps and hardware deviations, see [USER_GUIDE.md](USER_GUIDE.md) and [KNOWN_ISSUES.md](KNOWN_ISSUES.md).

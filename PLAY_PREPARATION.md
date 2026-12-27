@@ -1,11 +1,11 @@
-# Historyczne przygotowanie 0.8.0
+# Historical 0.8.0 release preparation
 
-Dla 0.8.1 patrz OPEN_SOURCE_RELEASE.md.
+For 0.8.1, see [OPEN_SOURCE_RELEASE.md](OPEN_SOURCE_RELEASE.md).
 
-# Puls64 0.8.0 — kandydat Google Play
+## Puls64 0.8.0 — Google Play candidate
 
-Zachowuje applicationId pl.puls64, versionCode 8 oraz versionName 0.8.0. Jeżeli versionCode 8 jest już wykorzystany w Play Console, przed ponownym przesłaniem należy podnieść kod i odtworzyć AAB. Nie zmieniono rdzenia emulatora. Dodano lokalną politykę prywatności dostępną z menu, informacje BoldMerge oraz wskazanie odpowiadającej rewizji źródeł firmware. Tekst publicznej polityki jest dostarczany w osobnym pakiecie sklepowym do zatwierdzenia i opublikowania. Kontakt wydawcy info@boldmerge.io musi zostać uzupełniony w karcie Google Play. Witryna boldmerge.io wymaga opublikowania i sprawdzenia stron.
+This candidate retains applicationId pl.puls64, versionCode 8 and versionName 0.8.0. If versionCode 8 has already been used in Play Console, increment the code and regenerate the AAB before uploading again. The emulator core was unchanged. A local privacy policy accessible from the menu, BoldMerge information and the corresponding firmware source revision were added. The public policy text was supplied in a separate store package for approval and publication. Publisher contact info@boldmerge.io must be included in the Google Play listing. The boldmerge.io website requires page deployment and verification.
 
-Poprzednie wyniki w verification i tests/history odnoszą się do zamrożonej wersji przed zmianą menu; bieżąca weryfikacja jest w verification/play-candidate/.
+Previous results in verification and tests/history concern the frozen version before the menu change; the candidate's verification is in verification/play-candidate/.
 
-Zobacz README pakietu PlayKit oraz dane w verification/play-candidate. Pierwotne TEST_RESULTS.md dokumentuje audyt stabilnej wersji, a pierwotne RELEASE_READINESS.md opisywało stan przed przygotowaniem sklepu. W kandydacie dodano jedynie menu polityki prywatności, tekst w assets oraz opis informacji o wydawcy i odpowiadających źródłach w oknie O aplikacji. Nie dodano reklamy, internetu, SDK, ani nowych funkcji rdzenia.
+See the PlayKit README and data in verification/play-candidate. The original TEST_RESULTS.md documents the stable-version audit, while the original RELEASE_READINESS.md described the state before store preparation. The candidate added only the privacy policy menu, text in assets and publisher and corresponding source information in About. No ads, Internet, SDK or new core features were added.

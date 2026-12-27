@@ -1,18 +1,18 @@
-# Wstępna kwerenda nazw Puls64 / BoldMerge — 26.12.2026
+# Preliminary Puls64 / BoldMerge name search — December 26, 2026
 
-Źródła i metoda: bezpośrednio w oficjalnych formularzach dostępnych publicznie, sprawdzenie przeprowadzone w poprzedniej próbie tego samego dnia. Wynik wyszukiwania prostego, nie opinia prawna ani pełne badanie podobieństwa w wybranych klasach.
+Sources and method: directly through publicly available official search forms, checked in the earlier attempt on the same day. This is a simple search result, not legal advice or a complete similarity search in selected classes.
 
-| Rejestr | Zapytanie | Wynik |
+| Register | Query | Result |
 |---|---|---|
-| UPRP e-wyszukiwarka (wszystkie typy i kolekcje, w tym znaki towarowe) | Puls64 | brak wyników |
-| UPRP e-wyszukiwarka | BoldMerge | brak wyników |
+| UPRP e-search (all types and collections, including trademarks) | Puls64 | No results |
+| UPRP e-search | BoldMerge | No results |
 | EUIPO eSearch plus (Trade marks) | Puls64 | 0 |
 | EUIPO eSearch plus | Puls 64 | 0 |
 | EUIPO eSearch plus | BoldMerge | 0 |
 | EUIPO eSearch plus | Bold Merge | 0 |
 
-Rejestry: https://ewyszukiwarka.pue.uprp.gov.pl/search/simple-search oraz https://euipo.europa.eu/eSearch/ .
+Registers: https://ewyszukiwarka.pue.uprp.gov.pl/search/simple-search and https://euipo.europa.eu/eSearch/ .
 
-Oficjalne informacje: https://www.euipo.europa.eu/en/help-centre/tm/faq-search-availability — brak wyników nie wyklucza konfliktu. TMview poprzednio zwrócił 403. Zamiast niego uzyskano wyniki UPRP i EUIPO. Nie przeprowadzono globalnego badania podobieństwa.
+Official information: https://www.euipo.europa.eu/en/help-centre/tm/faq-search-availability — absence of results does not exclude a conflict. TMview previously returned 403. UPRP and EUIPO results were obtained instead. No global similarity search was conducted.
 
-Dalsze kroki: ocena podobieństwa fonetycznego, wizualnego i znaczeniowego, przede wszystkim dla oprogramowania i usług powiązanych (klasa 9 oraz odpowiednie klasy usług, w zależności od rzeczywistego zakresu działalności); uwzględnić rynki dystrybucji i niezarejestrowane oznaczenia, jeśli potencjalnie chronione. Nie sugerować oficjalnego związku projektu z właścicielami znaków Commodore/C64.
+Next steps: assess phonetic, visual and conceptual similarity, especially for software and related services (class 9 and relevant service classes, depending on actual business scope); consider distribution markets and unregistered marks if potentially protected. Do not suggest any official relationship with Commodore/C64 trademark owners.

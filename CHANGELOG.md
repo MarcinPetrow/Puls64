@@ -4,7 +4,7 @@
 
 - English application UI by default, including controls, dialogs, editor, game library, disk management, save states, error messages, help, legal notices and privacy policy.
 - New screenshots captured from the updated UI on Android API 35. Original C64 example software, ROMs and saved-state formats are unchanged.
-- Version code 10; public source revision only. No new emulator functionality.
+- Version code 10 was uploaded as a draft. Version code 11 replaces it for the first closed test after disabling Google Play installer checking; `versionName` remains 0.8.2. No new emulator functionality.
 - English project documentation, including technical and historical verification reports.
 - Pre-store link correction: public HTTPS privacy and corresponding-source pages are available; the in-app notices and privacy tests use the published URLs. No emulator behavior changed.
 

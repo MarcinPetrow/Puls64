@@ -1,0 +1,107 @@
+warning: [options] system modules path not set in conjunction with -source 17
+1 warning
+JUnit version 4.13.2
+.PASS: bundled Snake, FIRE, score, pause and retained disk, API 28
+.Invalid ID 0x00000000.
+PASS: bundled Snake, FIRE, score, pause and retained disk, API 35
+.PASS: BAS import, PRG and BAS export, edit RAM, direct BAS open, API 28
+.Invalid ID 0x00000000.
+PASS: BAS import, PRG and BAS export, edit RAM, direct BAS open, API 35
+.PASS: FALA, error location, RAM, RUN, draft and protection, API 28
+.Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+PASS: FALA, error location, RAM, RUN, draft and protection, API 35
+..Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+..Invalid ID 0x00000000.
+..Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+..Invalid ID 0x00000000.
+..Invalid ID 0x00000000.
+..Invalid ID 0x00000000.
+..Invalid ID 0x00000000.
+..Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+..Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+..Invalid ID 0x00000000.
+..Invalid ID 0x00000000.
+.PASS: serial load, REFLEKS, saved score, SEQ preview, settings, API 28
+.Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+PASS: serial load, REFLEKS, saved score, SEQ preview, settings, API 35
+.PASS: disk, save, reopen, export, re-import, Android API 28
+PASS: LICZBA from drive and touch keyboard, Android API 28
+.Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+PASS: disk, save, reopen, export, re-import, Android API 35
+PASS: LICZBA from drive and touch keyboard, Android API 35
+.Boot frames=46
+OPEN ROMS GENERIC BUILD       
+          RELEASE DEV.210823.FC.1       
+                                        
+          51199 BASIC BYTES FREE        
+                                        
+                                        
+TAPE LOAD NORMAL TURBO                  
+IEC DOLPHIN JIFFY                       
+PAL                                     
+                                        
+READY.
+Touch input > OPEN ROMS GENERIC BUILD       
+          RELEASE DEV.210823.FC.1       
+                                        
+          51199 BASIC BYTES FREE        
+                                        
+                                        
+TAPE LOAD NORMAL TURBO                  
+IEC DOLPHIN JIFFY                       
+PAL                                     
+                                        
+READY.                                  
+?2+2                                    
+ 4                                      
+                                        
+READY.
+.Invalid ID 0x00000000.
+Boot frames=46
+OPEN ROMS GENERIC BUILD       
+          RELEASE DEV.210823.FC.1       
+                                        
+          51199 BASIC BYTES FREE        
+                                        
+                                        
+TAPE LOAD NORMAL TURBO                  
+IEC DOLPHIN JIFFY                       
+PAL                                     
+                                        
+READY.
+Touch input > OPEN ROMS GENERIC BUILD       
+          RELEASE DEV.210823.FC.1       
+                                        
+          51199 BASIC BYTES FREE        
+                                        
+                                        
+TAPE LOAD NORMAL TURBO                  
+IEC DOLPHIN JIFFY                       
+PAL                                     
+                                        
+READY.                                  
+?2+2                                    
+ 4                                      
+                                        
+READY.
+.PASS: preserved and ran 0.2.0 program, Android API 28
+.Invalid ID 0x00000000.
+PASS: preserved and ran 0.2.0 program, Android API 35
+.PASS: 0.3.0 PRG + SEQ unchanged when launching bundled Snake, API 28
+.Invalid ID 0x00000000.
+PASS: 0.3.0 PRG + SEQ unchanged when launching bundled Snake, API 35
+..Invalid ID 0x00000000.
+..Invalid ID 0x00000000.
+
+Time: 231.671
+
+OK (42 tests)
+

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pl.puls64.EditorTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-26T13:50:57.357Z" hostname="d23e3601697e" time="57.827">
+  <properties/>
+  <testcase name="snake[28]" classname="pl.puls64.EditorTest" time="24.211"/>
+  <testcase name="snake" classname="pl.puls64.EditorTest" time="14.2"/>
+  <testcase name="documents[28]" classname="pl.puls64.EditorTest" time="3.627"/>
+  <testcase name="documents" classname="pl.puls64.EditorTest" time="4.486"/>
+  <testcase name="editAndReopen[28]" classname="pl.puls64.EditorTest" time="5.643"/>
+  <testcase name="editAndReopen" classname="pl.puls64.EditorTest" time="5.658"/>
+  <system-out><![CDATA[PASS: bundled Snake, FIRE, score, pause and retained disk, API 28
+PASS: bundled Snake, FIRE, score, pause and retained disk, API 35
+PASS: BAS import, PRG and BAS export, edit RAM, direct BAS open, API 28
+PASS: BAS import, PRG and BAS export, edit RAM, direct BAS open, API 35
+PASS: FALA, error location, RAM, RUN, draft and protection, API 28
+PASS: FALA, error location, RAM, RUN, draft and protection, API 35
+]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+Puls64 0.8.1 · BoldMerge
+Copyright (C) 2026 Marcin Petrów (BoldMerge)
+
+Kod własny Puls64 jest udostępniony na warunkach GNU General Public License, wersja 3 lub (według wyboru użytkownika) dowolna późniejsza wersja (GPL-3.0-or-later). Możesz go używać, modyfikować i rozpowszechniać zgodnie z licencją. Program jest dostarczany bez gwarancji w zakresie dopuszczonym prawem. Pełny tekst licencji: GPL-3.0.txt.
+
+Kompletny odpowiadający kod źródłowy wydania 0.8.1, w tym źródła firmware, narzędzia i instrukcje kompilacji, jest przeznaczony do publicznego udostępnienia bez opłat w repozytorium https://github.com/MarcinPetrow/Puls64 oraz docelowo na https://boldmerge.io/puls64/sources/
+Kontakt: info@boldmerge.io.
+
+Open ROMs pozostają na warunkach LGPL-3.0-or-later z innymi licencjami poszczególnych plików (patrz rom/LICENSE i pełne teksty w menu). Fonty DM Mono i Space Grotesk pozostają na SIL OFL 1.1. Importowane przez użytkownika programy, gry, ROM-y i dane nie stają się objęte GPL. Korzystaj tylko z plików, do których masz odpowiednie uprawnienia.
+
+Niezależny projekt; brak afiliacji z Commodore i MEGA65. Licencje kodu nie przyznają automatycznie praw do znaków towarowych.

@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:versionCode="8" android:versionName="0.8.0" package="pl.puls64" platformBuildVersionCode="36" platformBuildVersionName="16">
+      
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+      
+  <application android:allowBackup="false" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="false" android:icon="@drawable/ic_puls" android:label="Puls 64" android:supportsRtl="false" android:theme="@style/Theme.Puls" android:usesCleartextTraffic="false">
+            
+    <activity android:configChanges="0x00001eb0" android:exported="true" android:label="Puls 64" android:name="pl.puls64.MainActivity" android:resizeableActivity="true">
+                  
+      <intent-filter>
+                        
+        <action android:name="android.intent.action.MAIN"/>
+                        
+        <category android:name="android.intent.category.LAUNCHER"/>
+                    
+      </intent-filter>
+              
+    </activity>
+        
+  </application>
+  
+</manifest>

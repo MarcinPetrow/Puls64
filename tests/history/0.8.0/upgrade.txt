@@ -1,0 +1,26 @@
+Puls 64 dla Androida 0.8.0
+Pakiet pl.puls64, versionCode 8. Podpis v2 i v3, identyczny certyfikat w 0.1.0–0.8.0.
+Wyniki apksigner są w signatures.txt. Kontrola zipalign dla 4 bajtów zakończona pomyślnie.
+
+Sprawdzono odczyt dwóch sesji P64S v1 utworzonych kodem projektu 0.5.0.
+- tests/fixtures/state-v5.p64 zawiera uruchomiony kartridż Pryzmat 64, wybrany drugi bank i dyskietkę PULS 64. Po odtworzeniu zmienia się licznik programu demonstracyjnego.
+- app/src/test/resources/snake-v5.p64 zawiera grę Snake 64. Przycisk FIRE uruchamia rozgrywkę i wąż zdobywa 10 punktów. Próbę przeprowadzono zarówno na rdzeniu, jak i w panelu zapisów na API 28 i 35 w Robolectric.
+Zobacz tests/TimingTest.java i app/src/test/java/pl/puls64/StatePanelTest.java.
+
+Wczytano również tests/fixtures/orbita-v6.p64, zapis P64S v2 utworzony przez rdzeń 0.6.0 w trakcie lotu. Po odtworzeniu sprawdzono dalszy ruch. Zobacz tests/GamesTest.java.
+Na API 28 i 35 w Robolectric sprawdzono import ZIP z kartridżem Impuls 64, pierwszy punkt, zapis, ponowne utworzenie aktywności, odtworzenie i wznowienie gry ze zmienionym bankiem ROM.
+
+Zapis tests/fixtures/start-v7.p64 to P64S v3 utworzony przez wersję 0.7.0 podczas transmisji IEC. Wydanie 0.8.0 kończy odczyt i uruchamia Orbitę.
+P64S v4 obejmuje zestaw dyskietek i stan sprzętowej stacji 1541, jeśli była włączona. Do odczytu nowego formatu potrzeba Puls 64 w wersji 0.8.0. Przy odczycie starszych wersji brakujące fazy są odtwarzane w przybliżeniu.
+W teście Androida Sygnał 64 przechodzi do prośby o drugą dyskietkę, użytkownik wybiera ją w panelu stacji i zapisuje stan. Po ponownym utworzeniu aktywności odtworzony stan uruchamia drugi sektor i pozwala wrócić do prywatnej dyskietki.
+Próby nie obejmują aktualizacji przez system Android ani pracy na fizycznym telefonie.
+
+SHA-256 plików
+214f44b19c3c9f1360ec7e801850736cbdf7d8d23c22f686ffd2344eac8cd794  Puls64-0.7.0-Projekt.zip
+cefc1c0a3f0091b4448ed96a478a27e58b881aa6e8f393c7d496832a400c960f  Puls64-0.7.0.apk
+cbd42007818387ed828fa582e73e54c8c26735e34dcfca96ad44c4a72888be18  Puls64-0.8.0.apk
+b7f969bfc9a19aeb22a2c3a8310a5cf039ab15cbda980872fed1203f69e4cba2  state-v5.p64
+5a85c7e1305516d6b8ea0a85cf22fdb4268c4e75d392f2355080df6b568a38b5  snake-v5.p64
+180ea9c4e1a55393ea5deba5aed36a31e3e188ac8fd3d6f03022e585bf0c1b84  orbita-v6.p64
+9cb75228c1491a5d6f428fb58d920e2f7bb600312da985d71babbb75fd37ecc6  start-v7.p64
+3e3fc0801a8f7b109134326ca9f93196bd670f38ccb4709192ad28caa68318f5  sygnal64.zip

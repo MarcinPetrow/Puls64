@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="pl.puls64.StatePanelTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-26T08:58:00.776Z" time="117.003">
+  <properties />
+  <testcase name="diskSetAndResume[28]" classname="pl.puls64.StatePanelTest" time="9.624" />
+  <testcase name="diskSetAndResume" classname="pl.puls64.StatePanelTest" time="9.575" />
+  <testcase name="testPalRasterAndFire[28]" classname="pl.puls64.StatePanelTest" time="3.658" />
+  <testcase name="testPalRasterAndFire" classname="pl.puls64.StatePanelTest" time="3.699" />
+  <testcase name="zipCrtRestart[28]" classname="pl.puls64.StatePanelTest" time="5.431" />
+  <testcase name="zipCrtRestart" classname="pl.puls64.StatePanelTest" time="5.802" />
+  <testcase name="crtPickerCorruptionAndEject[28]" classname="pl.puls64.StatePanelTest" time="3.743" />
+  <testcase name="crtPickerCorruptionAndEject" classname="pl.puls64.StatePanelTest" time="4.054" />
+  <testcase name="gamesButtonAndFilter[28]" classname="pl.puls64.StatePanelTest" time="5.634" />
+  <testcase name="gamesButtonAndFilter" classname="pl.puls64.StatePanelTest" time="5.905" />
+  <testcase name="externalD64AutoLoad[28]" classname="pl.puls64.StatePanelTest" time="5.356" />
+  <testcase name="externalD64AutoLoad" classname="pl.puls64.StatePanelTest" time="5.485" />
+  <testcase name="failedDiskCommitAndLandscape[28]" classname="pl.puls64.StatePanelTest" time="3.905" />
+  <testcase name="failedDiskCommitAndLandscape" classname="pl.puls64.StatePanelTest" time="4.265" />
+  <testcase name="resumeAfterRestartAndUndo[28]" classname="pl.puls64.StatePanelTest" time="11.781" />
+  <testcase name="resumeAfterRestartAndUndo" classname="pl.puls64.StatePanelTest" time="12.499" />
+  <testcase name="driveRomImport[28]" classname="pl.puls64.StatePanelTest" time="2.666" />
+  <testcase name="driveRomImport" classname="pl.puls64.StatePanelTest" time="2.901" />
+  <testcase name="cancelledAndDamagedMedia[28]" classname="pl.puls64.StatePanelTest" time="1.454" />
+  <testcase name="cancelledAndDamagedMedia" classname="pl.puls64.StatePanelTest" time="1.478" />
+  <testcase name="upgradeSavedGame[28]" classname="pl.puls64.StatePanelTest" time="3.973" />
+  <testcase name="upgradeSavedGame" classname="pl.puls64.StatePanelTest" time="4.11" />
+  </testsuite>

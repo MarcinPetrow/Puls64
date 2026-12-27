@@ -1,0 +1,7 @@
+releaseRuntimeClasspath: 0 external modules
+releaseCompileClasspath: 0 external modules
+buildClasspath: 125 resolved modules
+debugUnitTestRuntimeClasspath: 39 resolved modules
+debugUnitTestCompileClasspath: 33 resolved modules
+Total distinct resolved/cached coordinates: 163
+Additional SDK and test instrumentation are installed separately.

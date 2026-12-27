@@ -1,0 +1,76 @@
+
+
+Compiling tool build/tools/build_segment ...
+Compiling tool build/tools/acme ...
+
+Compiling tool build/tools/generate_constants ...
+
+Compiling tool build/tools/generate_strings ...
+tools/generate_strings.cc: In member function ‘void DictEncoder::process(StringEntryList&)’:
+tools/generate_strings.cc:1080:58: warning: narrowing conversion of ‘(const char*)""’ from ‘const char*’ to ‘bool’ [-Wnarrowing]
+ 1080 |         StringEntry newEntry = { true, true, true, true, "", dictionaryStr };
+      |                                                          ^~
+
+Compiling tool build/tools/pngprepare ...
+build/tools/generate_constants -o build/,generated/,float_constants.s
+
+
+
+//-------------------------------------------------------------------------------------------
+// Generating floating point constants
+//-------------------------------------------------------------------------------------------
+
+floating point constants written to: build/,generated/,float_constants.s
+
+build/tools/generate_strings -o build/target_generic/,generated/,packed_strings.s -c src/,,config_generic.s
+
+
+
+//-------------------------------------------------------------------------------------------
+// Generating compressed messages and BASIC tokens
+//-------------------------------------------------------------------------------------------
+
+processing file 'src/,,config_generic.s', layout 'STD'
+compressed strings written to: 'build/target_generic/,generated/,packed_strings.s'
+
+
+
+
+//-------------------------------------------------------------------------------------------
+// Building segment 'KERNAL-generic'
+//-------------------------------------------------------------------------------------------
+
+asm call: --color --outfile /dev/null --symbollist KERNAL_sizetest.sym KERNAL_sizetest.s
+
+free space (after floating routines are placed):    190
+number of floating routines:                        153
+number of gaps for the floating routines:           39
+
+all routines sucessfully placed
+segment statistics:
+    - wasted bytes: 3
+    - still free:   187
+
+asm call: --strict-segments --color --outfile OUTK_x.BIN --symbollist KERNAL_combined.sym --vicelabels KERNAL_combined.vs KERNAL_combined.s
+
+
+
+//-------------------------------------------------------------------------------------------
+// Building segment 'BASIC-generic'
+//-------------------------------------------------------------------------------------------
+
+asm call: --color --outfile /dev/null --symbollist BASIC_sizetest.sym BASIC_sizetest.s
+
+free space (after floating routines are placed):    331
+number of floating routines:                        172
+number of gaps for the floating routines:           84
+
+all routines sucessfully placed
+segment statistics:
+    - wasted bytes: 8
+    - still free:   323
+
+asm call: --strict-segments --color --outfile OUTB_x.BIN --symbollist BASIC_combined.sym --vicelabels BASIC_combined.vs BASIC_combined.s
+PASS basic_generic.rom 8192 54a1464b4b27c9dc61bbd62a818fdd12ec99af9089111005a5add0ad0e6bd5ec
+PASS kernal_generic.rom 8192 88e86ed3d0c710edab8f90ad146faa8de1ead11f43494b176c7b54724ca721c6
+PASS chargen_openroms.rom 4096 5e3451466841b93df7e01e4b635b07b8d8633351bae483b1961d96b3131186e7

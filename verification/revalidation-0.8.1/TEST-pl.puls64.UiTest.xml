@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pl.puls64.UiTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-26T13:54:01.300Z" hostname="d23e3601697e" time="69.937">
+  <properties/>
+  <testcase name="serialLaunchAndScore[28]" classname="pl.puls64.UiTest" time="9.538"/>
+  <testcase name="serialLaunchAndScore" classname="pl.puls64.UiTest" time="9.179"/>
+  <testcase name="diskPanelAndPersistence[28]" classname="pl.puls64.UiTest" time="12.414"/>
+  <testcase name="diskPanelAndPersistence" classname="pl.puls64.UiTest" time="12.832"/>
+  <testcase name="demo[28]" classname="pl.puls64.UiTest" time="4.411"/>
+  <testcase name="demo" classname="pl.puls64.UiTest" time="4.496"/>
+  <testcase name="existingDiskFromVersion2[28]" classname="pl.puls64.UiTest" time="2.845"/>
+  <testcase name="existingDiskFromVersion2" classname="pl.puls64.UiTest" time="2.854"/>
+  <testcase name="existingDiskFromVersion3[28]" classname="pl.puls64.UiTest" time="5.662"/>
+  <testcase name="existingDiskFromVersion3" classname="pl.puls64.UiTest" time="5.703"/>
+  <system-out><![CDATA[PASS: serial load, REFLEKS, saved score, SEQ preview, settings, API 28
+PASS: serial load, REFLEKS, saved score, SEQ preview, settings, API 35
+PASS: disk, save, reopen, export, re-import, Android API 28
+PASS: LICZBA from drive and touch keyboard, Android API 28
+PASS: disk, save, reopen, export, re-import, Android API 35
+PASS: LICZBA from drive and touch keyboard, Android API 35
+Boot frames=46
+OPEN ROMS GENERIC BUILD       
+          RELEASE DEV.210823.FC.1       
+                                        
+          51199 BASIC BYTES FREE        
+                                        
+                                        
+TAPE LOAD NORMAL TURBO                  
+IEC DOLPHIN JIFFY                       
+PAL                                     
+                                        
+READY.
+Touch input > OPEN ROMS GENERIC BUILD       
+          RELEASE DEV.210823.FC.1       
+                                        
+          51199 BASIC BYTES FREE        
+                                        
+                                        
+TAPE LOAD NORMAL TURBO                  
+IEC DOLPHIN JIFFY                       
+PAL                                     
+                                        
+READY.                                  
+?2+2                                    
+ 4                                      
+                                        
+READY.
+Boot frames=46
+OPEN ROMS GENERIC BUILD       
+          RELEASE DEV.210823.FC.1       
+                                        
+          51199 BASIC BYTES FREE        
+                                        
+                                        
+TAPE LOAD NORMAL TURBO                  
+IEC DOLPHIN JIFFY                       
+PAL                                     
+                                        
+READY.
+Touch input > OPEN ROMS GENERIC BUILD       
+          RELEASE DEV.210823.FC.1       
+                                        
+          51199 BASIC BYTES FREE        
+                                        
+                                        
+TAPE LOAD NORMAL TURBO                  
+IEC DOLPHIN JIFFY                       
+PAL                                     
+                                        
+READY.                                  
+?2+2                                    
+ 4                                      
+                                        
+READY.
+PASS: preserved and ran 0.2.0 program, Android API 28
+PASS: preserved and ran 0.2.0 program, Android API 35
+PASS: 0.3.0 PRG + SEQ unchanged when launching bundled Snake, API 28
+PASS: 0.3.0 PRG + SEQ unchanged when launching bundled Snake, API 35
+]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

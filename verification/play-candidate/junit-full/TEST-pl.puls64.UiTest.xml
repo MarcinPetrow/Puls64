@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="pl.puls64.UiTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-26T08:59:57.805Z" time="69.542">
+  <properties />
+  <testcase name="serialLaunchAndScore[28]" classname="pl.puls64.UiTest" time="8.619" />
+  <testcase name="serialLaunchAndScore" classname="pl.puls64.UiTest" time="9.309" />
+  <testcase name="diskPanelAndPersistence[28]" classname="pl.puls64.UiTest" time="12.67" />
+  <testcase name="diskPanelAndPersistence" classname="pl.puls64.UiTest" time="12.804" />
+  <testcase name="demo[28]" classname="pl.puls64.UiTest" time="4.448" />
+  <testcase name="demo" classname="pl.puls64.UiTest" time="4.589" />
+  <testcase name="existingDiskFromVersion2[28]" classname="pl.puls64.UiTest" time="2.865" />
+  <testcase name="existingDiskFromVersion2" classname="pl.puls64.UiTest" time="2.881" />
+  <testcase name="existingDiskFromVersion3[28]" classname="pl.puls64.UiTest" time="5.601" />
+  <testcase name="existingDiskFromVersion3" classname="pl.puls64.UiTest" time="5.753" />
+  </testsuite>

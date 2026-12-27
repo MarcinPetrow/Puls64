@@ -1,0 +1,43 @@
+Gradle :app:testDebugUnitTest, JDK 21.0.13.1, API 28 and 35
+pl.puls64.EditorTest: 6 tests, failures=0, errors=0, skipped=0, time=41.175s
+  PASS snake[28]
+  PASS snake
+  PASS documents[28]
+  PASS documents
+  PASS editAndReopen[28]
+  PASS editAndReopen
+pl.puls64.StatePanelTest: 22 tests, failures=0, errors=0, skipped=0, time=113.26s
+  PASS diskSetAndResume[28]
+  PASS diskSetAndResume
+  PASS testPalRasterAndFire[28]
+  PASS testPalRasterAndFire
+  PASS zipCrtRestart[28]
+  PASS zipCrtRestart
+  PASS crtPickerCorruptionAndEject[28]
+  PASS crtPickerCorruptionAndEject
+  PASS gamesButtonAndFilter[28]
+  PASS gamesButtonAndFilter
+  PASS externalD64AutoLoad[28]
+  PASS externalD64AutoLoad
+  PASS failedDiskCommitAndLandscape[28]
+  PASS failedDiskCommitAndLandscape
+  PASS resumeAfterRestartAndUndo[28]
+  PASS resumeAfterRestartAndUndo
+  PASS driveRomImport[28]
+  PASS driveRomImport
+  PASS cancelledAndDamagedMedia[28]
+  PASS cancelledAndDamagedMedia
+  PASS upgradeSavedGame[28]
+  PASS upgradeSavedGame
+pl.puls64.UiTest: 10 tests, failures=0, errors=0, skipped=0, time=68.37s
+  PASS serialLaunchAndScore[28]
+  PASS serialLaunchAndScore
+  PASS diskPanelAndPersistence[28]
+  PASS diskPanelAndPersistence
+  PASS demo[28]
+  PASS demo
+  PASS existingDiskFromVersion2[28]
+  PASS existingDiskFromVersion2
+  PASS existingDiskFromVersion3[28]
+  PASS existingDiskFromVersion3
+PASS: 38 tests, 0 failures, 0 errors, 0 skipped.

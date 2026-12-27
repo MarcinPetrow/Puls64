@@ -1,0 +1,38 @@
+App Bundle information
+------------
+Feature modules:
+	Feature module: base
+		File: assets/fala.bas
+		File: assets/fala.prg
+		File: assets/gry.zip
+		File: assets/impuls64.crt
+		File: assets/kolory.prg
+		File: assets/legal/GPL-3.0.txt
+		File: assets/legal/puls64.txt
+		File: assets/liczba.prg
+		File: assets/orbita.prg
+		File: assets/pal64.prg
+		File: assets/privacy-pl.txt
+		File: assets/pryzmat64.crt
+		File: assets/puls64.d64
+		File: assets/refleks.prg
+		File: assets/rom/CONTRIBUTORS.md
+		File: assets/rom/COPYING
+		File: assets/rom/COPYING.LESSER
+		File: assets/rom/CREDITS.md
+		File: assets/rom/LICENSE
+		File: assets/rom/basic_generic.rom
+		File: assets/rom/chargen_openroms.rom
+		File: assets/rom/kernal_generic.rom
+		File: assets/snake64.bas
+		File: assets/snake64.prg
+		File: assets/start.prg
+		File: assets/sygnal64.zip
+		File: assets/type/OFL-DM.txt
+		File: assets/type/OFL-Space.txt
+		File: assets/type/display.ttf
+		File: assets/type/mono.ttf
+		File: dex/classes.dex
+		File: res/drawable/ic_puls.xml
+		File: root/META-INF/com/android/build/gradle/app-metadata.properties
+		File: root/META-INF/version-control-info.textproto

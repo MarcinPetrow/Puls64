@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="pl.puls64.EditorTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-26T08:57:17.131Z" time="43.278">
+  <properties />
+  <testcase name="snake[28]" classname="pl.puls64.EditorTest" time="13.302" />
+  <testcase name="snake" classname="pl.puls64.EditorTest" time="13.342" />
+  <testcase name="documents[28]" classname="pl.puls64.EditorTest" time="2.958" />
+  <testcase name="documents" classname="pl.puls64.EditorTest" time="3.353" />
+  <testcase name="editAndReopen[28]" classname="pl.puls64.EditorTest" time="4.919" />
+  <testcase name="editAndReopen" classname="pl.puls64.EditorTest" time="5.403" />
+  </testsuite>

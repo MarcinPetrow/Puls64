@@ -1,0 +1,8 @@
+Build in independent extracted source tree; no APK/AAB distributed
+Gradle distribution SHA-256: 20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78
+Gradle wrapper JAR SHA-256: 81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f
+AAB SHA-256: f1cea0e57a5f7c9b3de967a3db2443252286b50b3700ae8047258d3b02355c66
+APK SHA-256: 6ca330ef3be1c4e8240247171b2ce70bb9ff25eaa12496083bb69aae145892d9
+bundletool 1.18.1 validate: PASS
+apksigner verify: PASS (v2, debug key only)
+examples.sh: PASS; re-generated assets, samples and link1541.prg identical

@@ -1,0 +1,5 @@
+PASS basic_generic.rom 8192 54a1464b4b27c9dc61bbd62a818fdd12ec99af9089111005a5add0ad0e6bd5ec
+PASS kernal_generic.rom 8192 88e86ed3d0c710edab8f90ad146faa8de1ead11f43494b176c7b54724ca721c6
+PASS chargen_openroms.rom 4096 5e3451466841b93df7e01e4b635b07b8d8633351bae483b1961d96b3131186e7
+1313377d393b2f041366e3dd16a5c80a17b87391e8fbbd14732c1cef62441646  firmware/open-roms-5192c683-source.zip
+PASS three binary ROMs are byte-identical to upstream 5192c683 bin entries

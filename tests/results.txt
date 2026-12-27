@@ -1,0 +1,452 @@
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+PASS BASIC ROM
+PASS CHARGEN overlay
+PASS RAM under ROM
+PASS colour RAM
+PASS keyboard matrix
+PASS independent joystick ports
+PASS CIA interrupt and acknowledge
+PASS raster interrupt
+PASS VIC IRQ acknowledge
+PASS Open ROMs boot
+PASS unextended ROM program through keys
+PASS PRG export and re-import
+PASS numeric PRINT
+PASS POKE
+PASS PEEK AND
+PASS multiline FOR and NEXT
+PASS IF GOSUB RETURN
+PASS runtime errors return to editor
+PASS Kolory BASIC example
+PASS 6510 SYS sprite demo
+PASS diagonal plus FIRE
+PASS SID PCM output
+PASS sprite visible in framebuffer
+PASS D64 directory and last sector
+PASS D64 sector loop rejection
+PASS T64 extraction
+PASS P00 extraction
+PASS PRG overflow rejection
+PASS T64 invalid header
+PASS offline ROM set import and boot
+PASS user ROMs bypass BASIC extensions
+Passed 31 checks.
+PASS fresh disk and free space
+PASS packaged image
+PASS wildcard and drive prefix
+PASS single-character wildcard
+PASS missing file
+PASS sector round trip 3
+PASS sector round trip 253
+PASS sector round trip 254
+PASS sector round trip 255
+PASS sector round trip 508
+PASS sector round trip 509
+PASS sector round trip 61000
+PASS directory expansion
+PASS implicit overwrite rejected
+PASS explicit overwrite on private copy
+PASS old chain freed
+PASS full disk
+PASS failed save leaves image unchanged
+PASS inconsistent BAM is read-only
+PASS write protection
+PASS directory loop rejected
+PASS locked PRG protected
+PASS 40-track read-only image
+PASS LOAD directory and LIST through firmware
+PASS filtered listing
+PASS SAVE from BASIC
+PASS VERIFY matching data
+PASS VERIFY reports mismatch without loading data
+PASS SAVE / NEW / LOAD / RUN
+PASS duplicate file from BASIC
+PASS export never clears a newer change
+PASS persistence failure is atomic
+PASS export marked clean
+PASS reset retains disk
+PASS missing file from BASIC
+PASS empty drive
+PASS machine-code second-stage LOAD without BASIC extensions
+PASS numeric INPUT
+PASS invalid INPUT retries
+PASS interactive number game
+PASS number game ends
+PASS string INPUT
+PASS STOP interrupts INPUT
+PASS nonblocking GET
+PASS relocation and KERNAL end pointer
+PASS machine VERIFY and READST
+Passed 46 disk and input checks.
+PASS SEQ round trip 0
+PASS SEQ round trip 1
+PASS SEQ round trip 253
+PASS SEQ round trip 254
+PASS SEQ round trip 255
+PASS SEQ round trip 1100
+PASS SEQ round trip 70000
+PASS mixed D64 and SEQ replacement
+PASS direct sector bytes
+PASS SEQ duplicate
+PASS type mismatch
+PASS append staged until CLOSE
+PASS second writer refused
+PASS append commit
+PASS failed SEQ commit preserves previous image
+PASS raw sector writes blocked
+PASS invalid buffer pointer
+PASS malformed command handled
+PASS initialize channels
+PASS no stale write after media change
+PASS drive not ready
+PASS IEC released
+PASS ATN pulls DATA low and clock is low
+PASS listener ready
+PASS open-collector loopback preserves VIC bank
+PASS stock Open ROMs LOAD directory via CIA2, EOI and auto LIST
+PASS serial LOAD contents
+PASS serial SAVE through stock ROM
+PASS duplicate serial SAVE reports failure without overwrite
+PASS serial VERIFY
+PASS serial SAVE, NEW, LOAD, RUN through stock ROM
+PASS IEC missing file
+PASS unaddressed IEC device returns to BASIC
+PASS device 8 works after failure on 9
+PASS serial two-stage machine-code load and launch
+PASS fast path still available
+PASS BASIC output staged
+PASS BASIC OPEN, PRINT# and CLOSE via CIA2
+PASS INPUT# text, number, EOI and ST
+PASS SEQ listed by LOAD directory
+PASS power-on status via command channel
+PASS U1, B-P and GET# read disk label
+PASS channel 15 reports invalid sector
+PASS closed logical number rejected
+PASS REFLEKS launched from serial drive
+PASS high score written as SEQ
+PASS REFLEKS reads previous score from reopened D64
+PASS false start leaves best score intact
+Passed 48 IEC and file checks.
+PASS Snake 64 compact PRG matches source
+PASS Snake 64 memory to listing and back
+PASS bundled Snake 64
+PASS FALA source spaces preserved
+PASS quotes, REM, DATA, control bytes
+PASS refuse binary tail after BASIC stub
+PASS refuse circular BASIC link
+PASS refuse truncated BASIC
+PASS duplicate line number
+PASS missing line number
+PASS illegal line number
+PASS unsupported alphabet
+PASS embedded zero rejected
+PASS invalid UTF-8 rejected
+PASS oversized line
+PASS BOM CRLF lowercase and PRINT shorthand
+PASS power operator
+PASS arrays use inclusive dimensions, type and separate namespaces
+PASS implicit array and nested index
+PASS array bounds
+PASS duplicate DIM
+PASS bound memory request
+PASS array rank
+PASS DATA and READ across two statements
+PASS RESTORE
+PASS READ into array skips REM
+PASS RUN resets data and variables
+PASS missing DATA
+PASS invalid numeric DATA points to source
+PASS ON GOSUB selects the second target
+PASS ON GOSUB returns to the following statement
+PASS ON GOTO ignores index zero and out-of-list targets
+PASS TI$ clock read and write
+PASS TAB
+PASS multiple INPUT values with quoted comma and array element
+PASS partial input asks for additional values
+PASS complete partial input
+PASS invalid and excessive keyboard values
+PASS GET list from keyboard
+PASS negative DATA entered via ROM keyboard tokenizer
+PASS DEF FN evaluates with a local argument
+PASS FN in direct mode
+PASS undeclared function
+PASS recursive function bounded
+PASS closed LIST range
+PASS single-line LIST
+PASS open-ended LIST
+PASS FALA draws 240 blocks
+PASS full Snake source launches
+PASS Snake scores from BAS file
+PASS Snake from D64 through serial IEC
+Passed 51 BASIC and listing checks.
+PASS 8K ROML + BASIC
+PASS RAM write-through and LORAM
+PASS 16K single CHIP
+PASS 16K split, HIRAM only
+PASS RAM below ROMH
+PASS 16K hides character ROM when HIRAM low
+PASS Ultimax 4K mirrored boot and RESET
+PASS Ultimax I/O and open bus
+PASS Ultimax 16K
+PASS Ocean 256K layout, bank 16
+PASS Ocean 512K layout
+PASS C64GS address-selected bank
+PASS C64GS bank read
+PASS hidden I/O suppresses bank switch
+PASS Magic Desk bank
+PASS Magic Desk disable
+PASS reset restores cartridge bank 0
+PASS EasyFlash power-on
+PASS EasyFlash bank, 16K, IO2 RAM
+PASS EasyFlash off retains I/O
+PASS EasyFlash 8K
+PASS EasyFlash Ultimax
+PASS EasyFlash state
+PASS Open ROMs boots CBM80 from real demo CRT
+PASS demo FIRE switches live ROM
+PASS eject to BASIC
+PASS reject bad signature
+PASS reject truncated CHIP
+PASS reject missing ROMH
+PASS reject duplicate bank
+PASS reject bank index overflow
+PASS reject unsupported mapper
+PASS reject EasyFlash missing start
+PASS reject overflowing header length
+PASS reject inconsistent packet length
+Passed 35 cartridge checks.
+PASS cold power exact state round trip
+PASS boot identical frames, audio and final state x65
+PASS queued keyboard exact state round trip
+PASS keyboard identical frames, audio and final state x92
+PASS queued command completed
+PASS pending PRG exact state round trip
+PASS autoload identical frames, audio and final state x185
+PASS Snake 64 in motion exact state round trip
+PASS Snake 64 identical frames, audio and final state x78
+PASS Snake scores after restore
+PASS INPUT + GOSUB + DIM + DEF FN + DATA + FOR exact state round trip
+PASS INPUT / RND identical frames, audio and final state x110
+PASS interpreter continued 
+PASS IEC mid LOAD
+PASS IEC transfer exact state round trip
+PASS IEC bitstream identical frames, audio and final state x940
+PASS IEC LOAD / RUN finished
+PASS open SEQ file
+PASS DOS pending write exact state round trip
+PASS independent SEQ file committed on CLOSE
+PASS non-silent SID
+PASS running Magic Desk / SID exact state round trip
+PASS restored nonzero ROM bank
+PASS CRT and SID identical frames, audio and final state x125
+PASS truncated save
+PASS bad checksum
+PASS live machine unaffected
+PASS custom ROM and interrupts exact state round trip
+PASS machine configuration
+Passed 29 full-machine state checks.
+PASS CLI executes with IRQ masked
+PASS CLI permits next instruction before IRQ
+PASS IRQ vector and stacked PC
+PASS SEI polls old I
+PASS PLP polls old I
+PASS LDA indexed page crossing acknowledges both CIA ICRs
+PASS indexed STA performs dummy ICR read even without page crossing
+PASS INC acknowledges VIC via first write of read-modify-write
+PASS JSR stack overlap reads high byte last
+PASS force-load pipeline at cycle 5
+PASS one-shot underflow precedes IRQ
+PASS IRQ on following clock and ICR acknowledgement
+PASS CIA1TAB pipeline step 1
+PASS CIA1TAB pipeline step 2
+PASS CIA1TAB pipeline step 3
+PASS CIA1TAB pipeline step 4
+PASS CIA1TAB pipeline step 5
+PASS CIA1TAB pipeline step 6
+PASS CIA1TAB pipeline step 7
+PASS CIA1TAB pipeline step 8
+PASS CIA1TAB pipeline step 9
+PASS CIA1TAB pipeline step 10
+PASS CIA1TAB pipeline step 11
+PASS CIA1TAB pipeline step 12
+PASS PB6 remembers toggle while disconnected
+PASS PB6 rising start sets toggle
+PASS serial data still shifting after 15 timer pulses
+PASS SDR completion triggers bit 3
+PASS read in underflow cycle cancels interrupt
+PASS no phantom IRQ after early acknowledge
+PASS PAL line zero waits for cycle 2
+PASS line zero match at cycle 2
+PASS raster compare on write
+PASS single raster IRQ per line
+PASS two border colours inside one raster line
+PASS bad line has 3 BA lead cycles and 40 matrix reads
+PASS bad-line screen and colour latches
+PASS glyph data fetched each raster line
+PASS DEN latch required at line 48
+PASS multicolour text pair 11 uses colour RAM
+PASS two adjacent sprite DMA windows share BA lead
+PASS sprite collision, IRQ and clear on read
+PASS lower sprite number wins
+PASS active sprite keeps shifting after Y rewrite
+PASS sprite 2 DMA at end of PAL line
+PASS sprite 3 DMA spans line boundary
+PASS CSEL after narrow comparison opens the right border
+PASS RSEL between comparisons opens lower border
+PASS 6510 writes reach VIC in the middle of a line
+PASS 25 bad lines delay 1075 read cycles
+PASS CIA continues during VIC DMA
+PASS SYS variable and arithmetic, RTS to BASIC
+PASS WAIT with variables and XOR, 6510 raster polling
+PASS FOR re-entry replaces stale control variable
+PASS NOT precedes AND
+PASS 0.5.0 save restores cartridge, nonzero bank and disk
+PASS 0.5.0 cartridge resumes
+PASS 0.5.0 Snake resumes and scores
+PASS PAL diagnostic released FIRE
+PASS PAL diagnostic draws at least six colors in one raster line
+PASS PAL diagnostic interrupts once per frame
+PASS FIRE freezes color cycle while IRQ continues
+PASS PAL diagnostic resumes
+Passed 63 timing, interpreter and migration checks.
+PASS Fun Play wired bank 1
+PASS Fun Play wired bank 8
+PASS Fun Play wired bank 15 and restore
+PASS Fun Play disable
+PASS Fun Play linear CHIP indexes
+PASS Super Games ignores IO1
+PASS Super Games switches both halves
+PASS Super Games disables both windows
+PASS Super Games bank lock survives snapshot
+PASS Super Games power unlock
+PASS Warp Speed I/O mirror with cartridge off
+PASS Warp Speed IO1 enables 16K
+PASS Dinamic ignores write
+PASS Dinamic selects on read
+PASS hidden IO1 does not index Dinamic
+PASS Zaxxon mirror selects high page
+PASS Zaxxon state, RAM write leaves bank intact
+PASS Zaxxon lower read restores high bank zero
+PASS RGCD bank five
+PASS RGCD disabling latch survives save
+PASS RGCD hardware reset
+PASS Hucky boots highest bank
+PASS Hucky reverse selection
+PASS GMod2 read bank 63
+PASS GMod2 chip select disables ROM
+PASS GMod2 return to ROM
+PASS incomplete Super Games
+PASS Dinamic out of range
+PASS Zaxxon missing upper page
+PASS RGCD missing bank
+PASS invalid Fun Play wire bits
+PASS latched sprite X for active shift
+PASS new X takes effect next row
+PASS two sprite fetch cycles with latched pointer
+PASS Y expansion repeats one line
+PASS cycle 15 Y crunch selects byte one
+PASS expanded multicolour sprite pairs
+PASS three sprite overlap sets all bits
+PASS collision latch blocks repeat interrupt
+PASS read re-arms collision interrupt
+PASS horizontal offscreen collision
+PASS vertical offscreen collision
+PASS border hides overlapping sprite pixels
+PASS MCM 01 collision background on single-colour tile
+PASS MCM 10 collision foreground on single-colour tile
+PASS idle-state graphics byte and collision
+PASS ECM idle byte uses $39ff
+PASS foreground ahead of sprite zero masks lower-priority sprite
+PASS v2 save from 0.6.0 restores Orbita in flight
+PASS v2 save responds to input
+PASS v3 snapshot replay
+Passed 51 game hardware checks.
+PASS mixed ZIP with a malformed member and side files
+PASS same leaf names distinguished by path
+PASS model search and CRT detection
+PASS P00 and T64 extracted
+PASS single BAS archive
+PASS archived BASIC executes
+PASS D64 selected with original disk parked
+PASS CRT opened without replacing drive
+PASS six entries in starter archive
+PASS truncated central directory
+PASS member CRC or compression error
+PASS relative path traversal
+PASS absolute entry
+PASS no supported direct member
+PASS all program entries invalid
+PASS expanded byte limit includes non-game files
+PASS entry count limit
+PASS rejected import leaves machine untouched
+PASS Impuls title and two sprites
+PASS VIC collision advances score and board bank
+PASS Impuls left movement via port 2
+PASS ZIP-independent Super Games state resumes through second catch
+PASS third miss ends round
+PASS new round resets bank and score
+PASS Impuls crosses X=255 and plays SID
+PASS all nine speed levels reachable with joystick only
+Passed 26 archive and arcade checks.
+PASS VIA DDR and input pins
+PASS VIA CA1 raises interrupt
+PASS VIA port A no handshake keeps edge
+PASS VIA port A acknowledges edge
+PASS T1 not early
+PASS T1 timeout PB7 high
+PASS T1 free run and PB7 toggle
+PASS T2 timed interrupt
+PASS VIA clear mask leaves IFR
+PASS VIA acknowledge by writing IFR
+PASS T2 pulse mode ignores system clocks
+PASS T2 counts PB6
+PASS reject invalid ROM 8192
+PASS reject invalid ROM 16384
+PASS reject invalid ROM 16385
+PASS drive boot vector and CPU in RAM
+PASS PAL/1541 clock ratio including stalls
+PASS drive ROM immutable
+PASS ATN edge acknowledged on DATA
+PASS ATNA releases DATA
+PASS VIA pulls CLK low
+PASS spindle and head advance
+PASS head reverse and write protect
+PASS SO byte ready from drive mechanism
+PASS second CPU, VIA, head and bus roundtrip
+PASS 35 GCR tracks, zones and sync
+PASS error table can remove sync
+PASS listing never mounts before confirmation
+PASS D64 auto-mount ignores conflicting file
+PASS working copy changes saved in slot
+PASS parked private media intact
+PASS ZIP auto-mount includes data-only disk
+PASS hot swap preserves 6510
+PASS switch back to first image
+PASS manual return to own disk
+PASS 0.7.0 P64S v3 in-flight IEC transfer
+PASS wrong side allows retry
+PASS mission reaches disk prompt
+PASS side 2 and progress restored
+PASS all six goals across two disks fast
+Passed 40 drive, media and timing checks.
+NMOS 6502: 256 opcodes, 25600 vectors, 25600 register/RAM matches, 25600 bus matches, 25600 complete matches
+PC $3469 after 30,646,177 instructions, A=f0 X=0e Y=ff P=e1
+PASS: NMOS functional test
+PASS: Open ROMs+BASIC, title, PRG export, SPACE, forbidden reversal, eating, SID, cursors, self-hit
+PASS: FIRE restart, retained record, WASD, enter vacated tail, pause/resume P & FIRE, four joystick directions, wall hits, Q
+step=500 len=9 score=50 level=2
+step=1000 len=16 score=120 level=4
+step=1500 len=23 score=190 level=5
+step=2000 len=33 score=290 level=8
+step=2500 len=38 score=340 level=9
+step=3000 len=45 score=410 level=9
+step=3500 len=54 score=500 level=9
+step=4000 len=62 score=580 level=9
+step=4500 len=73 score=690 level=9
+step=5000 len=85 score=810 level=9
+step=5500 len=100 score=960 level=9
+step=6000 len=119 score=1150 level=9
+PASS: 6499 moves, 158 apples, 162 cells, 1580 points, 9 speed levels, victory and restart

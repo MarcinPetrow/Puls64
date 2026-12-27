@@ -1,0 +1,4 @@
+file	status	frames	expectations_passed	pc	sha256	changed_frames	detail	capture
+asm-snake.prg	PASS_SCENARIO	340	3	$0B45	d0c3b1fafdfe36b2e643d7d6e4597658ea2c46488c82fc1b410164f90fbbabf0	30		
+doto.prg	PASS_SCENARIO	340	1	$F689	5f37f7d6d413f457d28135943f0ba11e903b2559cb8e8b58863961d1069fa874	56		
+starbraze.prg	PASS_SCENARIO	340	9	$0921	1be64775cae9067ccffa3f04871ffa51824d1fa5d1d0e7d38982209829b60346	258		

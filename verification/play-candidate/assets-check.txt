@@ -1,7 +1,0 @@
-PASS asset inventory 30
-PASS known ROMs in state tests/fixtures/state-v5.p64 v1
-PASS known ROMs in state tests/fixtures/orbita-v6.p64 v2
-PASS known ROMs in state tests/fixtures/start-v7.p64 v3
-PASS known ROMs in state app/src/test/resources/snake-v5.p64 v1
-PASS app-release.aab exact assets 28 no native libraries
-PASS app-debug.apk exact assets 28 no native libraries

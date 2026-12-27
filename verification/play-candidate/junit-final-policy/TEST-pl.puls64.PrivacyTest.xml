@@ -1,6 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<testsuite name="pl.puls64.PrivacyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-26T09:02:09.957Z" time="14.069">
-  <properties />
-  <testcase name="menuShowsBundledPrivacyPolicyWithoutNetworkPermission[28]" classname="pl.puls64.PrivacyTest" time="8.559" />
-  <testcase name="menuShowsBundledPrivacyPolicyWithoutNetworkPermission" classname="pl.puls64.PrivacyTest" time="5.509" />
-  </testsuite>

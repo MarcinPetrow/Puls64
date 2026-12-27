@@ -1,3 +1,0 @@
-PASS functional Java source unchanged except MainActivity.java (licence dialog only; SPDX headers excluded from comparison).
-PASS 55 baseline firmware, assets, sample media and test fixture files byte-identical (privacy text excluded).
-PASS GPL licence text byte-identical to original verbatim GPLv3 copy.

@@ -1,5 +1,0 @@
-TEST-pl.puls64.EditorTest.xml {'tests': 6, 'failures': 0, 'errors': 0, 'skipped': 0}
-TEST-pl.puls64.PrivacyTest.xml {'tests': 4, 'failures': 0, 'errors': 0, 'skipped': 0}
-TEST-pl.puls64.StatePanelTest.xml {'tests': 22, 'failures': 0, 'errors': 0, 'skipped': 0}
-TEST-pl.puls64.UiTest.xml {'tests': 10, 'failures': 0, 'errors': 0, 'skipped': 0}
-TOTAL {'tests': 42, 'failures': 0, 'errors': 0, 'skipped': 0}

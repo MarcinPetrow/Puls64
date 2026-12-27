@@ -1,7 +1,0 @@
-PASS: excluded keystores, signing files, local paths/config, APK/AAB, caches, Gradle intermediates and classes.
-PASS: no private key or common credential marker detected in project and nested ZIP files.
-PASS: three explicitly verified runtime ROM files; no unit1541 ROM or extra firmware binary.
-PASS: four state fixtures contain the three matching Open ROMs; see assets-check.txt.
-PASS: firmware archive contains no .rom, .tap, .d64, .crt, .bin, .interop files; only source, documentation and original charfont PNG.
-PASS: code files match original stable archive except MainActivity.java, EditorPanel.java and AndroidManifest.xml compatibility fixes.
-Limitation: pattern scan is not an exhaustive secret-scanner or legal review.

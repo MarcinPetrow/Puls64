@@ -6,6 +6,7 @@
 - New screenshots captured from the updated UI on Android API 35. Original C64 example software, ROMs and saved-state formats are unchanged.
 - Version code 10; public source revision only. No new emulator functionality.
 - English project documentation, including technical and historical verification reports.
+- Pre-store link correction: public HTTPS privacy and corresponding-source pages are available; the in-app notices and privacy tests use the published URLs. No emulator behavior changed.
 
 ## 0.8.1 — Public source revision, December 27, 2026
 

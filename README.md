@@ -294,7 +294,7 @@ For the latest localization results, see [0.8.2 verification](verification/local
 
 ## Privacy and licensing
 
-Puls64 is designed for local, offline use. The Android manifest does not declare Internet permission. There are no accounts, ads, analytics or tracking SDKs. User-selected file providers may have their own storage and privacy behaviour. For project support and its public repository, see the [Privacy Policy](PRIVACY.md).
+Puls64 is designed for local, offline use. The Android manifest does not declare Internet permission. There are no accounts, ads, analytics or tracking SDKs. User-selected file providers may have their own storage and privacy behaviour. For project support and its public repository, see the [Privacy Policy](https://marcin.petrow.pl/Puls64/privacy/) ([repository copy](PRIVACY.md)). Corresponding source is also available on the [public source page](https://marcin.petrow.pl/Puls64/sources/).
 
 The original Puls64 source code is licensed under **[GPL-3.0-or-later](LICENSE)**. Copyright © 2026 Marcin Petrów (BoldMerge). Third-party licenses remain separate:
 

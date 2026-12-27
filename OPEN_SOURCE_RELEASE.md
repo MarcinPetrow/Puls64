@@ -8,7 +8,7 @@
 
 ## Distribution model
 - Free, no ads, no in-app purchases; official Play build under BoldMerge.
-- Complete corresponding source of each distributed revision, including original build configuration, source ROM archive, tool sources, modifications and build instructions. Host on a public HTTPS page at https://boldmerge.io/puls64/sources/ without extra charge, registration, or geographical restriction. Maintain the source for every still-distributed version. Link clearly to the source from Play listing and the app's About dialog.
+- Complete corresponding source of each distributed revision, including original build configuration, source ROM archive, tool sources, modifications and build instructions. Host on a public HTTPS page at https://marcin.petrow.pl/Puls64/sources/ without extra charge, registration, or geographical restriction. Maintain the source for every still-distributed version. Link clearly to the source from Play listing and the app's About dialog.
 - Permit redistribution and modification under GPL/LGPL. Do not apply a restrictive EULA or DRM that prevents exercising the licence rights. Rebuilt apps can be signed using the user's own keys; for test builds this implies a different certificate and potentially a different applicationId or uninstalling the official version. Export user data before uninstall. Firmware is replaceable in the app. No production keys are part of corresponding source.
 - Keep upstream ROM LGPL notices, other third-party licences (MIT, OFL, Gradle Apache) and exact source archive. Do not distribute original proprietary ROMs or commercial games. Do not suggest how to obtain unauthorized copies.
 - No grant of trademark rights beyond necessary truthful identification; avoid implying sponsorship.

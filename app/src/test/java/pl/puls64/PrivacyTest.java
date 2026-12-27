@@ -60,6 +60,8 @@ public class PrivacyTest {
             assertEquals(new String(main.asset("privacy-en.txt"),StandardCharsets.UTF_8),policyShadow.getMessage().toString());
             assertTrue(policyShadow.getMessage().toString().contains("info@boldmerge.io"));
             assertTrue(policyShadow.getMessage().toString().contains("OVHcloud"));
+            assertTrue(policyShadow.getMessage().toString().contains("https://marcin.petrow.pl/Puls64/privacy/"));
+            assertTrue(policyShadow.getMessage().toString().contains("GitHub Pages"));
             assertEquals(PackageManager.PERMISSION_DENIED,main.checkSelfPermission("android.permission.INTERNET"));
             policy.dismiss();
         }finally{controller.pause().stop().destroy();}
@@ -82,7 +84,7 @@ public class PrivacyTest {
             assertTrue(message.contains("GPL-3.0-or-later"));
             assertTrue(message.contains("info@boldmerge.io"));
             assertTrue(message.contains("https://github.com/MarcinPetrow/Puls64"));
-            assertTrue(message.contains("https://boldmerge.io/puls64/sources/"));
+            assertTrue(message.contains("https://marcin.petrow.pl/Puls64/sources/"));
             assertTrue(box.getButton(AlertDialog.BUTTON_NEUTRAL).performClick());
             ShadowLooper.idleMainLooper();
             AlertDialog licenses=ShadowAlertDialog.getLatestAlertDialog();

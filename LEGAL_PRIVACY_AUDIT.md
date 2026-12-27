@@ -4,6 +4,10 @@
 
 December 27, 2026 · BoldMerge
 
+> **Play Console preparation, December 27, 2026:** the listing, content ratings (PEGI 3 in Europe), target audience (13+), ads/account declarations, public privacy policy and Data Safety (no collection or sharing per current source) were saved; all 11 initial setup items are complete. Closed-test Alpha countries are the 27 EU member states; feedback: info@boldmerge.io. The actual signed bundle, tester list, 12 opted-in testers for 14 continuous days, Google review, physical-device tests, final artifact audit, and legal/hosting verification remain pending. No test or production release has been submitted. Public policy: https://marcin.petrow.pl/Puls64/privacy/; public corresponding source: https://marcin.petrow.pl/Puls64/sources/. The application notices have been aligned with the published pages.
+
+The site was opened successfully over HTTPS and GitHub Pages HTTPS enforcement enabled. This does not constitute a formal GDPR or trademark opinion; the OVH agreement, support mailbox operation and signed final bundle are still unverified.
+
 ## Decision
 
 **GO for the public source repository** (subject to retaining the included licenses and the qualifications below; this is neither a legal guarantee nor an individualized legal opinion). **NO-GO for production Google Play and public APK/AAB distribution** until the separate gates are closed. No functional changes: the audit covers the exact 0.8.1 version (versionCode 9). Following revalidation, only the contact was changed to info@boldmerge.io, together with the policy, source link and privacy test assertions. The emulator was unchanged. Earlier APK/AAB files do not correspond byte-for-byte to this revision; before binary distribution, repeat the build, lint, UI tests and artifact checks.

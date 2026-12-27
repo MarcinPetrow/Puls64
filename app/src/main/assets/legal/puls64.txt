@@ -3,7 +3,7 @@ Copyright (C) 2026 Marcin Petrów (BoldMerge)
 
 Puls64's original code is provided under the GNU General Public License, version 3 or (at your option) any later version (GPL-3.0-or-later). You may use, modify and distribute it according to the license. The program is provided without warranty to the extent permitted by law. Full license text: GPL-3.0.txt.
 
-The complete corresponding source code for release 0.8.2, including firmware sources, tools and build instructions, is intended to be made available without charge in the public repository at https://github.com/MarcinPetrow/Puls64 and, in due course, at https://boldmerge.io/puls64/sources/
+The complete corresponding source code for release 0.8.2, including firmware sources, tools and build instructions, is available without charge in the public repository at https://github.com/MarcinPetrow/Puls64 and via https://marcin.petrow.pl/Puls64/sources/
 Contact: info@boldmerge.io.
 
 Open ROMs remain under LGPL-3.0-or-later, with other licenses for individual files (see rom/LICENSE and full texts in the menu). DM Mono and Space Grotesk fonts remain under SIL OFL 1.1. Programs, games, ROMs and data imported by users do not become subject to the GPL. Only use files you have appropriate rights to use.

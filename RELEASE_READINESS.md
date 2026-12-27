@@ -1,5 +1,9 @@
 # Puls64 Google Play release readiness
 
+> **Play Console preparation, December 27, 2026:** the listing, content ratings (PEGI 3 in Europe), target audience (13+), ads/account declarations, public privacy policy and Data Safety (no collection or sharing per current source) were saved; all 11 initial setup items are complete. Closed-test Alpha countries are the 27 EU member states; feedback: info@boldmerge.io. The actual signed bundle, tester list, 12 opted-in testers for 14 continuous days, Google review, physical-device tests, final artifact audit, and legal/hosting verification remain pending. No test or production release has been submitted. Public policy: https://marcin.petrow.pl/Puls64/privacy/; public corresponding source: https://marcin.petrow.pl/Puls64/sources/. The application notices have been aligned with the published pages.
+
+See [Play testing and signing](PLAY_TESTING.md) for the next steps.
+
 > 0.8.2 (December 27, 2026): English UI and screenshots; see [verification](verification/localization-0.8.2/RESULTS.md). No change to source publication or Google Play readiness gates.
 
 > Source revision on December 27, 2026: only the contact **info@boldmerge.io**, privacy policy, source link and content tests changed. The full December 26 build results concern the previous contact revision, with no core changes. CI is to verify the new revision; do not distribute older APK/AAB files as current.
